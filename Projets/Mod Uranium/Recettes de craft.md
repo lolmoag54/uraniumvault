@@ -1,0 +1,51 @@
+---
+tags: [projet, mod-uranium, logique]
+---
+
+# Recettes de craft
+
+Retour : [[Mod Uranium]] · [[Fiche rapide]] · Contexte : [[Recettes des machines]], [[Chaîne uranium]]
+
+Source : `data/uranium/recipe/*.json` (37 fichiers) et éléments de type recette (alambic). Les machines (concasseur, centrifugeuse…) sont dans [[Recettes des machines]].
+
+## Matières
+| Résultat | Recette |
+|---|---|
+| Lingot de plomb | 9 pépites de plomb (grille 3×3 ou sans forme) ; ou 1 bloc de plomb → 9 lingots |
+| Bloc de plomb | 9 lingots de plomb |
+| Béton armé ×1 | 8 barreaux de fer autour de 1 béton gris |
+| Zicronium | four : 1 zicron → 1 zicronium (200 ticks) |
+| Acide nitrique ×2 | 2 poudre à canon + 1 seau d'acide sulfurique + 1 bouteille en verre (sans forme) |
+| Acide oxalique ×2 | 2 sucre + 1 acide nitrique + 1 bouteille en verre (sans forme) |
+| Solvant TBP ×2 | 4 acide nitrique (carré 2×2) + 1 bouteille en verre (en bas à droite) |
+| Yellowcake ×1 | 8 uranium brut concassé autour de 1 seau d'acide sulfurique |
+| Uranium enrichi ×1 | **9 uranium appauvri** (3×3) |
+| Uranium isolé | forge : modèle = lingot de plomb, base = uranium enrichi, ajout = lingot de plomb |
+| Pastille d'uranium ×3 | **7 lingots de plomb** + marteau en acier + 1 uranium enrichi (enrichi au centre, marteau à gauche) |
+| Barre de combustible ×1 | 3 pastilles (rangée du milieu) + 2 zicronium (haut et bas du centre) |
+| Barre MOX ×1 | **2 dioxyde de plutonium** (milieu gauche et droite) + 1 uranium appauvri (centre) + 2 zicronium (haut et bas du centre) |
+| Cœur de plutonium ×1 | 4 acier (coins) + 4 lingots de plomb (côtés) + 1 dioxyde de plutonium (centre) |
+
+## Alambic (brewing, 200 ticks)
+| Résultat | Fiole / base | Ingrédient |
+|---|---|---|
+| Fluor | fiole vide | fluorure |
+| Hexafluorure d'uranium | yellowcake | fluor |
+| Concentré radiférent liquéfié | fiole d'eau | concentré radiférent |
+
+## Machines
+| Résultat | Recette |
+|---|---|
+| Four de calcination | 4 béton armé (coins) + 4 acier (côtés) + 1 haut fourneau (centre) |
+| Bassin de refroidissement | 7 béton armé + 1 acier (haut centre) + 1 seau d'eau (centre) |
+| Usine de retraitement | 4 acier (coins) + 2 béton armé (haut et bas du centre) + 2 zicronium (côtés) + 1 centrifugeuse (centre) |
+| Pompe à eau | 8 acier autour de 1 tuyau de refroidissement |
+| Tuyau de refroidissement ×6 | 6 acier (rangées du haut et du bas, milieu vide) |
+| Table de craft en plomb | forge : modèle = lingot de plomb, base = table de craft, ajout = lingot de plomb |
+
+## Outils et armures
+- **Recettes cassées** : les recettes de la pioche et du casque en uranium utilisent l'ingrédient `uranium:deleted_mod_element`, un élément supprimé du mod. Elles ne peuvent pas être craftées tant qu'on ne les corrige pas (vérifié sur ces deux recettes ; les autres outils et armures en uranium suivent probablement le même schéma).
+- Armure isolée : forge sans modèle, base = pièce d'armure en uranium, ajout = uranium isolé (vérifié sur le casque).
+
+## Recettes introuvables (à confirmer)
+Aucune recette dans `data/uranium/recipe` ni dans les éléments pour : **acier (Steel)**, marteau en acier, concasseur, centrifugeuse, séparateur, CIPU, cristalliseur, réacteur (peut-être géré par la procédure `Reactorcraftingrecipe`), panneau solaire, éolienne, grosse batterie, câbles, seau d'acide sulfurique. L'acier est ingrédient de nombreuses recettes : si aucune recette ne le produit, la progression est bloquée en survie. À vérifier avec Paul (autre source, créatif, loot, ou recettes à écrire).

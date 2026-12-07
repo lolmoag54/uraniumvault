@@ -1,0 +1,259 @@
+---
+tags: [projet, mod-uranium, logique]
+---
+
+# Arbre technologique
+
+Retour : [[Mod Uranium]] · [[Fiche rapide]]
+Voir aussi : [[Chaîne uranium]] · [[Machines]] · [[Monde et créatures]]
+
+Écran personnalisé façon arbre de technologies, propre au mod (les advancements vanilla existent toujours en parallèle). Tout est dans `UraniumTechTree.java` : données de l'arbre, écran, almanach, index des recettes et synchronisation réseau.
+
+## En bref
+| Élément | Valeur |
+|---|---|
+| Ouverture | touche **K** (par défaut) ou bouton **☢** dans l'inventaire |
+| Almanach | touche **M** depuis l'arbre |
+| Progression | 5 systèmes en chaîne stricte, **89 nœuds obligatoires + 1 boss bonus = 90** |
+| Déblocage | objet dans l'inventaire (scan 1×/s, si le système est ouvert et les parents découverts) ou mob tué pour les nœuds de chasse |
+| Verrouillage | crafts et machines bloqués tant que le nœud n'est pas découvert |
+| Fichier | `src/main/java/net/mcreator/uranium/UraniumTechTree.java` |
+
+## Architecture du fichier
+| Classe / bloc | Rôle |
+|---|---|
+| `TechTree` | systèmes, catégories, nœuds (`add`, `auto`, `kill`, `bonusKill`), recettes manuelles (`process`, `addManual`, `station`), almanach (`mob`) |
+| `RecipeIndex` + `Json` | indexe les recettes JSON de `data/uranium/recipe/` et les tables de butin des minerais pour relier recettes et drops aux nœuds |
+| `TechTreeCommon` | serveur : attachment `uranium:tech_unlocked`, scan d'inventaire, event de mort, verrouillage, paquet `tech_sync` |
+| `TechTreeClient` | client : touche K, bouton d'inventaire, ouverture de l'écran |
+| `TechTreeScreen` | écran de l'arbre : zoom, filtres, recherche, panneau de détail, animations |
+| `AlmanacScreen` | almanach des mobs (touche M depuis l'arbre) |
+
+## Les 5 systèmes
+| # | Système | Couleur | Icône | Décalage | Nœuds | Contenu |
+|---|---|---|---|---|---|---|
+| 1 | Metals | gris acier `0xFF9AA4B0` | `steel` | 0 | 8 | départ auto, acier, plomb (minerai → lingot → pépite/bloc/table), marteau |
+| 2 | Thorium | bleu `0xFF4DA3FF` | `thoriumboss_spawn_egg` | 5 | 1 bonus | boss Lien Thorium-Uranium (optionnel, ne bloque pas Uranium) |
+| 3 | Uranium | vert vif `0xFF7BE83A` | `enricheduranium` | 9 | 47 | minerais, concasseur, énergie, fioles, centrifugeuse, réacteur, outils et armures |
+| 4 | Radium | vert menthe `0xFF47E5A6` | `radiferouscrystal` | 21 | 22 | pitchblende, séparateur, CIPU, cristalliseur, capsules, XRF, portail |
+| 5 | Plutonium | orange-rouge `0xFFFF6A4D` | `plutoniumdioxide` | 24 | 12 | bassin, retraitement, calcination, MOX |
+
+Les colonnes des nœuds sont **locales à chaque système** ; `off()` ajoute le décalage (0 / 5 / 9 / 21 / 24) pour aligner les systèmes de gauche à droite. Les rangées sont globales (0 à 18).
+
+**Chaîne stricte** : un système est terminé quand tous ses nœuds obligatoires sont découverts ; le suivant s'ouvre alors. Les nœuds bonus (`bonusKill`) sont visibles et déblocables mais ne comptent pas. Thorium n'a aucun nœud obligatoire : Metals ouvre donc directement Uranium, et le boss Thorium est un défi optionnel.
+
+## Déblocage et progression
+### Nœuds
+- `auto(...)` : débloqué dès le départ (`start`, titre « Welcome »).
+- `add(...)` : se débloque quand l'objet `item` est dans l'inventaire du joueur **et** que le système est ouvert et les parents découverts (`canUse`). Vérification côté serveur toutes les 20 ticks (1 s), tous les slots, la quantité n'importe pas.
+- `kill(...)` : se débloque quand le joueur tue l'entité ciblée (`LivingDeathEvent`), à condition que les parents soient déjà découverts (`canUse`).
+- `bonusKill(...)` : comme `kill`, mais le nœud est bonus : il ne compte pas pour terminer son système.
+- Chaque déblocage affiche « Tech unlocked: … » et est synchronisé.
+- Sauvegarde : attachment `uranium:tech_unlocked` (`copyOnDeath`) ; le client reçoit la liste complète à la connexion, au respawn et à chaque changement.
+- Un nœud dont l'`item` n'existe pas dans le registre ne se débloque jamais (et bloque ses enfants et son système). Les nœuds de chasse n'utilisent pas d'objet, seulement une icône (œuf de spawn).
+- L'écran affiche les nœuds découverts, les **prochaines étapes directes** (parents découverts + système ouvert) et, en **brouillard de guerre**, les silhouettes `???` de la **frontière directe** (nœuds dont un parent est déjà révélé) ainsi que le nœud bonus Thorium. Le reste de l'arbre demeure caché. Ces silhouettes ne débloquent rien et ne montrent ni titre, ni description, ni recette : le survol affiche seulement « Undiscovered technology » et un clic rappelle le bandeau « follow the gold next steps » (ou **N** pour être guidé). Le cadrage initial n'utilise que les nœuds révélés ; la mini-carte donne l'étendue complète de l'arbre.
+
+### `canUse`
+`TechTreeCommon.canUse(have, n)` renvoie vrai si le nœud est déjà découvert (ou `auto`), sinon si son système est ouvert **et** que tous ses parents sont découverts. C'est la règle utilisée par le verrouillage des crafts, le clic droit sur les machines, le scan d'inventaire et les nœuds de chasse.
+
+### Systèmes et chasses
+| Passage | Nœud-gate | Parents requis | Condition |
+|---|---|---|---|
+| Metals → Uranium | aucun (Thorium sans nœud obligatoire) | `hammer` termine Metals | terminer les 8 nœuds Metals |
+| Thorium (bonus) | `thorium_boss` | aucun | tuer le boss `thoriumboss` (optionnel, ne débloque rien) |
+| Uranium → Radium | `gate_uranium` | `spent` | tuer le poisson-chat muté (`poissonchatte`) |
+| Radium → Plutonium | `gate_radium` | `pitch_ore` | tuer le cerf cristallin (`crystalstag`) |
+| Plutonium → fin | — | — | terminer les 12 nœuds |
+
+- Les nœuds-gates ont une icône d'œuf de spawn, comptent dans la progression du système et sont les **nœuds finaux** d'Uranium et de Radium : il faut tuer le mob pour ouvrir le système suivant. Le nœud `thorium_boss` est une exception : bonus, il ne compte pas.
+- Tuer le mob trop tôt ne compte pas : le nœud n'est débloqué que si ses parents sont déjà découverts (et, pour un nœud bonus, si le système Thorium est ouvert).
+- L'attribution des deux chasses aux paliers est une **proposition de Claude** ; un seul texte à changer dans `UraniumTechTree.java` suffit.
+
+### Verrouillage des crafts (2026-12-01)
+Côté serveur (`TechTreeCommon.GameBus`) :
+- **Table de craft et grille 2×2** (`CraftingMenu` + `InventoryMenu`) : le slot de résultat est vidé à chaque tick tant que `canUse` est faux ; message « Locked: discover the previous technologies first (…) ».
+- **Machines** (nœuds de catégorie Machines) : le clic droit sur le bloc est annulé.
+- **Limites** : la table de craft en plomb et les GUI de machines ne sont protégées qu'à l'ouverture (clic droit) ; une fois le GUI ouvert, il n'y a pas de verrou interne. Les variantes non listées dans l'arbre (formes de câbles/tuyaux, objets vanilla) ne sont jamais bloquées, et utiliser un objet déjà en poche n'est pas bloqué (seuls le craft et l'ouverture des machines le sont).
+- Compilé avec succès le 2026-12-04 (`gradlew compileJava`) ; pas encore testé en jeu.
+
+## Écran et commandes
+### Ouverture
+- **K** en jeu (KeyMapping catégorie MISC, rebindable dans les options).
+- Bouton **☢** ajouté à côté de la grille de craft dans l'inventaire (survie et créatif) ; il clignote quand un nouveau nœud a été débloqué.
+- Depuis l'écran, **K** ou **E** referme.
+
+### Commandes
+| Action | Commande |
+|---|---|
+| Sélectionner un nœud | clic gauche |
+| Déplacer la vue | clic gauche + glisser |
+| Zoomer | molette (0,2× à 2,5×) |
+| Défiler le panneau de détail | molette au-dessus du panneau |
+| Rechercher | clic sur le champ, taper (24 caractères max), Entrée/Échap pour quitter |
+| Filtrer par catégorie | **Tab** (cycle), **0** (tout), **1–8** (catégorie) |
+| Filtrer par statut | bouton **All / Avail / Done** |
+| Réinitialiser la vue | **R** |
+| Rejouer l'animation de construction | **B** |
+| Prochaine étape | **N** ou bouton **NEXT** de la mini-carte |
+| Mini-carte tactique | clic pour recentrer la vue ; le cadre blanc montre la zone visible |
+| Tracer le chemin d'un nœud | bouton **Trace** du panneau de détail |
+| Almanach des mobs | **M**, bouton **Mobs** de l'en-tête ou bouton **Almanac** du panneau |
+| Fermer | **Échap** (panneau puis écran), **K** ou **E** |
+| Changer de système | onglets, boutons **< Back / Next >**, pastilles de secteur en bas |
+| Navigation almanach | **↑/↓** pour changer de mob, clic sur un butin pour le retrouver dans l'arbre |
+
+### Affichage
+- En-tête : compteur global `découverts / total`, barre de progression, boutons **Mobs**, filtre de statut, recherche, onglets **All** + **1. Metals** … **5. Plutonium** avec progression par système et cadenas sur les onglets verrouillés. L'onglet Thorium affiche la progression du boss bonus (`0/1`) et n'est marqué « Completed! » qu'une fois le boss tué ; les autres onglets comptent uniquement les nœuds obligatoires.
+- Fond sobre : dégradé vertical, grille statique discrète, léger lavis de la couleur du système actif et ombres haute/basse. Plus de filigrane, de poussière, de scanlines, de bande de balayage ni de compteur Geiger.
+- Nœuds en cartes simples : plaque sombre, liseré de catégorie à gauche, icône et pastille d'état (vert = découvert, or = prochaine étape). Contour doré pulsant pour les prochaines étapes, badge **BOSS** au-dessus du nœud bonus. Les liens sont fins, orthogonaux ou en « Z » (un seul segment incliné), gris pour les liens normaux, or pour les prochaines étapes, blancs pour le chemin sélectionné ; un point mobile discret circule sur les liens utiles. Le brouillard est une carte sombre avec `?`.
+- Mini-carte **TACTICAL** en bas à droite : points des nœuds visibles, cadre du secteur actif, rectangle de la vue et bouton **NEXT**. Plus de topologie ni de balayage radar. Clic sur la carte = recentrer la vue.
+- Pastilles de progression par secteur en bas à gauche (une case + une mini-barre, clic = ouvrir le système), légende des catégories à gauche (clic = filtre), barre de page **< Back / Next >**, boutons **Reset view** et **Build again**.
+- Panneau de détail : statut (`UNLOCKED` / `NEXT STEP` / `LOCKED`), « Have: n », description, boutons **Trace** / **Almanac**, **HOW TO GET** (jusqu'à 4 recettes), **REQUIRES**, **USED FOR**, **NEXT TO PLUTONIUM** (ou **NEXT IN PLUTONIUM** pour un nœud Plutonium ; progression Plutonium, affichée pour tous les nœuds), **DROPPED BY**.
+- Juice de déblocage léger : une onde courte, un flash coloré bref, un toast « TECH UNLOCKED » avec icône et barre de vie, un son de succès ; fin de secteur = bandeau **SECTOR CLEAR**, arbre complet = **CORE ONLINE**. Plus de particules ni d'anneaux multiples.
+- Animations : apparition des nœuds, zoom avec LOD (labels masqués quand on dézoome), pulse des prochaines étapes. Pas d'étoiles, de poussière ni de scanlines.
+
+### Performances (2026-12-05)
+- Les lignes diagonales utilisent un seul quad pivoté (`Draw.thickLine`) au lieu d'un `fill` par pixel ; les anneaux sont dessinés en segments et les dégradés passent par `fillGradient`.
+- Seuls les nœuds et liens à l'écran sont dessinés. LOD : sous 0,34× les nœuds deviennent des plaques sans icône ; les labels n'apparaissent qu'à 0,62× ou au survol.
+- Le brouillard est limité à la frontière directe (et au boss bonus) : beaucoup moins de cartes et de liens à dessiner.
+- Suppression des particules, étoiles, poussière, scanlines, balayage radar, halos, anneaux rotatifs et du compteur Geiger.
+
+## Détail des systèmes
+### Metals — 8 nœuds
+- `start` (Welcome, auto, icône uranium enrichi) → `leadore` et `steel`.
+- `leadore` → `lead` → `nugget`, `lead_block`, `lead_table`.
+- `steel` + `lead` → `hammer` (fin du système).
+- Particularité : les nœuds du plomb sont dans Metals, même s'ils sont déclarés au milieu du bloc Uranium dans le code ; la table de craft en plomb est une machine.
+- Fin : `hammer` ouvre Uranium (Thorium n'a pas de nœud obligatoire entre les deux).
+
+### Thorium — 1 nœud bonus
+- Système quasi vide : un seul nœud, `thorium_boss`, icône `thoriumboss_spawn_egg`, décalage 5, colonne locale 2.
+- `bonusKill(...)` : se débloque en tuant `thoriumboss` (le boss Lien Thorium-Uranium), sans parent. Il est **optionnel** : `systemDone` et la progression des onglets ignorent les nœuds bonus, donc il ne bloque pas Uranium. L'onglet Thorium montre `0/1` et la barre de page affiche « Bonus remaining » tant que le boss est vivant.
+- La mort scénarisée du boss se fait par auto-destruction (`DamageTypes.GENERIC`, sans joueur source) : `onKill` crédite alors le **joueur le plus proche dans 40 blocs**, sinon le nœud ne pourrait jamais se débloquer. Un coup fatal porté par un joueur fonctionne aussi normalement.
+- Le boss n'a pas encore de spawn naturel en survie (œuf de spawn créatif seulement) ; c'est pour cela qu'il reste bonus. Quand un summon/spawn survie existera, remplacer `bonusKill` par `kill` et retirer l'exception bonus pour en faire le gardien du palier.
+- Pour ajouter de vrais objets thorium : `add("id", "item", ..., SYS_THORIUM, ...)` avec des colonnes locales 0..4.
+
+### Uranium — 47 nœuds
+**Racines** (parent `hammer`) : `raw`, `raw_deep`, `fluorite`, `fluorite_deep`, `zicron_ore`, `solar`, `sulfuric`, `empty_vial`.
+- **Minerais** : uranium brut (+ deepslate), fluorite (+ deepslate), zicron ; `zicron_ore` → `zicron` → `zicronium` (gaine des barres).
+- **Traitement** : `raw`/`raw_deep` → `crusher` → `crushed` ; `sulfuric` + `crushed` → `yellowcake` ; `fluorite` → `fluoride` → `fluor` ; `yellowcake` + `fluor` → `hexa`.
+- **Énergie** : `solar` → `cable` → `battery`, `wind` ; `cable` + `steel` → `processor`.
+- **Plomb / refroidissement** : `lead` → `concrete` ; `coolantpipe`, `waterpump`.
+- **Fioles** (déplacées ici le 2026-12-01 pour ne pas dépendre de Radium) : `empty_vial` → `sterile_vial` ; `empty_vial` + `waterpump` → `water_vial` ; elles servent ensuite à Radium (concentré liquéfié).
+- **Enrichissement** : `hexa` + `cable` → `centrifuge` → `enriched` (20 %/cycle) et `depleted` (1/cycle).
+- **Réacteur** : `enriched` + `hammer` → `pellet` ; `pellet` + `zicronium` → `fuelrod` ; `fuelrod` + `concrete` → `reactor` → `spent` → `gate_uranium`.
+- **Équipement** : 5 outils (`u_pickaxe`, `u_axe`, `u_sword`, `u_shovel`, `u_hoe`) et 4 pièces d'armure uranium (`ua_*`), parents `depleted` ; `insulated` (parent `enriched`) → 4 pièces d'armure isolée (`ia_*`).
+- Fin : `gate_uranium` (tuer le poisson-chat muté) ouvre Radium.
+
+### Radium — 22 nœuds
+1. `gate_uranium` (fin d'Uranium) → `pitch` (`penchblende`, Pitchblende) et `portal` (allumeur du portail Wasteland).
+2. `pitch` + `crusher` → `powder` (0–1 poudre).
+3. `powder` → `splitter` → `conc` + `rock` (FE + chaleur + eau).
+4. `conc` → `closed` (CIPU) → `radiferous_conc` ; `closed` + sable → `silicon` → `ram`.
+5. `radiferous_conc` + fiole d'eau (`water_vial`, Uranium) → `liquified_conc` (alambic / brewing stand).
+6. `conc` + `closed` → `crystallizer` → `crystal_base` ; `crystallizer` + `liquified_conc` + `crystal_base` → `radiferous_crystal`.
+7. `radiferous_crystal` → `encapsulating` → `empty_capsule` ; `encapsulating` + `empty_capsule` → `rdiderous_capsule`.
+8. `rdiderous_capsule` → `xrf` → `valid_capsule` (60 %) ou `invalid_capsule` (40 %).
+9. `valid_capsule` → `pitch_ore` (Raw radium ore) → `gate_radium` (icône `crystalstag_spawn_egg`, tuer le cerf cristallin) → ouvre Plutonium.
+
+- `portal` est une branche indépendante (parent `gate_uranium`) : allumeur du portail vers la Radioactive Wasteland (voir [[Monde et créatures]]).
+- `pitch_ore` pointe sur `rawradiumore` (l'ancien `penchblendeore` n'existe plus) ; choix par défaut à confirmer.
+- L'icône de `gate_radium` et celle de l'almanach utilisent `crystalstag_spawn_egg` ; l'ancien id `crystalstagspawnegg` a été supprimé le 2026-12-03.
+
+### Plutonium — 12 nœuds
+- **Racines** (parents `spent` + `gate_radium`) : `cooling_pool`, `nitric`, `tbp`, `oxalic`.
+- `cooling_pool` → `cooled`.
+- `cooled` + `nitric` + `tbp` → `reprocessing` → `nitrate` + `waste`.
+- `nitrate` + `oxalic` → `calcination` → `dioxide`.
+- `dioxide` → `mox` (aussi parent `fuelrod`) et `core`.
+- Fin de chaîne : pas de nœud de chasse.
+
+## Catégories
+| ID | Label | Couleur | Exemples |
+|---|---|---|---|
+| `ores` | Ores | `0xFF2FC4B2` | minerais |
+| `materials` | Materials | `0xFF6FCF3A` | poudres, bases, composants |
+| `metals` | Metals | `0xFF9AA4B0` | acier, plomb (lingot, pépite, bloc), zicronium |
+| `machines` | Machines | `0xFFE08A2B` | concasseur, centrifugeuse, séparateur |
+| `energy` | Energy | `0xFFF2D13B` | solaire, câbles, batterie, éolienne |
+| `fluids` | Chemicals | `0xFF3AA0E0` | acides, fioles, TBP |
+| `nuclear` | Nuclear | `0xFFE0443A` | hexafluorure, uranium enrichi, capsules, PuO2 |
+| `gear` | Gear | `0xFFA97BEA` | outils, armures, marteau |
+
+## Recettes de machines déclarées à la main
+| Nœud | Machine | Entrées | Sortie | Durée / énergie |
+|---|---|---|---|---|
+| `crushed` | Concasseur | uranium brut ou deepslate ×1 | 2 concassé | 1 s/item |
+| `powder` | Concasseur | pitchblende ×1 | 0–1 poudre | 1 s/item |
+| `enriched` | Centrifugeuse | hexafluorure ×1 | 1 enrichi (20 %/cycle) + 1 appauvri | 2 s/cycle |
+| `depleted` | Centrifugeuse | hexafluorure ×1 | 1 appauvri/cycle (20 % aussi enrichi) | 2 s/cycle |
+| `conc` + `rock` | Séparateur | poudre ×1 | concentré + résidu | 5 s, FE + chaleur + eau |
+| `cooled` | Bassin | barre usagée ×1 | barre refroidie | 30 s, 128 FE/t, 12 eau/barre |
+| `nitrate` + `waste` | Retraitement | barre refroidie + acide nitrique + TBP | nitrate ×1 + uranium appauvri ×2 + déchets ×1 | 5 s |
+| `dioxide` | Calcination | nitrate + acide oxalique | dioxyde | 5 s |
+| `radiferous_conc` | CIPU | concentré de pitchblende ×1 | concentré radiférent | 30 FE/t, 80 ticks |
+| `silicon` | CIPU | sable ×1 | silicium | 30 FE/t, 80 ticks |
+| `radiferous_crystal` | Cristalliseur | concentré liquéfié + base | cristal radiférent | 6 s |
+| `rdiderous_capsule` | Encapsulating unit | capsule vide + cristal radiférent | capsule radiférente | 5 s, 30 FE/t |
+| `valid_capsule` / `invalid_capsule` | Analyseur XRF | capsule radiférente | validée 60 % / invalide 40 % | 5 s, 40 FE/t |
+| `liquified_conc` | Alambic / brewing stand | fiole d'eau + concentré radiférent | concentré liquéfié | — |
+| `hexa` | Alambic / brewing stand | yellowcake + fluor | hexafluorure | — |
+
+Détail des slots et des GUI : [[Recettes des machines]] ; recettes de craft : [[Recettes de craft]].
+
+## Almanach des mobs
+- Touche **M** depuis l'arbre (ou clic sur **Mobs** dans l'en-tête).
+- Trois mobs : poisson-chat muté (`poissonchatte`, aquatique), cerf cristallin (`crystalstag`, montable et attiré par le minerai de radium brut) et boss Lien Thorium-Uranium (`thoriumboss`, nœud bonus Thorium).
+- Fiche détaillée : **portrait 3D holographique** du mob (entité cliente mise en cache, créée via `EntityType.create`, rendue avec `InventoryScreen.renderEntityInInventoryFollowsAngle`), dans une vitrine simple (cadre + sol), avec une rotation douce qui suit la souris. Le boss garde un badge **BOSS** et une couleur or.
+- Affiche nom, id, info et section **DROPS**. Chaque butin a une pastille colorée selon la chance (vert ≥ 100 %, or ≥ 30 %, rouge sinon), une barre de chance et un lien vers l'arbre. Aucun butin n'est renseigné pour l'instant : les trois appels `mob(...)` n'ont pas de `drop(...)`, donc « No drops listed yet ».
+- Clic sur un mob = le sélectionner ; clic sur un butin = retour à l'arbre sur le nœud correspondant s'il est révélé ; **↑/↓** change de mob ; **M/K/E/Échap** ferme.
+
+## Ponder : scènes animées façon Create (2026-12-06)
+Classe `PonderScreen` dans `UraniumTechTree.java` (avant `Draw`). Bouton **How it works (P)** dans le panneau de détail (touche **P** depuis l'arbre), réservé aux nœuds découverts ou « prochaine étape » (pas de spoiler sur les nœuds verrouillés).
+- **Rendu** : vue isométrique fixe (pas de caméra libre). Plateforme 5×5 en béton blanc/gris, vrais blocs du mod rendus par leur modèle d'objet GUI (`g.item` mis à l'échelle), tri du fond vers l'avant, chute des blocs à l'apparition. Projection : x/z → (±7,07 ; +3,54) px, y → −8,66 px, × un facteur calculé selon la taille de l'écran.
+- **Interface** : en-tête « Thinking about… » + icône + titre, bulle de texte reliée au bloc ciblé, objets qui circulent (redstone = énergie, seau d'eau = eau, ingrédients, résultats), barre d'étapes cliquable, boutons Close / ‹ / Replay / › / Pause. Touches : **→/D** suivant, **←/A** précédent, **R** rejouer, **Espace** pause, **Esc/P/E/K** fermer.
+- **Scènes écrites à la main** (par id de nœud) : `solar`/`cable`/`battery` (énergie), `wind`, `coolantpipe`/`waterpump`, `reactor`/`spent`, `centrifuge`/`enriched`/`depleted`.
+- **Scènes automatiques** pour tous les autres nœuds : machine (cherche une recette qui l'utilise comme station et la montre au travail, avec câble + panneau solaire si la note contient « FE »), craft (table de craft ou station), minerai (pioche), chasse (`kill`), sinon simple icône + description.
+- **Ajouter une scène** : dans `sceneFor`, ajouter un `case "id_noeud"` et une méthode `new Scene().step("texte").at(x,y,z).put("id", x,y,z).flow("id", n, x,y,z, x,y,z)` ; les clés sont des ids de nœud ou d'objet (`minecraft:...`), un id inconnu s'affiche en barrière. Sol = y 0, blocs au sol = y 1, grille 0–4.
+- **Mise à jour 2026-12-06 (v3, vrai rendu 3D)** : tout le détail technique, le DSL, les contrôles, les décisions, la checklist de test et les pistes d'amélioration sont dans [[Ponder - animations]] (note de référence, à lire en premier). Les deux paragraphes « Rendu » / « v2 » ci-dessus décrivent les versions 2D (icones d'objets), conservées comme repli (touche T).
+- Textes en anglais, comme le reste de l'arbre.
+- **Mise à jour 2026-12-06 (v2, après capture « c'est moche »)** : sol plat en losanges (une seule primitive par case, damier blanc/gris + tranches latérales) au lieu de cubes de béton ; plateforme **auto-dimensionnée** autour de la scène (+1 case de marge) donc blocs bien plus gros ; **4 points de vue** par rotation de 90° autour du centre (boutons View < / View >, touches **Q/E**, fondu entre deux vues) ; **molette = zoom** ; ombres portées ; **câbles et tuyaux dessinés comme de vrais conduits** reliés (`cable(x,y,z,...)` / `pipe(...)` dans le DSL, polylignes qui poussent puis impulsions jaunes/bleues) ; bulle de texte placée dans la marge. Limite connue : les blocs restent des icônes d'objet GUI (même face visible quelle que soit la vue) ; la vraie 3D avec rotation par face demande l'API de rendu PiP de Minecraft 26.1 (sources non disponibles).
+
+## Modifier l'arbre
+- Ajouter un nœud : `add("id", "item", "Titre", "Description", col, row, CATEGORIE, SYS_X, "parent1", "parent2")`.
+- Nœud automatique : `auto(...)`.
+- Nœud de chasse : `kill("id", "spawn_egg_item", "Titre", "Description", col, row, CATEGORIE, SYS_X, "entity_id", "parent")`.
+- Nœud bonus : `bonusKill(...)` (mêmes arguments que `kill`) ; il ne compte pas pour terminer le système.
+- Recette de machine : `process("nodeId", "machineId", out, "note", ing("item", n))`.
+- Recette manuelle : `addManual("nodeId", new Recipe(...))` ; station : `station(...)`.
+- Almanach : `mob("entity_id", "Nom", "icon", "info", drop("item", min, max, chance))`.
+- Colonnes locales, `off()` gère le décalage ; éviter deux nœuds aux mêmes `(col, row)`. La superposition `fuelrod` / `ia_leggings` a été corrigée le 2026-12-04 (armures isolées déplacées en colonne 10, rangées 8–11).
+- Nouveau système : `TechSystem`, ajout dans `SYSTEMS`, cas dans `off()`.
+
+## À surveiller
+- **Ponder (2026-12-06, non compilé, non testé en jeu)** : voir la section « Ponder » plus haut. À vérifier au premier lancement : taille/alignement des blocs isométriques (les modèles Blockbench utilisent leur transformation `display.gui`), ordre d'affichage des blocs et fluidité (≈ 40 objets rendus par image).
+- **Radium en survie** : aucune recette de craft pour la capsule vide, l'Encapsulating unit ni l'analyseur XRF (voir [[Recettes de craft]]) ; Radium ne peut pas être terminé en survie tant que ce n'est pas réglé (en créatif, pas de souci).
+- **Onglets** : avec 6 onglets (All + 5 systèmes), les derniers peuvent être coupés sur un petit écran ; **< Back / Next >** permet quand même de changer de système.
+- **Verrouillage** : compilé avec succès le 2026-12-04 (`gradlew compileJava`) ; pas encore testé en jeu.
+- **Capsule invalide** : 40 % des analyses seulement ; le nœud finira par se débloquer, mais pas du premier coup.
+- **Nom** : le nœud `rdiderous_capsule` s'appelle « Radiferous capsule » dans l'arbre ; l'objet s'appelle encore « Rdiderous capsule » en jeu (nom d'affichage de Paul, voir [[Erreurs et pièges]] §7).
+- **`pitch_ore`** : pointé sur `rawradiumore` par défaut ; à confirmer avec Paul si le futur minerai de radium aura un autre nom.
+- **Almanach** : aucun butin renseigné pour les trois mobs ; ajouter des `drop(...)` quand les drops seront connus.
+- **Boss Thorium** : `thoriumboss` a 10 PV, pas de spawn naturel, pas de butin et une mort scénarisée (séquence de 120 ticks puis explosion) ; il reste un nœud bonus tant que le combat n'est pas finalisé.
+- **Panneau de détail** : la section Plutonium est affichée pour tous les nœuds ; le libellé devient « NEXT IN PLUTONIUM » sur un nœud Plutonium.
+
+## Historique
+- **2026-12-05 (soir)** : simplification et optimisation de l'écran (retour de Paul : « c'est très mal optimisé ça lag et c'est très moche »). Fond dégradé + grille statique, cartes de nœuds plates, liens fins sans fourreau ni comètes, mini-carte en points, pastilles de secteur, suppression des particules/étoiles/poussière/scanlines/balayage radar/halos/anneaux/Geiger, brouillard limité à la frontière directe + boss. Les diagonales et anneaux passent par des quads pivotés et des segments. `gradlew compileJava` réussi ; pas encore testé en jeu.
+- **2026-12-05** : refonte visuelle complète de l'écran (demande de Paul « ajoute-moi tout ça ») : plaques biseautées façon circuit imprimé, brouillard de guerre `???` non interactif, liens à fourreau/cœur/comètes, ambiance par système (teinte, filigrane, grille parallaxe, poussière, scanlines), mini-carte **TACTICAL** avec bouton **NEXT** et recentrage, anneaux de progression par secteur, panneau **Trace** / **Almanac**, guide **N** vers la prochaine étape, toasts **TECH UNLOCKED**, célébrations **SECTOR CLEAR** / **CORE ONLINE**, compteur Geiger au survol Radium, et almanach avec portraits 3D holographiques (boss avec halo/hazard). `gradlew compileJava` réussi ; pas encore testé en jeu.
+- **2026-12-04** : boss Thorium intégré comme nœud bonus (`thorium_boss`, `bonusKill`) ; icônes du cerf corrigées (`crystalstag_spawn_egg`), boss ajouté à l'almanach, superposition `fuelrod`/`ia_leggings` corrigée (armures isolées en colonne 10), scan d'inventaire passé par `canUse` (progression stricte), libellé « NEXT IN PLUTONIUM », onglet Thorium avec progression bonus `0/1` / « Bonus remaining » et crédit du nœud boss au joueur le plus proche lors de la mort scénarisée ; compilation Gradle réussie.
+- **2026-12-01** : refonte de 3 à 5 systèmes (Metals → Thorium → Uranium → Radium → Plutonium), chaîne stricte, nœuds de chasse et verrouillage des crafts.
+- **2026-11-30** : 6 nœuds Radium ajoutés (encapsulation et XRF) ; `pitch_ore` repointé de `penchblendeore` vers `rawradiumore`.
+- **Avant le 2026-12-01** : 3 systèmes, dans cet ordre :
+
+| Système | Couleur | Icône | Palier |
+|---|---|---|---|
+| Radium | vert menthe | `radiferouscrystal` | 1 |
+| Uranium | vert vif | `enricheduranium` | 2 |
+| Plutonium | orange-rouge | `plutoniumdioxide` | 3 |
+
+Voir aussi [[Chaîne uranium]], [[Machines]].

@@ -1,0 +1,73 @@
+---
+tags: [projet, mod-uranium, logique]
+---
+
+# Fiche rapide
+
+Point d'entrée à lire en premier pour toute question sur le mod. Retour : [[Mod Uranium]]
+
+## Quelle note lire selon la question
+| Question sur… | Note |
+|---|---|
+| Matériaux, recettes, étapes uranium/plutonium | [[Chaîne uranium]] |
+| Arbre technologique, nœuds, progression | [[Arbre technologique]] |
+| Une machine précise | [[Machines]] |
+| Recette, slots, FE, durée d'une machine | [[Recettes des machines]] |
+| Recette de craft (grille), alambic, forge | [[Recettes de craft]] |
+| Réacteur : chaleur, vapeur, SCRAM, explosion | [[Réacteur]] |
+| Câbles, solaire, éolienne, batterie, FE | [[Énergie]] |
+| Tuyaux, eau, refroidissement | [[Fluides et tuyaux]] |
+| Dimension, biome, mobs, minerais | [[Monde et créatures]] |
+| Modèles 3D, style, demandes de textures | [[Modèles Blockbench]] |
+| Comment faire un modèle ou une texture (règles de Paul, conventions) | [[Guide modèles et textures]] |
+| Procédures de GUI : FE, température, eau, progression | [[Guide modèles et textures]] (section « Procédures de GUI ») |
+| Textures (chemins, catégories) | [[Textures]] |
+| Un élément ou fichier précis | [[Inventaire des éléments]], [[Workspace]] |
+| Écrire ou modifier dans le workspace (registre, GUI, procédures, blocs), erreurs de compilation | [[Erreurs et pièges]] (règle n°1 : MCreator fermé) |
+| Chantiers en cours, à faire | [[Systèmes techniques]] |
+| Historique des changements | [[Journal]] |
+| Vue d'ensemble visuelle des chaînes | [[Chaîne nucléaire.canvas]] |
+
+## Identité
+- Mod ID `uranium`, version 0.0.1, auteur `moddeurs`, NeoForge ≥ 26.1.2.95, Minecraft 26.1.2, GeckoLib et JEI optionnels
+- Workspace : `C:\Users\lolmo\Documents\mcreator` (`uranium.mcreator`) ; vault : `C:\Users\lolmo\Documents\claude`
+- Paul fait les textures ; Claude fait la logique et les modèles
+
+## Chaîne en une ligne
+Ordre de l'arbre technologique (5 systèmes, 89 nœuds obligatoires + 1 boss bonus = 90) : Metals (acier, plomb) → Thorium (boss bonus) → Uranium → Radium → Plutonium ; craft et machines verrouillés tant que la technologie précédente n'est pas découverte (voir [[Arbre technologique]])
+Radium (branche annexe) : pitchblende → concasseur → séparateur → CIPU → concentré radiférent → cristalliseur → cristal radiférent → Encapsulating unit (+ capsule vide) → capsule radiférente → analyseur XRF → capsule validée (60 %) ou invalide (40 %)
+minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafluorure → centrifugeuse → U-235 / U-238 → pastille → barre (+ zicronium) → réacteur → barre usagée → bassin → retraitement (PUREX) → nitrate Pu → calcination → PuO2 → MOX / cœur de plutonium
+
+## Chiffres clés
+- Centrifugeuse : ≥ 1000 FE requis ; 20 % d'enrichi par cycle de 2 s ; 1 appauvri par cycle ; retire 10 000 FE à l'état 400
+- Concasseur : 20 ticks (1 s) par item, uranium brut → ×2 concassé ; pitchblende → 0 ou 1 poudre
+- Durées : centrifugeuse 2 s, séparateur 5 s, cristalliseur 6 s, retraitement 5 s, calcination 5 s, bassin 30 s (128 FE/tick et 12 d'eau par barre) ; détails dans [[Recettes des machines]]
+- Retraitement : sort nitrate de plutonium ×1 + uranium appauvri ×2 + déchets ×1
+- Crafts clés : pastille ×3 = 7 lingots de plomb + marteau + 1 enrichi ; barre = 3 pastilles + 2 zicronium ; MOX = 2 PuO2 + 1 appauvri + 2 zicronium ; 9 appauvri → 1 enrichi ; fluor, hexafluorure et concentré liquéfié = alambic (voir [[Recettes de craft]])
+- CIPU : 30 FE/tick, 80 ticks (4 s), concentré → radiférent ou sable → silicium
+- Réacteur : chaleur 0–100 (fusion à 100), vapeur 0–16 000, capacité 8000, profondeur 0–15 (défaut 8) ; énergie = 64 × (15 − profondeur) / 15 × (1 + 0,5 × MOX) FE/tick ; MOX = +50 % de puissance
+- Fusion : cratère de rayon 12, explosion puissance 25, dégâts 60 dans ~20 blocs
+- Tuyau : capacité 500, transfert max 40 par tick, équilibrage si écart > 4
+- Machines thermiques (`Rcmachinethermal`) : chaleur 0–100, gain 0,5 en marche, refroidissement 0,04 + 0,003 × chaleur, +0,6 avec eau au-dessus de 40 (eau −1 par tick), surchauffe à 95 (retour à 60), eau max 4000
+- Barres de GUI : FE 0–20 (pas 1000) ou 0–7 (pas 2500), chaleur = rcHeat ÷ 5, eau = rcWater ÷ 200, progression 0–8
+- Éolienne : 32 FE (pluie/orage + ciel), 16 FE (clair + ciel ou pluie sans ciel), 8 FE (clair sans ciel)
+- Panneau solaire : 48 FE/tick (clair + ciel), 24 FE/tick (pluie ou orage + ciel), 12 FE/tick (pluie + orage + ciel)
+- ForgeFlow : compte à rebours de 300 ticks ; câble actif = `forgeFlow` 1024
+
+## Pièges de nommage
+- Préfixe `Rc` = procédures « reactor control » (réacteur, mais aussi séparateur, CIPU, bassin, etc.)
+- Formes de câbles et tuyaux : E F I L LC LCC LT LTC S T TC TX TXC TXCC X XC (+ N pour le modèle de câble) ; le sens exact de chaque lettre n'est pas documenté
+- Élément `Foo` ↔ fichier Java `FooProcedure.java` ; fichiers de modèles en minuscules (`crusher.json`)
+- `Penchblende` est l'orthographe du mod pour la pitchblende ; `Prossesor` pour le processeur
+- L'œuf de spawn du cerf cristallin s'appelle `crystalstag_spawn_egg` ; l'ancien id `crystalstagspawnegg` (et l'élément `Crystalstagspawnegg`) a été supprimé le 2026-12-03
+
+## Trous connus
+- Recettes de craft introuvables : capsule vide, Encapsulating unit, analyseur XRF, acier (Steel), marteau, concasseur, centrifugeuse, séparateur, CIPU, cristalliseur, réacteur, solaire, éolienne, batterie, câbles, seau d'acide sulfurique (détail dans [[Recettes de craft]])
+- Recettes des outils et armures en uranium : cassées (ingrédient `deleted_mod_element`)
+- Arbre technologique : le nœud `pitch_ore` pointe par défaut sur `rawradiumore` (l'ancien `penchblendeore` n'existe plus) ; le système Radium ne peut pas être terminé en survie tant que la capsule vide n'est pas obtenable (voir [[Arbre technologique]])
+- Almanach de l'arbre : aucun butin renseigné pour le poisson-chat muté, le cerf cristallin ni le boss Thorium (appels `mob(...)` sans `drop(...)`) ; la section DROPS affiche « No drops listed yet »
+- Boss Thorium (`thoriumboss`) : 10 PV, pas de spawn naturel (œuf créatif seulement), pas de butin, mort scénarisée (120 ticks puis explosion) ; nœud bonus de l'arbre, non bloquant, crédité au joueur le plus proche dans 40 blocs lors de l'auto-destruction
+- Concasseur : 10 000 FE retirés par tick de broyage (probable valeur de test, à confirmer)
+- Valeur exacte de l'évent « fermé » du réacteur : à vérifier
+- Presse hydraulique et générateur à charbon : pas d'élément correspondant dans le workspace
+- Fluides réels (réservoirs NeoForge, seaux) : à faire après les fluides virtuels

@@ -1,0 +1,251 @@
+{
+  "main": {
+    "id": "4034a21a297c9851",
+    "type": "split",
+    "children": [
+      {
+        "id": "acba22b5db03e941",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "38d8981f262fa8db",
+            "type": "leaf",
+            "pinned": true,
+            "state": {
+              "type": "galaxy-view",
+              "state": {},
+              "pinned": true,
+              "icon": "orbit",
+              "title": "Galaxy view"
+            }
+          },
+          {
+            "id": "406b3b0552d3f3a6",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Vue graphique"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "678b8277e1167a07",
+    "type": "split",
+    "children": [
+      {
+        "id": "fa30260eed149e7d",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "621617b7b92fd536",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorateur de fichiers"
+            }
+          },
+          {
+            "id": "0e517d7430c98a68",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Rechercher"
+            }
+          },
+          {
+            "id": "388c9da314602a12",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Signets"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "a94f152e3baa57bd",
+    "type": "split",
+    "children": [
+      {
+        "id": "f026258f35aff13d",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "044f4c4af5a5507b",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": true,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Rétroliens"
+            }
+          },
+          {
+            "id": "2fd9abbb3e1ed6e8",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Liens sortants"
+            }
+          },
+          {
+            "id": "de1b16b76778a73d",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Mots-clés"
+            }
+          },
+          {
+            "id": "34d726b226e3e556",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Toutes les propriétés"
+            }
+          },
+          {
+            "id": "819e4c8babfc406d",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Plan"
+            }
+          }
+        ],
+        "currentTab": 4
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Ouvrir le sélecteur rapide": false,
+      "graph:Ouvrir la vue graphique": false,
+      "canvas:Créer un nouveau canvas": false,
+      "daily-notes:Ouvrir la note quotidienne": false,
+      "templates:Insérer le modèle": false,
+      "command-palette:Ouvrir la palette de commandes": false,
+      "bases:Créer une nouvelle base": false,
+      "galaxy-view:Open Galaxy View": false,
+      "3d-graph:3D Graph": false,
+      "github-sync:Sync with Remote": false
+    }
+  },
+  "active": "406b3b0552d3f3a6",
+  "lastOpenFiles": [
+    "Projets/Mod Uranium/Exports/cerf_cristallin_v2_glowmask.png",
+    "Projets/Mod Uranium/Exports/cerf_cristallin_v2.png",
+    "Projets/Mod Uranium/Exports/cerf_cristallinAnimation.java",
+    "Projets/Mod Uranium/Exports/Modelcerf_cristallin.java",
+    "Projets/Mod Uranium/Erreurs et pièges.md",
+    "Projets/Mod Uranium/Exports/_lecture_rc_m_xtal.txt",
+    "Projets/Mod Uranium/Exports/_lecture_rc_m_xtal.bin",
+    "Projets/Mod Uranium/Recettes de craft.md",
+    "Projets/Mod Uranium/Recettes des machines.md",
+    "Projets/Mod Uranium/Exports/_orphelins_workspace/item_analyseur_xrf.mtl",
+    "Projets/Mod Uranium/Exports/_orphelins_workspace/item_analyseur_xrf.obj",
+    "Projets/Mod Uranium/Exports/_orphelins_workspace/custom_analyseur_xrf.json",
+    "Projets/Mod Uranium/Exports/_orphelins_workspace",
+    "Projets/Mod Uranium/Exports/analyseur_xrf.json.textures",
+    "Projets/Mod Uranium/Exports/analyseur_xrf.json",
+    "Projets/Mod Uranium/Textures/screens/code_generated_image.png",
+    "Projets/Mod Uranium/Textures/screens/crusher_progress_sheet_72x48x9.png",
+    "Projets/Mod Uranium/Textures/screens/coolingpoolgui.png",
+    "Projets/Mod Uranium/Textures/screens/cipugui.png",
+    "Projets/Mod Uranium/Textures/screens/centrifugegui.png",
+    "Projets/Mod Uranium/Textures/screens/centrifuge_progress_sheet_72x48x9.png",
+    "Projets/Mod Uranium/Textures/screens/calcinationfurnacegui.png",
+    "Projets/Mod Uranium/Textures/screens/background.png",
+    "Projets/Mod Uranium/Guide modèles et textures.md",
+    "Projets/Mod Uranium/Inventaire des éléments.md",
+    "Projets/Mod Uranium/Captures/analyseur_xrf.png",
+    "_Claude.md",
+    "Projets/Mod Uranium/Chaîne nucléaire.canvas",
+    "Projets/Mod Uranium/Textures - Interfaces.md",
+    "Projets/Mod Uranium/Textures - Entités et armures.md",
+    "Projets/Mod Uranium/Textures - Objets.md",
+    "Projets/Mod Uranium/Textures - Blocs.md",
+    "Projets/Mod Uranium/Journal.md",
+    "Projets/Mod Uranium/Textures.md",
+    "Projets/Mod Uranium/Fiche rapide.md",
+    "Projets/Mod Uranium/Workspace/Fichiers - Données et config.md",
+    "Projets/Mod Uranium/Workspace/Fichiers - Code Java.md",
+    "Projets/Mod Uranium/Workspace/Fichiers - Modèles.md",
+    "Projets/Mod Uranium/Workspace/Éléments - Monde et mobs.md",
+    "Projets/Mod Uranium/Workspace/Éléments - Procédures Rc.md",
+    "Projets/Mod Uranium/Workspace/Éléments - Chaîne nucléaire.md",
+    "Projets/Mod Uranium/Énergie.md",
+    "UraniumAxeRecipe.md",
+    "Projets/Mod Uranium/Workspace/Éléments - Matériaux et minerais.md",
+    "Projets/Mod Uranium/Workspace/Éléments - Recettes.md",
+    "Projets/Mod Uranium/Workspace/Éléments - Outils et armures.md",
+    "Projets/Mod Uranium/Workspace/Éléments - Câbles et tuyaux.md"
+  ]
+}
