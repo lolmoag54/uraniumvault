@@ -18,16 +18,6 @@
               "icon": "orbit",
               "title": "Galaxy view"
             }
-          },
-          {
-            "id": "406b3b0552d3f3a6",
-            "type": "leaf",
-            "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Vue graphique"
-            }
           }
         ]
       }
@@ -199,8 +189,18 @@
   },
   "active": "38d8981f262fa8db",
   "lastOpenFiles": [
-    "Projets/Mod Uranium/Exports/cerf_cristallin_v2_glowmask.png",
-    "Projets/Mod Uranium/Exports/cerf_cristallin_v2.png",
+    "Projets/Mod Uranium/Textures/item/resin_clump.png",
+    "Projets/Mod Uranium/Textures/item/pale_oak_sign_1.png",
+    "Projets/Mod Uranium/Textures/item/pale_oak_sign.png",
+    "Projets/Mod Uranium/Textures/item/diamond_sword_1.png",
+    "Projets/Mod Uranium/Textures/item/diamond_sword.png",
+    "Projets/Mod Uranium/Textures/block/pastilleuse.png",
+    "Projets/Mod Uranium/Textures/block/analyseur_xrf.png",
+    "Projets/Mod Uranium/Textures/entities/lien_thorium_uranium.png",
+    "Projets/Mod Uranium/Textures/entities/cerf_cristallin_glowmask.png",
+    "Projets/Mod Uranium/Textures/entities/cerf_cristallin.png",
+    "Projets/Mod Uranium/Textures/_archives/cerf_cristallin_glowmask_2026-11-25.png",
+    "Projets/Mod Uranium/Textures/_archives",
     "Projets/Mod Uranium/Exports/cerf_cristallinAnimation.java",
     "Projets/Mod Uranium/Exports/Modelcerf_cristallin.java",
     "Projets/Mod Uranium/Erreurs et pièges.md",
@@ -213,18 +213,8 @@
     "Projets/Mod Uranium/Exports/_orphelins_workspace/custom_analyseur_xrf.json",
     "Projets/Mod Uranium/Exports/_orphelins_workspace",
     "Projets/Mod Uranium/Exports/analyseur_xrf.json.textures",
-    "Projets/Mod Uranium/Exports/analyseur_xrf.json",
-    "Projets/Mod Uranium/Textures/screens/code_generated_image.png",
-    "Projets/Mod Uranium/Textures/screens/crusher_progress_sheet_72x48x9.png",
-    "Projets/Mod Uranium/Textures/screens/coolingpoolgui.png",
-    "Projets/Mod Uranium/Textures/screens/cipugui.png",
-    "Projets/Mod Uranium/Textures/screens/centrifugegui.png",
-    "Projets/Mod Uranium/Textures/screens/centrifuge_progress_sheet_72x48x9.png",
-    "Projets/Mod Uranium/Textures/screens/calcinationfurnacegui.png",
-    "Projets/Mod Uranium/Textures/screens/background.png",
     "Projets/Mod Uranium/Guide modèles et textures.md",
     "Projets/Mod Uranium/Inventaire des éléments.md",
-    "Projets/Mod Uranium/Captures/analyseur_xrf.png",
     "_Claude.md",
     "Projets/Mod Uranium/Chaîne nucléaire.canvas",
     "Projets/Mod Uranium/Textures - Interfaces.md",
