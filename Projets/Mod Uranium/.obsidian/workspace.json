@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "a022f8fe0bd17913",
+        "id": "dace44d421e2c9f0",
         "type": "tabs",
         "children": [
           {
-            "id": "7062a81a35d60899",
+            "id": "b10bcb044ce7c593",
             "type": "leaf",
             "state": {
               "type": "graph",
@@ -178,9 +178,10 @@
       "daily-notes:Ouvrir la note quotidienne": false,
       "templates:Insérer le modèle": false,
       "command-palette:Ouvrir la palette de commandes": false,
-      "bases:Créer une nouvelle base": false
+      "bases:Créer une nouvelle base": false,
+      "github-sync:Sync with Remote": false
     }
   },
-  "active": "7062a81a35d60899",
+  "active": "b10bcb044ce7c593",
   "lastOpenFiles": []
 }

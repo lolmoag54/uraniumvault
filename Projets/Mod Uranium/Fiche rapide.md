@@ -65,8 +65,8 @@ minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafl
 - Recettes de craft introuvables : capsule vide, Encapsulating unit, analyseur XRF, acier (Steel), marteau, concasseur, centrifugeuse, séparateur, CIPU, cristalliseur, réacteur, solaire, éolienne, batterie, câbles, seau d'acide sulfurique (détail dans [[Recettes de craft]])
 - Recettes des outils et armures en uranium : cassées (ingrédient `deleted_mod_element`)
 - Arbre technologique : le nœud `pitch_ore` pointe par défaut sur `rawradiumore` (l'ancien `penchblendeore` n'existe plus) ; le système Radium ne peut pas être terminé en survie tant que la capsule vide n'est pas obtenable (voir [[Arbre technologique]])
-- Almanach de l'arbre : aucun butin renseigné pour le poisson-chat muté, le cerf cristallin ni le boss Thorium (appels `mob(...)` sans `drop(...)`) ; la section DROPS affiche « No drops listed yet »
-- Boss Thorium (`thoriumboss`) : 10 PV, pas de spawn naturel (œuf créatif seulement), pas de butin, mort scénarisée (120 ticks puis explosion) ; nœud bonus de l'arbre, non bloquant, crédité au joueur le plus proche dans 40 blocs lors de l'auto-destruction
+- Butins des mobs (2026-12-08, compilés, non testés en jeu) : poisson-chat → morue ×1–2 + déchets de fission ×1 (30 %) ; cerf → cristal radiférent ×1–2 (50 %) ; boss → uranium enrichi ×4, lâché 3 s après sa mort (sinon `Thoriumbossmort` l'efface)
+- Boss Thorium (`thoriumboss`) : 10 PV, pas de spawn naturel (œuf créatif seulement), butin différé de 3 s, mort scénarisée (120 ticks puis explosion) ; nœud bonus de l'arbre, non bloquant, crédité au joueur le plus proche dans 40 blocs lors de l'auto-destruction
 - Concasseur : 10 000 FE retirés par tick de broyage (probable valeur de test, à confirmer)
 - Valeur exacte de l'évent « fermé » du réacteur : à vérifier
 - Presse hydraulique et générateur à charbon : pas d'élément correspondant dans le workspace

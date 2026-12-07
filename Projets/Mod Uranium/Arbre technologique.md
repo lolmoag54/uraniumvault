@@ -205,7 +205,11 @@ Détail des slots et des GUI : [[Recettes des machines]] ; recettes de craft : [
 - Touche **M** depuis l'arbre (ou clic sur **Mobs** dans l'en-tête).
 - Trois mobs : poisson-chat muté (`poissonchatte`, aquatique), cerf cristallin (`crystalstag`, montable et attiré par le minerai de radium brut) et boss Lien Thorium-Uranium (`thoriumboss`, nœud bonus Thorium).
 - Fiche détaillée : **portrait 3D holographique** du mob (entité cliente mise en cache, créée via `EntityType.create`, rendue avec `InventoryScreen.renderEntityInInventoryFollowsAngle`), dans une vitrine simple (cadre + sol), avec une rotation douce qui suit la souris. Le boss garde un badge **BOSS** et une couleur or.
-- Affiche nom, id, info et section **DROPS**. Chaque butin a une pastille colorée selon la chance (vert ≥ 100 %, or ≥ 30 %, rouge sinon), une barre de chance et un lien vers l'arbre. Aucun butin n'est renseigné pour l'instant : les trois appels `mob(...)` n'ont pas de `drop(...)`, donc « No drops listed yet ».
+- Affiche nom, id, info et section **DROPS**. Chaque butin a une pastille colorée selon la chance (vert ≥ 100 %, or ≥ 30 %, rouge sinon), une barre de chance et un lien vers l'arbre. Butins renseignés le 2026-12-08 (choix de Frivolus) :
+  - Poisson-chat muté : morue ×1–2 (100 %), déchets de fission `fissionwaste` ×1 (30 %)
+  - Cerf cristallin : cristal radiférent `radiferouscrystal` ×1–2 (50 %)
+  - Boss Thorium : uranium enrichi `enricheduranium` ×4 (100 %), lâché 3 s après sa mort (voir [[Monde et créatures]])
+- Les vrais drops en jeu viennent des tables de butin `data/uranium/loot_table/entities/<mob>.json` (fichiers ajoutés à la main, hors MCreator) et, pour le boss, de `GameBus.bossLoot` ; les `drop(...)` de l'almanach ne font que les afficher : **modifier les deux ensemble**.
 - Clic sur un mob = le sélectionner ; clic sur un butin = retour à l'arbre sur le nœud correspondant s'il est révélé ; **↑/↓** change de mob ; **M/K/E/Échap** ferme.
 
 ## Ponder : scènes animées façon Create (2026-12-06)
@@ -238,7 +242,7 @@ Classe `PonderScreen` dans `UraniumTechTree.java` (avant `Draw`). Bouton **How i
 - **Capsule invalide** : 40 % des analyses seulement ; le nœud finira par se débloquer, mais pas du premier coup.
 - **Nom** : le nœud `rdiderous_capsule` s'appelle « Radiferous capsule » dans l'arbre ; l'objet s'appelle encore « Rdiderous capsule » en jeu (nom d'affichage de Paul, voir [[Erreurs et pièges]] §7).
 - **`pitch_ore`** : pointé sur `rawradiumore` par défaut ; à confirmer avec Paul si le futur minerai de radium aura un autre nom.
-- **Almanach** : aucun butin renseigné pour les trois mobs ; ajouter des `drop(...)` quand les drops seront connus.
+- **Almanach** : butins renseignés le 2026-12-08 ; garder `drop(...)`, les tables `loot_table/entities/` et `bossLoot` synchronisés. Compilé avec succès, pas encore testé en jeu.
 - **Boss Thorium** : `thoriumboss` a 10 PV, pas de spawn naturel, pas de butin et une mort scénarisée (séquence de 120 ticks puis explosion) ; il reste un nœud bonus tant que le combat n'est pas finalisé.
 - **Panneau de détail** : la section Plutonium est affichée pour tous les nœuds ; le libellé devient « NEXT IN PLUTONIUM » sur un nœud Plutonium.
 
