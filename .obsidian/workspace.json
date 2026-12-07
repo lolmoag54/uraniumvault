@@ -29,8 +29,7 @@
               "title": "Vue graphique"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -198,7 +197,7 @@
       "github-sync:Sync with Remote": false
     }
   },
-  "active": "406b3b0552d3f3a6",
+  "active": "38d8981f262fa8db",
   "lastOpenFiles": [
     "Projets/Mod Uranium/Exports/cerf_cristallin_v2_glowmask.png",
     "Projets/Mod Uranium/Exports/cerf_cristallin_v2.png",
