@@ -2,21 +2,85 @@
   "collapse-filter": true,
   "search": "",
   "showTags": false,
-  "showAttachments": false,
+  "showAttachments": true,
   "hideUnresolved": false,
   "showOrphans": true,
-  "collapse-color-groups": true,
-  "colorGroups": [],
-  "collapse-display": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "file:\"Mod Uranium\"",
+      "color": {
+        "a": 1,
+        "rgb": 16774338
+      }
+    },
+    {
+      "query": "tag:#textures",
+      "color": {
+        "a": 1,
+        "rgb": 16763042
+      }
+    },
+    {
+      "query": "path:\"Projets/Mod Uranium/Textures\"",
+      "color": {
+        "a": 1,
+        "rgb": 14723839
+      }
+    },
+    {
+      "query": "tag:#workspace",
+      "color": {
+        "a": 1,
+        "rgb": 3073750
+      }
+    },
+    {
+      "query": "tag:#design",
+      "color": {
+        "a": 1,
+        "rgb": 16740039
+      }
+    },
+    {
+      "query": "tag:#modeles",
+      "color": {
+        "a": 1,
+        "rgb": 16757575
+      }
+    },
+    {
+      "query": "tag:#logique",
+      "color": {
+        "a": 1,
+        "rgb": 8255999
+      }
+    },
+    {
+      "query": "path:Projets",
+      "color": {
+        "a": 1,
+        "rgb": 9090303
+      }
+    },
+    {
+      "query": "file:Bienvenue",
+      "color": {
+        "a": 1,
+        "rgb": 7239297
+      }
+    }
+  ],
+  "collapse-display": false,
   "showArrow": false,
-  "textFadeMultiplier": 0,
-  "nodeSizeMultiplier": 1,
-  "lineSizeMultiplier": 1,
-  "collapse-forces": true,
-  "centerStrength": 0.518713248970312,
-  "repelStrength": 10,
-  "linkStrength": 1,
-  "linkDistance": 250,
-  "scale": 1,
-  "close": true
+  "textFadeMultiplier": -1,
+  "nodeSizeMultiplier": 1.3,
+  "lineSizeMultiplier": 0.4,
+  "collapse-forces": false,
+  "centerStrength": 0,
+  "repelStrength": 20,
+  "linkStrength": 0.625365853658537,
+  "linkDistance": 30,
+  "scale": 0.02152871844243027,
+  "close": false
 }

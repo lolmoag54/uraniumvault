@@ -1,0 +1,76 @@
+---
+tags: [projet, minecraft, mcreator, mod, pièges]
+statut: à relire avant toute écriture dans le workspace
+---
+
+# Erreurs et pièges (à relire avant d'écrire dans le workspace)
+
+Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle pour ne pas les refaire. Source : la mise en place des GUI et de la logique de l'Encapsulating unit et de l'analyseur XRF (2026-11-29). Voir aussi [[Journal]], [[Machines]], [[Guide modèles et textures]].
+
+## 1. MCreator ouvert écrase `uranium.mcreator`
+- **Symptôme** : les entrées ajoutées à la main dans `uranium.mcreator` (GUI, procédures, objets) disparaissent. Arrivé deux fois, au build puis à une sauvegarde, tant que MCreator restait ouvert.
+- **Conséquence** : les blocs pointent vers des éléments que MCreator ne connaît plus → la compilation Java échoue avec `cannot find symbol class <Nom>guiMenu` (ex. `EncapsulatingunitguiMenu`, `XRFanalyserguiMenu`).
+- **Règle** :
+  1. Demander à Paul de **fermer MCreator complètement, sans sauvegarder**, et attendre sa confirmation.
+  2. Copier `uranium.mcreator` en `uranium.mcreator.bak_<sujet>` (les sauvegardes se numérotent : `bak_gui_xrf_encap`, `2`, `3`).
+  3. Éditer le registre.
+  4. Dire à Paul de rouvrir le workspace puis de lancer **Build & Gradle → Regenerate Code** avant de recompiler.
+- Ne jamais éditer `uranium.mcreator` ni les blocs pendant que MCreator tourne.
+
+## 2. Un `.mod.json` sans entrée dans le registre est ignoré
+- Créer `elements/<Nom>.mod.json` ne suffit pas : il faut aussi une entrée dans `mod_elements` de `uranium.mcreator`.
+- Entrée minimale, à insérer juste après `"mod_elements": [` : `name`, `type` (`gui`, `procedure`, `item`, `block`…), `compiles: false`, `locked_code: false`, `registry_name`, `metadata: {files: []}`, `path` (ex. `~/machines`). MCreator remplit le reste.
+- `registry_name` : `XRFanalyser` → `xr_fanalyser`, donc `XRFanalysergui` → `xr_fanalysergui` (la fonte de casse insère un `_`). Les classes générées gardent le nom de l'élément : `XRFanalyserguiMenu`.
+- Une entrée écrite à la main reste `compiles: false` tant que **Regenerate Code** n'a pas été lancé : le code Java n'existe pas avant.
+
+## 3. Référence à un élément inconnu → MCreator retire le champ du bloc
+- Quand un bloc référençait `onTickUpdate: Rcencaptick` alors que la procédure n'était pas enregistrée, MCreator a **supprimé** le champ `onTickUpdate` du `.mod.json` du bloc à sa sauvegarde.
+- **Règle** : enregistrer d'abord les procédures et GUI, puis (re)poser les champs sur les blocs. Après un incident, **revérifier** `onTickUpdate`, `guiBoundTo`, `customProperties` de chaque bloc touché. Test sans rien modifier : `edit_file` avec `dryRun: true` (message d'erreur si la chaîne est absente).
+
+## 4. Vérifier ce que Paul a ajouté avant de créer
+- Pendant mon travail, Paul avait créé lui-même `Validanalysis` (rapport valide) ; j'avais créé un doublon `Validanalysisreport`.
+- **Règle** : avant de créer des objets, lister `elements/` (`search_files`) pour repérer ce que Paul a ajouté, et réutiliser ses éléments. Je ne supprime pas ses fichiers ; un doublon à moi est déplacé dans `Exports/_orphelins_*`.
+
+## 5. Contraintes des outils (fichiers)
+- **PNG** : `read_media_file` détecte les PNG par leur contenu, donc copier en `.bin` ou `.txt` ne permet **pas** de lire les octets bruts. Les essais ont laissé des fichiers parasites dans `Exports/` (`_lecture_rc_m_xtal.bin`, `.txt`) : aucun outil ne permet de supprimer, **ne pas créer de fichiers temporaires dans le vault ni le workspace**.
+- On ne peut pas écrire de binaire (PNG) avec `write_file` ; `copy_file` copie bien les binaires (fonds de GUI). Les PNG nouveaux (ex. `rc_m_encap.png`) sont générés dans le conteneur puis donnés à Paul, qui les dépose dans `textures/screens/`.
+- Vérifier les accents après `edit_file` (un « Leçon » est sorti mal encodé et a dû être corrigé).
+
+## 6. Recette pour un nouveau GUI de machine (ce qui a marché)
+- Copier la **géométrie** d'une machine existante : cristalliseur (2 entrées + 1 sortie, entrées en 185,63 / 185,85, sortie 251,73, flèche 211,74, barre FE 133,57, overlay en 126,38, décalage d'inventaire Y 3) ou séparateur (1 entrée en 191,73, sorties 251,63 / 251,85, overlay en 125,37, décalage 0).
+- Fond du GUI : copie du fond de la machine modèle sous le nom `<registry_name du GUI>.png` (`encapsulatingunitgui.png`, `xr_fanalysergui.png`).
+- Panneau `rc_m_*.png` : un par machine, pastille de **couleur unique** (déjà prises : jaune-orange retraitement, violet centrifugeuse, vert séparateur, teal cristalliseur, rouge calcinateur, bleu CIPU et bassin, orange concasseur ; ajoutés : magenta Encapsulating unit, blanc XRF).
+- Flèche : `rc_arrow.png` (9 images) avec une procédure qui renvoie 0–8 selon la propriété 0–100 du bloc (`Rcxtalprogress` sert de modèle). Barre FE : `rc_bar_energy.png` (21 images) avec `Rcreppower` (palier de 1000 FE, plein à 20 000), à utiliser avec une capacité de 20 000 FE.
+- Libellés : largeur de police ≈ 6 px par lettre (5 pour `t`, 3 pour `l`, 2 pour `.`). Sur le bord droit, un libellé à x=271 déborde au-delà de ≈ 26 px (« Waste » est déjà coupé) → abréviations (`Caps.`, `Cryst.`, `Rep.`). Un libellé à gauche d'un slot en x=185 doit commencer après la barre FE (x ≥ 150).
+- Procédure de tick : modèle `Rcxtaltick` (hors client → si entrées OK et énergie ≥ coût → extraire l'énergie → si propriété ≥ 100 consommer/produire et remettre à 0, sinon +1 ; sinon propriété à 0). Tirage aléatoire : bloc `math_random_number_between` (comme `Uraniumcentrifugerecipe`).
+- Bloc : `hasInventory`, `inventorySize`, `inventoryInSlotIDs` / `OutSlotIDs`, `hasEnergyStorage` (20 000, entrée/sortie 200), `guiBoundTo`, `openGUIOnRightClick: true`, propriété entière 0–100, `tickRate: 1`, `onBlockAdded: Crusherblockadded` (rend la machine connectable aux câbles ; `GrossebatterieBlockAdded` sur le XRF était une copie par erreur), `onTickUpdate`.
+
+## 7. Noms à ne pas « corriger »
+- `Rdiderouscapsule` (capsule radiférente, nom abrégé par erreur), `Radiferouscapsuleanalysed` (capsule valide), `Emptycapsule`, `Radiferouscrystal` (avec « y ») : respecter ces noms tels quels dans les procédures et GUI, sinon la référence casse. Texture provisoire : `texure_a_faire`.
+- `crystalstag_spawn_egg` : l'ancien id `crystalstagspawnegg` et l'élément `Crystalstagspawnegg` ont été supprimés le 2026-12-03. Utiliser le nouveau dans l'arbre et l'almanach, sinon l'icône est vide.
+- `Thoriumboss` : nom de registre `thoriumboss`, nom affiché « Thoriumboss » ; le lore l'appelle « Lien Thorium-Uranium ». Le nœud d'arbre utilise l'id d'entité `thoriumboss`.
+
+## 8. Décisions à demander plutôt qu'à deviner
+- Le taux de réussite de l'analyseur (70 % valide) a été choisi par défaut, sans réponse de Paul : à modifier dans `Rcxrftick` si besoin. Règle : poser la question quand la règle de jeu change le comportement, et noter dans le [[Journal]] si une valeur a été prise par défaut.
+
+## 9. Test « slot vide » : vérifier le numéro de slot
+- **Corrigé par Paul le 2026-11-30** : `RcxrftickProcedure.java` lit bien les slots 1 et 2 pour les sorties. La règle ci-dessous reste valable pour les prochaines machines.
+- Dans `Rcxrftick`, les blocs `slot N == Blocks.AIR` des sorties lisaient le **slot 0** (copié de l'entrée) au lieu des slots 1 et 2 : la machine ne démarrait jamais avec des sorties vides.
+- **Règle** : pour chaque test de sortie (vide OU déjà la bonne capsule), le slot testé comme vide doit être le même que celui testé comme capsule. Relire les numéros de slot après tout copier-coller de blocs.
+- « Définir » dans un slot écrase la pile (quantité 1) : pour empiler, mettre quantité = quantité actuelle du slot + 1.
+
+## Liste de contrôle avant de rendre la main à Paul
+1. MCreator fermé ? sauvegarde du registre faite ?
+2. Chaque GUI / procédure / objet créé est dans `mod_elements` ?
+3. Chaque bloc touché a encore `guiBoundTo`, `customProperties`, `onTickUpdate` ?
+4. Éléments déjà créés par Paul réutilisés (pas de doublon) ?
+5. PNG à déposer par Paul listés ? Fichiers temporaires évités ?
+6. Paul sait qu'il faut rouvrir MCreator puis **Regenerate Code** ?
+7. [[Journal]] et notes concernées mises à jour ?
+
+
+## Sources Minecraft/NeoForge pour lire l'API (2026-12-06)
+- Les sources lisibles sont dans `Documents\mcreator\ref` (voir [[Ponder - animations]] §3 pour le script d'extraction). **Toujours filtrer sur la version du projet (26.1.2.95)** : le cache Gradle contient d'autres versions de NeoForge et une extraction non filtrée mélange des classes incompatibles (ex. fabrique de PiP `Supplier` vs `Function<BufferSource, ...>`). Vérifier `ref\_sources.txt`.
+- Minecraft patché : `Documents\mcreator\build\moddev\artifacts\minecraft-patched-26.1.2.95-sources.jar` ; NeoForge : `.gradle\caches\modules-2\files-2.1\net.neoforged\neoforge\26.1.2.95\...\neoforge-26.1.2.95-sources.jar`.
+- Avant d'utiliser une méthode du GUI/rendu 26.1, la chercher dans `ref` : l'API a beaucoup changé (`GuiGraphicsExtractor`, `extractRenderState`, `Identifier`, `MouseButtonEvent`, `KeyEvent`).
+- Claude n'a pas de shell dans les sessions Claude.ai : il ne peut pas compiler. Tout code livré sans compilation doit être signalé comme tel, et les risques listés (voir [[Ponder - animations]] §9).

@@ -1,34 +1,26 @@
 {
   "main": {
-    "id": "975c6c3f33063046",
+    "id": "4034a21a297c9851",
     "type": "split",
     "children": [
       {
-        "id": "ab81a2cde39da43e",
+        "id": "acba22b5db03e941",
         "type": "tabs",
         "children": [
           {
-            "id": "c7f8996cb0932cf4",
+            "id": "38d8981f262fa8db",
             "type": "leaf",
+            "pinned": true,
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Bienvenue.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Bienvenue"
+              "type": "galaxy-view",
+              "state": {},
+              "pinned": true,
+              "icon": "orbit",
+              "title": "Galaxy view"
             }
-          }
-        ]
-      },
-      {
-        "id": "215bb48770d90529",
-        "type": "tabs",
-        "children": [
+          },
           {
-            "id": "0c52d102a988dcb7",
+            "id": "406b3b0552d3f3a6",
             "type": "leaf",
             "state": {
               "type": "graph",
@@ -43,15 +35,15 @@
     "direction": "vertical"
   },
   "left": {
-    "id": "a803b0f325238c7e",
+    "id": "678b8277e1167a07",
     "type": "split",
     "children": [
       {
-        "id": "cc8b8026aea9415b",
+        "id": "fa30260eed149e7d",
         "type": "tabs",
         "children": [
           {
-            "id": "5a727125e68b2ce5",
+            "id": "621617b7b92fd536",
             "type": "leaf",
             "state": {
               "type": "file-explorer",
@@ -66,7 +58,7 @@
             }
           },
           {
-            "id": "e2db56900410a0b6",
+            "id": "0e517d7430c98a68",
             "type": "leaf",
             "state": {
               "type": "search",
@@ -83,7 +75,7 @@
             }
           },
           {
-            "id": "9333b72a40b43b4b",
+            "id": "388c9da314602a12",
             "type": "leaf",
             "state": {
               "type": "bookmarks",
@@ -102,21 +94,20 @@
     "width": 300
   },
   "right": {
-    "id": "b0f4577dfdb85595",
+    "id": "a94f152e3baa57bd",
     "type": "split",
     "children": [
       {
-        "id": "ed0de6d78eb8d445",
+        "id": "f026258f35aff13d",
         "type": "tabs",
         "children": [
           {
-            "id": "b979e2d459c551a5",
+            "id": "044f4c4af5a5507b",
             "type": "leaf",
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Bienvenue.md",
-                "collapseAll": false,
+                "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
                 "showSearch": false,
@@ -129,12 +120,11 @@
             }
           },
           {
-            "id": "a611c0735abc2947",
+            "id": "2fd9abbb3e1ed6e8",
             "type": "leaf",
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Bienvenue.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -143,7 +133,7 @@
             }
           },
           {
-            "id": "ad068b248d233e78",
+            "id": "de1b16b76778a73d",
             "type": "leaf",
             "state": {
               "type": "tag",
@@ -158,7 +148,7 @@
             }
           },
           {
-            "id": "4476e70bcac60c13",
+            "id": "34d726b226e3e556",
             "type": "leaf",
             "state": {
               "type": "all-properties",
@@ -172,12 +162,11 @@
             }
           },
           {
-            "id": "aeb1b843515d6f9e",
+            "id": "819e4c8babfc406d",
             "type": "leaf",
             "state": {
               "type": "outline",
               "state": {
-                "file": "Bienvenue.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -186,7 +175,8 @@
               "title": "Plan"
             }
           }
-        ]
+        ],
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
@@ -201,11 +191,60 @@
       "daily-notes:Ouvrir la note quotidienne": false,
       "templates:Insérer le modèle": false,
       "command-palette:Ouvrir la palette de commandes": false,
-      "bases:Créer une nouvelle base": false
+      "bases:Créer une nouvelle base": false,
+      "galaxy-view:Open Galaxy View": false,
+      "3d-graph:3D Graph": false,
+      "github-sync:Sync with Remote": false
     }
   },
-  "active": "c7f8996cb0932cf4",
+  "active": "38d8981f262fa8db",
   "lastOpenFiles": [
-    "Bienvenue.md"
+    "Projets/Mod Uranium/Exports/cerf_cristallin_v2_glowmask.png",
+    "Projets/Mod Uranium/Exports/cerf_cristallin_v2.png",
+    "Projets/Mod Uranium/Exports/cerf_cristallinAnimation.java",
+    "Projets/Mod Uranium/Exports/Modelcerf_cristallin.java",
+    "Projets/Mod Uranium/Erreurs et pièges.md",
+    "Projets/Mod Uranium/Exports/_lecture_rc_m_xtal.txt",
+    "Projets/Mod Uranium/Exports/_lecture_rc_m_xtal.bin",
+    "Projets/Mod Uranium/Recettes de craft.md",
+    "Projets/Mod Uranium/Recettes des machines.md",
+    "Projets/Mod Uranium/Exports/_orphelins_workspace/item_analyseur_xrf.mtl",
+    "Projets/Mod Uranium/Exports/_orphelins_workspace/item_analyseur_xrf.obj",
+    "Projets/Mod Uranium/Exports/_orphelins_workspace/custom_analyseur_xrf.json",
+    "Projets/Mod Uranium/Exports/_orphelins_workspace",
+    "Projets/Mod Uranium/Exports/analyseur_xrf.json.textures",
+    "Projets/Mod Uranium/Exports/analyseur_xrf.json",
+    "Projets/Mod Uranium/Textures/screens/code_generated_image.png",
+    "Projets/Mod Uranium/Textures/screens/crusher_progress_sheet_72x48x9.png",
+    "Projets/Mod Uranium/Textures/screens/coolingpoolgui.png",
+    "Projets/Mod Uranium/Textures/screens/cipugui.png",
+    "Projets/Mod Uranium/Textures/screens/centrifugegui.png",
+    "Projets/Mod Uranium/Textures/screens/centrifuge_progress_sheet_72x48x9.png",
+    "Projets/Mod Uranium/Textures/screens/calcinationfurnacegui.png",
+    "Projets/Mod Uranium/Textures/screens/background.png",
+    "Projets/Mod Uranium/Guide modèles et textures.md",
+    "Projets/Mod Uranium/Inventaire des éléments.md",
+    "Projets/Mod Uranium/Captures/analyseur_xrf.png",
+    "_Claude.md",
+    "Projets/Mod Uranium/Chaîne nucléaire.canvas",
+    "Projets/Mod Uranium/Textures - Interfaces.md",
+    "Projets/Mod Uranium/Textures - Entités et armures.md",
+    "Projets/Mod Uranium/Textures - Objets.md",
+    "Projets/Mod Uranium/Textures - Blocs.md",
+    "Projets/Mod Uranium/Journal.md",
+    "Projets/Mod Uranium/Textures.md",
+    "Projets/Mod Uranium/Fiche rapide.md",
+    "Projets/Mod Uranium/Workspace/Fichiers - Données et config.md",
+    "Projets/Mod Uranium/Workspace/Fichiers - Code Java.md",
+    "Projets/Mod Uranium/Workspace/Fichiers - Modèles.md",
+    "Projets/Mod Uranium/Workspace/Éléments - Monde et mobs.md",
+    "Projets/Mod Uranium/Workspace/Éléments - Procédures Rc.md",
+    "Projets/Mod Uranium/Workspace/Éléments - Chaîne nucléaire.md",
+    "Projets/Mod Uranium/Énergie.md",
+    "UraniumAxeRecipe.md",
+    "Projets/Mod Uranium/Workspace/Éléments - Matériaux et minerais.md",
+    "Projets/Mod Uranium/Workspace/Éléments - Recettes.md",
+    "Projets/Mod Uranium/Workspace/Éléments - Outils et armures.md",
+    "Projets/Mod Uranium/Workspace/Éléments - Câbles et tuyaux.md"
   ]
 }

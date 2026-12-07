@@ -1,0 +1,205 @@
+---
+tags: [projet, mod-uranium, modeles, textures]
+---
+
+# Guide modèles et textures
+
+Retour : [[Mod Uranium]] · [[Fiche rapide]] · Voir aussi : [[Modèles Blockbench]], [[Textures]]
+
+Objectif : Claude applique ces règles sans que Paul ait à les réexpliquer. Chaque règle est marquée **[Paul]** (décidée ou demandée par Paul) ou **[convention]** (pratique technique habituelle, à confirmer si Paul veut autre chose).
+
+## Qui fait quoi
+- **[Paul]** Paul fait les textures lui-même ; Claude s'occupe de la logique (procédures, création des blocs, GUI) et des modèles.
+- **[Paul]** Exceptions où Paul a demandé la texture à Claude : câbles (texture partagée), tuyaux, éolienne, cerf cristallin, et les versions « éteintes » de la centrifugeuse et du réacteur.
+- **[Paul]** Paul donne accès à MCreator et à Blockbench quand c'est utile (serveur `blockbench` dans la config de Claude Desktop, `http://localhost:3000/bb-mcp`, Blockbench ouvert).
+
+## Style visuel
+- **[Paul]** Machines nucléaires : texture **sombre et usée**, dans le style du concasseur. Références : `nuclear_machines_worn.png`, `crusher.png`, `reacteur_inox_use.png`.
+- **[Paul]** Modèles détaillés, **proches de leur équivalent réel**, avec texture usée : concasseur, réacteur, centrifugeuse, panneau solaire, bassin de refroidissement, usine de retraitement, four de calcination.
+- **[Paul]** La batterie a une **texture différente** des machines nucléaires.
+- **[Paul]** Les états éteints existent en plus pour la centrifugeuse et le réacteur (`centrifugeuse_off.png`, `reacteur_off.png`).
+
+## Demandes précises par objet
+| Objet | Règles |
+|---|---|
+| Concasseur | Modèle très détaillé |
+| Réacteur | Détaillé, proche du réel, texture sombre et usée, version éteinte |
+| Centrifugeuse | Même style, version éteinte |
+| Panneau solaire | Même style sombre et usé |
+| Bassin, retraitement, calcination | Plus détaillés, proches de l'équivalent réel, texture usée |
+| Batterie | **Un seul modèle**, **plusieurs textures** (une par niveau de charge), pour connaître le niveau d'un coup d'œil. Existant : `battery_0` à `battery_5` |
+| Câbles électriques | Tenus par des barres en métal ; **même texture pour toutes les formes**, un peu usée ; **meilleure résolution** ; cuivre bien reconnaissable ; **chaque extrémité montre du cuivre qui sort** |
+| Tuyaux (pipes) | Faits **à partir de tous les `.bbmodel` de câbles** ; texture usée **un peu cuivrée**, partagée par toutes les formes ; fonctionnent comme les câbles (formes qui s'adaptent aux voisins) |
+| Éolienne | Projet GeckoLib Block de Paul : groupes `tronc` / `elice` / `electrical` ; animations `working_slow` / `working_mid` / `working_fast` ; textures existantes : `eolienne`, `_allumee`, `_eteinte`, `_glowmask` |
+| Cerf cristallin | Modded Entity (plus GeckoLib) : **4 blocs de haut**, cristaux verts **émissifs**, texture **256×256**, animations `walk` / `run` ; plan de vues fourni par Paul |
+
+## Conventions techniques (Blockbench → MCreator)
+- **[convention]** Blocs fixes : format Blockbench « Java Block/Item » (JSON). Un bloc fait 16 unités ; les éléments doivent rester entre −16 et 32 sur chaque axe.
+- **[convention]** Blocs et mobs animés : **GeckoLib** (éolienne = GeckoLib Block) ou **Modded Entity** avec modèle/animations Java (cerf cristallin, boss Thorium), animations nommées et reliées aux procédures (`WindturbineConditionDeLecture` Slow / Medium / Fast).
+- **[convention]** Textures en puissances de 2 (16, 32, 64, 128…), densité de pixels cohérente sur un même modèle, dépliage UV propre, pas de faces inutiles cachées.
+- **[Paul]** **Éviter le z-fighting** (bug de texture où deux faces au même endroit se battent pour s'afficher et scintillent ; constaté sur la pastilleuse) :
+  - ne jamais laisser deux faces dans le même plan qui se chevauchent (cubes superposés avec un dessus, un dessous ou un côté au même niveau) ;
+  - pas de pièces rondes faites de carrés tournés superposés à la même hauteur : utiliser des tranches côte à côte, sans chevauchement (disque en paliers) ;
+  - un détail posé sur une surface (trous, boulons, plaques) dépasse d'au moins 0,1 unité, pas 0,01 à 0,05 ;
+  - supprimer les faces jamais visibles (dessous posé sur le socle, faces internes) ;
+  - avant de livrer, vérifier par script qu'aucune paire de cubes n'a de faces coplanaires qui se chevauchent, puis regarder le modèle de près dans Blockbench.
+- **[convention]** Émissif GeckoLib : fichier à part au nom `<texture>_glowmask.png` (exemples : `eolienne_glowmask`, `cerf_cristallin_glowmask`).
+- **Noms de fichiers (observés dans le workspace)** : minuscules avec `_`, accents évités. Suffixes : `_off` / `_eteinte` éteint, `_allumee` allumé, `_usee` / `_use` / `_worn` usé, `_glowmask` émissif, `_0` à `_5` niveaux de charge.
+- **Emplacements** : modèles dans `models/<nom>.json` (+ `.json.textures`, fichier de correspondance des textures créé par MCreator) ; textures dans `src/main/resources/assets/uranium/textures/` (`block/`, `item/`, `entities/`, `screens/`, `models/armor/`).
+- **Câbles et tuyaux** : une forme par combinaison de voisins : `E F I L LC LCC LT LTC S T TC TX TXC TXCC X XC` (+ `N` côté câbles). Chaque forme a son modèle (`electrical_cable_<forme>.json`, `pipe_<forme>.json`) et son élément (`Cable<Forme>`, `Coolantpipe<Forme>`). Voir [[Énergie]] et [[Fluides et tuyaux]].
+- **Armures** : deux couches de modèle porté (`*_layer_1.png`, `*_layer_2.png`) + quatre icônes d'objet par armure.
+
+## Textures de GUI (`textures/screens/<machine>gui.png`)
+Base : trois captures d'écran fournies par Paul (Reprocessing plant, Centrifuge, Mineral separator). Tout nouveau GUI de machine doit reprendre le même modèle. Marquage : **[capture]** = observé sur les captures, **[déduit]** = déduit du code du mod, à confirmer par Paul.
+
+### Éléments communs à tout GUI de machine [capture]
+1. **Cadre extérieur** gris clair avec ombre, comme une fenêtre.
+2. **Barre de titre** sombre : nom de la machine en **MAJUSCULES**, police pixel monospace claire, alignée à gauche.
+3. **Pastille carrée de couleur** en haut à droite de la barre de titre, **une couleur par machine** (jaune-orangé pour le retraitement, violet pour la centrifugeuse, vert pour le séparateur).
+4. **Panneau intérieur** très sombre (noir-bleuté) avec de petits points aux quatre coins (vis).
+5. **Barre FE** à gauche : tube vertical sombre à graduations, étiquette « FE » en dessous.
+6. **Cases de la machine** : carrés gris à bord clair, avec **une étiquette courte en anglais** à côté de chaque case quand il y en a plusieurs (Rod, HNO3, TBP, Powder, Conc., Rock…).
+7. **Flèche noire** entre les entrées et les sorties (progression).
+8. **Inventaire du joueur** sous le panneau : 3 rangées de 9 cases, puis la hotbar séparée par un petit espace ; fond gris clair, cases grises à bord clair. Identique dans tous les GUI : le recopier tel quel d'un GUI existant.
+
+### Ce que chaque GUI doit contenir
+| Machine | Titre | Pastille | Barres | Entrées (étiquettes) | Sorties (étiquettes) | Statut |
+|---|---|---|---|---|---|---|
+| Retraitement (`reprocessingplantgui`) | REPROCESSING PLANT | jaune-orangé | FE | Rod, HNO3, TBP | Pu, U, Waste | [capture] |
+| Centrifugeuse (`centrifugegui`) | CENTRIFUGE | violet | FE | 1 case sans étiquette | 2 cases sans étiquette | [capture] |
+| Séparateur (`splittergui`) | MINERAL SEPARATOR | vert | FE, T (chaleur), H2O (eau) | Powder | Conc., Rock | [capture] |
+| Concasseur (`crushergui`) | CRUSHER | à choisir | FE, et T si la chaleur est affichée | minerai | poudre | [déduit] |
+| CIPU (`cipugui`) | nom à choisir | à choisir | FE | concentré, sable | concentré radiférent, silicium | [déduit] |
+| Cristalliseur (`crystallizergui`) | CRYSTALLIZER | à choisir | FE | concentré liquéfié, base | cristal radiférent | [déduit] |
+| Bassin (`coolingpoolgui`) | COOLING POOL | à choisir | FE, H2O | Rod | Rod refroidie | [workspace] : le bassin consomme 128 FE par tick et de l'eau |
+| Calcination (`calcinationfurnacegui`) | CALCINATION FURNACE | à choisir | FE | nitrate de plutonium, acide oxalique | PuO2 | [déduit] |
+
+Rappel des règles de couleur : jamais la même pastille pour deux machines. Vérifier si les couleurs correspondent aux icônes `rc_m_*` du panneau du réacteur (non vérifié).
+
+### Règles de fabrication
+- **[convention]** MCreator ne dessine pas les cases : la texture doit contenir les cadres de cases **exactement aux coordonnées des slots** définis dans l'éditeur de GUI. Cadre de 18×18 px, commençant 1 px avant la position du slot (zone d'objet de 16×16 au centre).
+- **Marche à suivre** : noter les positions (x, y) de tous les slots, étiquettes, barres et de la flèche dans l'éditeur MCreator, puis dessiner autour.
+- **Barres et flèche** : le fond dessine le tube et la flèche vides ; le remplissage est animé par les feuilles d'images existantes : `energy_bar_sheet_16x48x8` (barre FE, zone de 16×48), `energy_gauge_sheet_64x64x8`, `crusher_progress_sheet_72x48x9` et `centrifuge_progress_sheet_72x48x9` (flèche de progression). Les tailles sont lues dans les noms de fichiers : à vérifier avant de dessiner. Pour la chaleur et l'eau, voir `rc_bar_heat` et `rc_bar_water`.
+- **Texte** : titre et étiquettes en police pixel monospace sur la capture ; les reproduire à l'identique. Vérifier dans l'éditeur de GUI s'ils sont dessinés dans la texture ou ajoutés comme libellés MCreator.
+- **Rien ne doit dépasser du cadre** : l'étiquette « Waste » paraît coupée au bord droit sur la capture du retraitement. Garder au moins 4 px de marge ou raccourcir le texte.
+- **Style** : un GUI est propre, plat et sombre, lisible. Il n'a pas l'aspect « usé » des blocs.
+- **Cohérence** : mêmes positions de barre FE, même bloc d'inventaire, mêmes bords et mêmes points de coin dans tous les GUI. Reprendre le fichier d'un GUI existant comme base.
+- **Taille du fichier** : reprendre celle d'un GUI existant (relever les dimensions dans le workspace, non notées ici).
+
+### Liste de contrôle pour un nouveau GUI
+1. Titre en majuscules + pastille de couleur unique
+2. Barres utiles : FE, T si la machine chauffe, H2O si elle utilise de l'eau
+3. Une case par entrée et par sortie, avec étiquettes si plus d'une
+4. Flèche de progression
+5. Inventaire identique aux autres
+6. Alignement testé dans MCreator, étiquettes non coupées
+
+## Procédures de GUI : énergie (FE), température, eau, progression
+Source : procédures lues dans le workspace (`Rcsplit*`, `Rcthermalsplit`, `Rcmachinethermal`, `Rcreppower`, `Rcpoolwater`, `Crusherpowerbar`). **[workspace]** = lu dans le code ; **[déduit]** = généralisé à d'autres machines, à confirmer.
+
+### Principe commun [workspace]
+Chaque barre ou flèche d'un GUI est une image animée (feuille d'images). Une procédure d'affichage **renvoie un nombre = le numéro de l'image à montrer**. Chaque machine a donc :
+- une procédure de **tick** (logique + copie des valeurs dans le bloc) ;
+- une procédure d'**affichage par barre** : FE, température, eau, progression.
+
+| Affichage | Nom type | Renvoie | Images dans la feuille | Source de la valeur |
+|---|---|---|---|---|
+| FE | `<machine>power` | 0 à 20 (pas de 1000 FE) ou 0 à 7 (pas de 2500 FE, concasseur) | 21 ou 8 | énergie stockée du bloc |
+| Température | `<machine>heat` | 0 à 20 | 21 | propriété de bloc `heat` = `rcHeat` ÷ 5 |
+| Eau | `<machine>water` | 0 à 20 | 21 | propriété de bloc `water` = `rcWater` ÷ 200 |
+| Progression | `<machine>progress` | 0 à 8 (pas de 12,5 %) | 9 | propriété de progression de la machine |
+
+Règle : nombre d'images de la feuille = valeur maximale + 1. Cela correspond aux feuilles existantes : `energy_bar_sheet_16x48x8` (8 images, barre FE du concasseur) et `*_progress_sheet_72x48x9` (9 images, flèches). Les barres à 21 images (FE, chaleur, eau du séparateur et du retraitement) sont [déduit].
+
+### Prérequis dans l'élément bloc MCreator
+- Propriétés de bloc entières : `heat` (0–20), `water` (0–20) et une propriété de progression propre à la machine (`separating` 0–100 pour le séparateur ; `centrifugation` jusqu'à 400 pour la centrifugeuse). Si une propriété manque, la procédure d'affichage renvoie −1 et l'image est fausse.
+- Capacité d'énergie (FE) sur le bloc.
+- Données du bloc : `rcHeat` (0–100), `rcWater` (0–4000), `rcWorking`, `rcHot`, `rcMInit`, `rcFluid`, `rcSink`, `rcCap`.
+
+### FE (électricité) [workspace]
+- **Lire** : l'énergie stockée passe par la capacité `Capabilities.Energy.BLOCK` du bloc (`EnergyHandler`, `getAmountAsInt()`, API de transfert de NeoForge 26.1). Dans MCreator, c'est le bloc « énergie stockée du bloc ».
+- **Afficher** : `image = min(N−1, ⌊énergie ÷ pas⌋)`. `Rcreppower` : pas de 1000, 0 sous 1000, 20 à partir de 20 000. `Crusherpowerbar` : 0 à vide, puis pas de 2500, 7 au-dessus de 15 000 ; `Centrifugeenergyprocedure` est identique (8 images, même feuille).
+- **Incohérence connue** : `Rcsplitpower` renvoie **1** dès que l'énergie est entre 0 et 999 (même à vide), car son premier test est `< 0` : l'image 0 n'est jamais utilisée. Si la barre vide doit s'afficher vide, tester `< 1000 → 0` comme `Rcreppower`.
+- **Consommer** (dans le tick) : ouvrir une transaction, `extract(montant)`, puis valider (`Transaction.openRoot()`, `extract(n, tx)`, `tx.commit()`). Coûts relevés : séparateur 20 FE par tick de travail ; centrifugeuse ≥ 1000 FE requis puis 10 000 retirés à l'état 400 ; surchauffe : 1 000 000 retirés pour tout vider.
+
+### Température [workspace]
+1. Le tick de la machine appelle d'abord `Rcthermal<machine>` (ex. `Rcthermalsplit`). Elle met `rcWorking` à vrai quand la progression est > 0, à faux sinon, puis appelle `Rcmachinethermal`.
+2. `Rcmachinethermal` est **commune à toutes les machines : ne pas la dupliquer**. Au premier tick elle initialise `rcFluid` = vrai, `rcSink` = vrai, `rcCap` = 4000. À chaque tick :
+   - gain **0,5** si la machine travaille et n'est pas « chaude » ;
+   - refroidissement **0,04 + 0,003 × chaleur** ;
+   - s'il y a de l'eau et chaleur > 40 : refroidissement **+0,6** et eau **−1** ;
+   - chaleur bornée entre 0 et 100 ;
+   - `rcHot` passe à vrai à **95** et revient à faux à **60** ; tant qu'elle est vraie, toute l'énergie est retirée et la machine s'arrête.
+3. Le tick copie `rcHeat ÷ 5` dans la propriété `heat`.
+4. L'affichage (`Rcsplitheat`) renvoie la propriété `heat`.
+- **Conséquence calculée [déduit]** : sans eau, une machine qui tourne en continu finit par atteindre 95 et se bloque. Avec de l'eau, la chaleur se stabilise vers 40.
+
+### Eau [workspace]
+- L'eau arrive par les tuyaux dans `rcWater` (voir [[Fluides et tuyaux]]), plafonnée à `rcCap` (4000 pour les machines thermiques) ; `Rcmachinethermal` en consomme 1 par tick quand la chaleur dépasse 40.
+- Le tick copie `rcWater ÷ 200` dans la propriété `water` (0–20).
+- L'affichage (`Rcsplitwater`, `Rcpoolwater`) renvoie la propriété `water`.
+
+### Progression (flèche) [workspace]
+- Le tick incrémente la propriété de progression à chaque tick valide (séparateur : +1 jusqu'à 100, puis production), et la remet à 0 si la recette n'est plus valide.
+- `Rcsplitprogress` convertit la propriété en 9 images (0 à 8) par paliers de 12,5 %.
+
+### Squelette d'un tick de machine (modèle : `Rcsplittick`) [workspace]
+1. Côté serveur seulement.
+2. Appeler `Rcthermal<machine>`.
+3. Vérifier la recette : entrée dans le slot 0, sorties vides ou du bon objet avec moins de 64, énergie suffisante.
+4. Si c'est bon : extraire l'énergie ; si la progression est ≥ 100, retirer 1 entrée, ajouter 1 à chaque sortie et remettre la progression à 0 ; sinon l'augmenter de 1.
+5. Sinon : progression à 0.
+6. Copier `rcHeat ÷ 5` dans `heat` et `rcWater ÷ 200` dans `water`.
+
+### Liste de contrôle : ajouter FE, température ou eau à un GUI
+1. Propriétés de bloc `heat`, `water` et progression créées avec les bonnes bornes
+2. Tick de la machine qui appelle `Rcthermal<machine>` et copie les valeurs
+3. Une procédure d'affichage par barre qui renvoie le numéro d'image
+4. Feuille d'images avec le bon nombre d'images (valeur max + 1)
+5. Barre ajoutée dans le GUI MCreator comme image animée liée à la procédure
+6. Texture de fond avec le tube vide à la bonne place (voir la section précédente)
+7. Test en jeu : machine à vide, en marche, avec et sans eau
+
+## Procédure de Claude pour une demande de modèle ou de texture
+1. Lire cette note et la [[Fiche rapide]] ; ne pas redemander le style ni les conventions.
+2. Ouvrir seulement 1 à 3 textures de référence du dossier `Textures/` du vault (chaque image coûte des tokens).
+3. Créer ou modifier le modèle dans Blockbench via le serveur `blockbench` quand il est connecté, sinon livrer le fichier et dire où il est.
+4. Contrôler le z-fighting **et les limites des UV (0 à 16)** par script avant de livrer, puis regarder le modèle de près.
+5. Respecter les formes, les états (allumé / éteint / usé) et les suffixes ci-dessus.
+6. Ne pas écraser un fichier du workspace sans demande explicite de Paul.
+7. Mettre à jour le vault : [[Modèles Blockbench]], [[Textures]] si besoin, et une ligne dans le [[Journal]].
+
+## Modèle de demande (prompt de Paul)
+À copier pour chaque nouveau modèle, avec la photo jointe. **Remplir les quatre champs entre crochets** : s'ils restent vides, Claude doit les redemander avant de commencer.
+
+```
+Fais-moi un modèle 3D Blockbench de la machine sur la photo jointe, pour le Mod Uranium.
+
+- Nom du modèle : [nom_en_minuscules]
+- Rôle dans le mod : [ex. presse à pastilles, étape U-235 → pastille]
+- Taille : [1 bloc / plusieurs blocs]
+- États à prévoir : [aucun / allumé + éteint]
+
+Avant de commencer, lis sur Obsidian la Fiche rapide puis « Guide modèles et textures », et applique-le sans me redemander le style. Le plus important :
+- format Java Block/Item, front au nord, cubes rangés en groupes nommés en français ;
+- modèle détaillé et proche de la vraie machine, même disposition que la photo ;
+- texture faite par toi, sombre et usée comme le concasseur, même densité de pixels que crusher.png ;
+- aucun z-fighting : vérifie-le par script, puis regarde le modèle de près avant de me le livrer ;
+- n'écris rien dans le workspace MCreator sans me demander.
+
+À la fin, montre-moi une capture du modèle, dis-moi ce qu'il reste à enregistrer, puis mets à jour « Modèles Blockbench » et le Journal.
+```
+
+### Leçons de l'analyseur XRF (à appliquer sans qu'on le demande)
+- **[convention]** Vue de face (depuis le nord), l'ouest (x = 0) est à **droite** : placer les éléments en conséquence pour garder la disposition de la photo.
+- **[convention]** **Toutes les coordonnées UV entre 0 et 16**, sans exception : une seule face qui déborde d'une fraction de pixel fait rejeter tout le modèle par Minecraft (cube plein violet, journal : « Cannot compute translucency out of bounds »). À vérifier par script en même temps que le z-fighting.
+- **[convention]** L'export JSON doit contenir une section `textures` (`"0": "<nom>"`, `"particle": "<nom>"`), sinon `#0` ne pointe vers rien.
+- **[convention]** Livrer aussi le fichier `<nom>.json.textures` (format `mappings` → `default` → `map`, comme `crusher.json.textures`) ; le modèle doit être dans `mcreator/models/` (bibliothèque de MCreator), pas seulement dans `src/`.
+- **[convention]** Vitre ou pièce semi-transparente : le bloc doit être en transparence **TRANSLUCENT** dans MCreator (CUTOUT la rend opaque).
+- **[convention]** Dans MCreator : texture principale (« Bas / principal ») et texture de particule = la texture du modèle.
+- **[convention]** Donner à chaque cube une origine centrée sur lui-même : sinon Blockbench trie mal les faces translucides et cache l'intérieur derrière la vitre (sans effet sur l'export si aucun cube n'est tourné).
+- **[convention]** Une autorisation d'écrire dans le workspace vaut pour l'action demandée : la redemander pour chaque nouvelle écriture (le contrôle de sécurité bloque sinon).
+
+## À vérifier
+- Résolutions exactes des textures de machines et des câbles (non relevées)
+- Besoins de texture pour pastille, barre MOX, barre usagée et acide sulfurique (aucune texture identifiée, voir [[Textures - Objets]])

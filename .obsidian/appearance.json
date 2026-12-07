@@ -1,3 +1,9 @@
 {
-  "showRibbon": false
+  "showRibbon": false,
+  "enabledCssSnippets": [
+    "graph-neon"
+  ],
+  "theme": "obsidian",
+  "accentColor": "#000000",
+  "cssTheme": "Blackbird"
 }
