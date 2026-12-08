@@ -81,25 +81,26 @@ Côté serveur (`TechTreeCommon.GameBus`) :
 - **K** en jeu (KeyMapping catégorie MISC, rebindable dans les options).
 - Bouton **☢** ajouté à côté de la grille de craft dans l'inventaire (survie et créatif) ; il clignote quand un nouveau nœud a été débloqué.
 - Depuis l'écran, **K** ou **E** referme.
+- **Animations (2026-12-08)** : à l'ouverture, l'en-tête descend, le pied de page monte, la légende/mini-carte/panneau glissent depuis les bords, l'arbre fait un léger zoom depuis le centre (0,93 → 1) et un balayage lumineux traverse l'écran (0,38 s). À la fermeture (Échap, K, E), tout se replie en 0,22 s avant de rendre la main au jeu ; les clics et touches sont ignorés pendant ce temps. Les icônes sont masquées sous 35 % d'ouverture (elles ne savent pas s'estomper).
 
 ### Commandes
 | Action | Commande |
 |---|---|
 | Sélectionner un nœud | clic gauche |
 | Déplacer la vue | clic gauche + glisser |
-| Zoomer | molette (0,2× à 2,5×) |
+| Zoomer | molette (0,2× à 2,5×) ; le cadrage automatique ne descend plus sous 0,40× |
 | Défiler le panneau de détail | molette au-dessus du panneau |
 | Rechercher | clic sur le champ, taper (24 caractères max), Entrée/Échap pour quitter |
 | Filtrer par catégorie | **Tab** (cycle), **0** (tout), **1–8** (catégorie) |
 | Filtrer par statut | bouton **All / Avail / Done** |
 | Réinitialiser la vue | **R** |
-| Rejouer l'animation de construction | **B** |
+| Rejouer l'animation de construction | **B** (le bouton **Build again** a été retiré le 2026-12-08) |
 | Prochaine étape | **N** ou bouton **NEXT** de la mini-carte |
 | Mini-carte tactique | clic pour recentrer la vue ; le cadre blanc montre la zone visible |
 | Tracer le chemin d'un nœud | bouton **Trace** du panneau de détail |
 | Almanach des mobs | **M**, bouton **Mobs** de l'en-tête ou bouton **Almanac** du panneau |
 | Fermer | **Échap** (panneau puis écran), **K** ou **E** |
-| Changer de système | onglets, boutons **< Back / Next >**, pastilles de secteur en bas |
+| Changer de système | onglets ou pastilles de secteur en bas (la barre **< Back / Next >** a été retirée le 2026-12-08, doublon des onglets) |
 | Navigation almanach | **↑/↓** pour changer de mob, clic sur un butin pour le retrouver dans l'arbre |
 
 ### Affichage
@@ -107,14 +108,15 @@ Côté serveur (`TechTreeCommon.GameBus`) :
 - Fond sobre : dégradé vertical, grille statique discrète, léger lavis de la couleur du système actif et ombres haute/basse. Plus de filigrane, de poussière, de scanlines, de bande de balayage ni de compteur Geiger.
 - Nœuds en cartes simples : plaque sombre, liseré de catégorie à gauche, icône et pastille d'état (vert = découvert, or = prochaine étape). Contour doré pulsant pour les prochaines étapes, badge **BOSS** au-dessus du nœud bonus. Les liens sont fins, orthogonaux ou en « Z » (un seul segment incliné), gris pour les liens normaux, or pour les prochaines étapes, blancs pour le chemin sélectionné ; un point mobile discret circule sur les liens utiles. Le brouillard est une carte sombre avec `?`.
 - Mini-carte **TACTICAL** en bas à droite : points des nœuds visibles, cadre du secteur actif, rectangle de la vue et bouton **NEXT**. Plus de topologie ni de balayage radar. Clic sur la carte = recentrer la vue.
-- Pastilles de progression par secteur en bas à gauche (une case + une mini-barre, clic = ouvrir le système), légende des catégories à gauche (clic = filtre), barre de page **< Back / Next >**, boutons **Reset view** et **Build again**.
+- Pastilles de progression par secteur en bas à gauche (une case + une mini-barre, clic = ouvrir le système), légende des catégories à gauche dans un cadre (clic = filtre ; masquée si l'écran fait moins de 430 px de large), bouton **Reset view**.
+- Mise en page adaptée aux grandes échelles d'interface (2026-12-08) : mini-carte masquée si la zone de l'arbre fait moins de 230 px de haut ou si le panneau de détail ne laisse pas 360 px ; message de verrouillage qui nomme le vrai système bloquant (`blockingSystem`, avant : « Finish Thorium (0/0) » alors que c'était Metals qui bloquait).
 - Panneau de détail : statut (`UNLOCKED` / `NEXT STEP` / `LOCKED`), « Have: n », description, boutons **Trace** / **Almanac**, **HOW TO GET** (jusqu'à 4 recettes), **REQUIRES**, **USED FOR**, **NEXT TO PLUTONIUM** (ou **NEXT IN PLUTONIUM** pour un nœud Plutonium ; progression Plutonium, affichée pour tous les nœuds), **DROPPED BY**.
 - Juice de déblocage léger : une onde courte, un flash coloré bref, un toast « TECH UNLOCKED » avec icône et barre de vie, un son de succès ; fin de secteur = bandeau **SECTOR CLEAR**, arbre complet = **CORE ONLINE**. Plus de particules ni d'anneaux multiples.
-- Animations : apparition des nœuds, zoom avec LOD (labels masqués quand on dézoome), pulse des prochaines étapes. Pas d'étoiles, de poussière ni de scanlines.
+- Animations : ouverture/fermeture (voir « Ouverture »), apparition des nœuds, zoom avec LOD (labels masqués quand on dézoome, **icônes toujours visibles**), pulse des prochaines étapes. Pas d'étoiles, de poussière ni de scanlines.
 
 ### Performances (2026-12-05)
 - Les lignes diagonales utilisent un seul quad pivoté (`Draw.thickLine`) au lieu d'un `fill` par pixel ; les anneaux sont dessinés en segments et les dégradés passent par `fillGradient`.
-- Seuls les nœuds et liens à l'écran sont dessinés. LOD : sous 0,34× les nœuds deviennent des plaques sans icône ; les labels n'apparaissent qu'à 0,62× ou au survol.
+- Seuls les nœuds et liens à l'écran sont dessinés. LOD : sous 0,42× les nœuds deviennent des plaques simplifiées (cadre 2 px de la couleur d'état) **avec l'icône agrandie ×1,75** pour rester lisible ; les labels n'apparaissent qu'à 0,62× ou au survol. (Avant le 2026-12-08 l'icône disparaissait : avec une grande échelle d'interface on ne voyait plus que des traits.)
 - Le brouillard est limité à la frontière directe (et au boss bonus) : beaucoup moins de cartes et de liens à dessiner.
 - Suppression des particules, étoiles, poussière, scanlines, balayage radar, halos, anneaux rotatifs et du compteur Geiger.
 
@@ -212,7 +214,8 @@ Détail des slots et des GUI : [[Recettes des machines]] ; recettes de craft : [
 - Les vrais drops en jeu viennent des tables de butin `data/uranium/loot_table/entities/<mob>.json` (fichiers ajoutés à la main, hors MCreator) et, pour le boss, de `GameBus.bossLoot` ; les `drop(...)` de l'almanach ne font que les afficher : **modifier les deux ensemble**.
 - Clic sur un mob = le sélectionner ; clic sur un butin = retour à l'arbre sur le nœud correspondant s'il est révélé ; **↑/↓** change de mob ; **M/K/E/Échap** ferme.
 
-## Ponder : scènes animées façon Create (2026-12-06)
+## Ponder : scènes animées façon Create (2026-12-06, refait le 2026-12-08)
+> **Depuis le 2026-12-08 (v4, demande de Frivolus)** : le bouton **How it works (P)** n'existe **que pour les 12 machines à interface** (concasseur, centrifugeuse, séparateur, CIPU, cristalliseur, encapsulation, XRF, bassin, retraitement, calcination, table en plomb, réacteur). Les minerais et objets n'ont plus de Ponder : leur panneau montre juste les crafts (**HOW TO GET**). Chaque machine a une scène écrite à la main avec une étape qui montre **sa vraie interface** animée. Détails : [[Ponder - animations]] §0. Les paragraphes ci-dessous décrivent les anciennes versions.
 Classe `PonderScreen` dans `UraniumTechTree.java` (avant `Draw`). Bouton **How it works (P)** dans le panneau de détail (touche **P** depuis l'arbre), réservé aux nœuds découverts ou « prochaine étape » (pas de spoiler sur les nœuds verrouillés).
 - **Rendu** : vue isométrique fixe (pas de caméra libre). Plateforme 5×5 en béton blanc/gris, vrais blocs du mod rendus par leur modèle d'objet GUI (`g.item` mis à l'échelle), tri du fond vers l'avant, chute des blocs à l'apparition. Projection : x/z → (±7,07 ; +3,54) px, y → −8,66 px, × un facteur calculé selon la taille de l'écran.
 - **Interface** : en-tête « Thinking about… » + icône + titre, bulle de texte reliée au bloc ciblé, objets qui circulent (redstone = énergie, seau d'eau = eau, ingrédients, résultats), barre d'étapes cliquable, boutons Close / ‹ / Replay / › / Pause. Touches : **→/D** suivant, **←/A** précédent, **R** rejouer, **Espace** pause, **Esc/P/E/K** fermer.
@@ -235,9 +238,9 @@ Classe `PonderScreen` dans `UraniumTechTree.java` (avant `Draw`). Bouton **How i
 - Nouveau système : `TechSystem`, ajout dans `SYSTEMS`, cas dans `off()`.
 
 ## À surveiller
-- **Ponder (2026-12-06, non compilé, non testé en jeu)** : voir la section « Ponder » plus haut. À vérifier au premier lancement : taille/alignement des blocs isométriques (les modèles Blockbench utilisent leur transformation `display.gui`), ordre d'affichage des blocs et fluidité (≈ 40 objets rendus par image).
+- **Ponder** : v4 compilée et **testée en jeu par Claude le 2026-12-08** (concasseur : 3D vue du dessus, étape interface, fermeture). Les 11 autres machines n'ont pas été ouvertes une par une en jeu : vérifier l'alignement des slots et des sprites de leur interface.
 - **Radium en survie** : aucune recette de craft pour la capsule vide, l'Encapsulating unit ni l'analyseur XRF (voir [[Recettes de craft]]) ; Radium ne peut pas être terminé en survie tant que ce n'est pas réglé (en créatif, pas de souci).
-- **Onglets** : avec 6 onglets (All + 5 systèmes), les derniers peuvent être coupés sur un petit écran ; **< Back / Next >** permet quand même de changer de système.
+- **Onglets** : avec 6 onglets (All + 5 systèmes), les derniers peuvent être coupés sur un petit écran ; les pastilles de secteur en bas permettent quand même de changer de système (si l'écran fait au moins 760 px de large).
 - **Verrouillage** : compilé avec succès le 2026-12-04 (`gradlew compileJava`) ; pas encore testé en jeu.
 - **Capsule invalide** : 40 % des analyses seulement ; le nœud finira par se débloquer, mais pas du premier coup.
 - **Nom** : le nœud `rdiderous_capsule` s'appelle « Radiferous capsule » dans l'arbre ; l'objet s'appelle encore « Rdiderous capsule » en jeu (nom d'affichage de Paul, voir [[Erreurs et pièges]] §7).
