@@ -34,6 +34,7 @@ Mod Minecraft développé avec MCreator, centré sur l'uranium, le plutonium et 
 - [[Workspace]] : liens de chaque fichier du workspace vers sa catégorie
 - [[Chaîne uranium]] : matériaux, transformations, utilités
 - [[Arbre technologique]] : les 5 systèmes (Metals, Thorium, Uranium, Radium, Plutonium), tous les nœuds
+- [[Journal arbre technologique]] : où on en est sur l'arbre, historique, à faire ; **tout changement de l'arbre doit y être écrit puis synchronisé** (vault ↔ workspace)
 - [[Ponder - animations]] : écran d'animations explicatives façon Create (rendu 3D PiP, DSL de scènes, contrôles, historique, pièges, pistes d'amélioration, **à lire pour reprendre le travail**)
 - [[Machines]] : concasseur, centrifugeuse, séparateur, cristalliseur, etc.
 - [[Réacteur]] : logique de chaleur, vapeur, SCRAM, fusion du cœur

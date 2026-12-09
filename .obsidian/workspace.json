@@ -189,6 +189,8 @@
   },
   "active": "38d8981f262fa8db",
   "lastOpenFiles": [
+    "Projets/Mod Uranium/Journal arbre technologique.md",
+    "Bienvenue.md",
     "Projets/Mod Uranium/Textures/item/resin_clump.png",
     "Projets/Mod Uranium/Textures/item/pale_oak_sign_1.png",
     "Projets/Mod Uranium/Textures/item/pale_oak_sign.png",
@@ -199,7 +201,6 @@
     "Projets/Mod Uranium/Textures/entities/lien_thorium_uranium.png",
     "Projets/Mod Uranium/Textures/entities/cerf_cristallin_glowmask.png",
     "Projets/Mod Uranium/Textures/entities/cerf_cristallin.png",
-    "Projets/Mod Uranium/Textures/_archives/cerf_cristallin_glowmask_2026-11-25.png",
     "Projets/Mod Uranium/Textures/_archives",
     "Projets/Mod Uranium/Exports/cerf_cristallinAnimation.java",
     "Projets/Mod Uranium/Exports/Modelcerf_cristallin.java",
@@ -234,7 +235,6 @@
     "UraniumAxeRecipe.md",
     "Projets/Mod Uranium/Workspace/Éléments - Matériaux et minerais.md",
     "Projets/Mod Uranium/Workspace/Éléments - Recettes.md",
-    "Projets/Mod Uranium/Workspace/Éléments - Outils et armures.md",
-    "Projets/Mod Uranium/Workspace/Éléments - Câbles et tuyaux.md"
+    "Projets/Mod Uranium/Workspace/Éléments - Outils et armures.md"
   ]
 }

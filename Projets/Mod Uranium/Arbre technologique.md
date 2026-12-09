@@ -7,6 +7,8 @@ tags: [projet, mod-uranium, logique]
 Retour : [[Mod Uranium]] · [[Fiche rapide]]
 Voir aussi : [[Chaîne uranium]] · [[Machines]] · [[Monde et créatures]]
 
+> **Règle :** tout changement de l'arbre est écrit dans [[Journal arbre technologique]] (entrée datée + état actuel) puis synchronisé ici et dans [[Journal]], [[Fiche rapide]] et [[Systèmes techniques]], avec vérification contre le workspace.
+
 Écran personnalisé façon arbre de technologies, propre au mod (les advancements vanilla existent toujours en parallèle). Tout est dans `UraniumTechTree.java` : données de l'arbre, écran, almanach, index des recettes et synchronisation réseau.
 
 ## En bref

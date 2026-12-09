@@ -1,0 +1,76 @@
+---
+tags: [projet, mod-uranium, logique, journal]
+---
+
+# Journal de l'arbre technologique
+
+Retour : [[Mod Uranium]] · [[Arbre technologique]] · [[Journal]] · [[Fiche rapide]]
+
+Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `UraniumPonderPip.java`) : où on en est, ce qui a changé, ce qui reste à faire. La référence technique détaillée est [[Arbre technologique]] ; le détail du Ponder est dans [[Ponder - animations]].
+
+## RÈGLE : à chaque changement
+1. Ajouter ici une entrée datée (plus récent en haut) : ce qui a changé, pourquoi, état de compilation et de test.
+2. Mettre à jour l'état actuel ci-dessous si une valeur change (nombre de nœuds, systèmes, touches, limites).
+3. **Synchroniser** : répercuter dans [[Arbre technologique]], [[Journal]], [[Fiche rapide]], [[Systèmes techniques]] et les notes touchées, puis vérifier le workspace (`C:\Users\lolmo\Documents\mcreator`) contre le vault.
+4. Ne pas modifier le workspace sans le noter ici (et jamais `uranium.mcreator` MCreator ouvert, voir [[Erreurs et pièges]]).
+
+## État actuel (2026-12-07)
+| Point | Valeur |
+|---|---|
+| Fichiers | `UraniumTechTree.java` (~228 Ko, modifié le 2026-12-07), `UraniumPonderPip.java` |
+| Systèmes | Metals → Thorium → Uranium → Radium → Plutonium (chaîne stricte) |
+| Nœuds | 90 = 89 obligatoires (Metals 8, Uranium 47, Radium 22, Plutonium 12) + boss Thorium bonus |
+| Touches | **K** arbre, **M** almanach (depuis l'arbre), **N** prochaine étape, **P** Ponder, **T** repli 2D du Ponder |
+| Verrouillage | crafts (table + grille 2×2) et clic droit machines tant que le nœud n'est pas découvert |
+| Chasses | `gate_uranium` = poisson-chat muté, `gate_radium` = cerf cristallin (attributions proposées par Claude, à confirmer) |
+| Compilation | `gradlew compileJava` réussi le 2026-12-05 pour l'écran ; Ponder v3 écrit le 2026-12-06 **non compilé, non testé** |
+| Test en jeu | **jamais fait** (écran, verrouillage, Ponder) |
+
+## À faire / en attente
+- Lancer le client (`runClient`) : cadrage, taille des cartes, seuil des labels, fluidité du Ponder.
+- Compiler et tester le Ponder 3D (`UraniumPonderPip`, API PiP de Minecraft 26.1) ; sources dans `mcreator\ref`.
+- Ajouter à l'arbre les éléments créés le 2026-12-06 : Motherboard, DRAM, Engravedsilicon, Engravingtool, Central unit (absents de l'arbre ; l'arbre ne contient que `silicon`, `ram`, `processor`).
+- Recettes introuvables qui bloquent Radium en survie : capsule vide, Encapsulating unit, analyseur XRF ; acier, silicium gravé et outil de gravure sans recette.
+- Almanach : aucun `drop(...)` pour les trois mobs.
+- Confirmer `pitch_ore` (pointe sur `rawradiumore`) et les attributions des chasses.
+- Boss Thorium : pas de spawn naturel ni de butin, reste un nœud bonus.
+
+## Historique (plus récent en haut)
+
+### 2026-12-07
+- Création de ce journal. Reprise de tout l'historique des améliorations de l'arbre (ci-dessous) à partir de [[Arbre technologique]], de [[Journal]] et des comptes rendus de Paul.
+- Constat de synchronisation : `UraniumTechTree.java` ne contient pas les cinq éléments électroniques du 2026-12-06 (voir « À faire »).
+
+### 2026-12-06 : Ponder façon Create
+- Demande de Paul : animations explicatives façon Ponder de Create (capture de référence), puis « fait la vue 3D comme Create ».
+- v1 : classe `PonderScreen` dans `UraniumTechTree.java`, scène isométrique, bulles de texte, barre d'étapes, bouton **How it works (P)** ; scènes écrites à la main (énergie, éolienne, refroidissement, réacteur, centrifugeuse) et générées automatiquement pour les autres nœuds.
+- v2 (retour « c'est moche ») : sol en losanges, plateforme auto-dimensionnée, 4 points de vue (Q/E), zoom molette, ombres, câbles et tuyaux dessinés comme des conduits.
+- v3 : vrai rendu 3D via un renderer picture-in-picture (`UraniumPonderPip.java`), blocs réels, caméra orbitale (drag, Q/E, ↑/↓, molette, T pour le repli 2D). Sources Minecraft/NeoForge 26.1.2.95 copiées dans `mcreator\ref`. **Non compilé, non testé.** Piège : la première extraction des sources mélangeait des versions NeoForge.
+- Paul exige un rendu fidèle à Create, sans substituts.
+
+### 2026-12-05 : optimisation et simplification
+- Retour de Paul : « c'est très mal optimisé ça lag et c'est très moche ».
+- Cause du lag : diagonales dessinées pixel par pixel, anneaux point par point, dégradés en dizaines de bandes, halos/biseaux/rivets/anneaux rotatifs sur chaque nœud, particules, étoiles, poussière, scanlines, balayage radar, compteur Geiger, vignette.
+- Corrections : `Draw.thickLine` en un seul quad pivoté, anneaux en segments, `fillGradient`, culling des nœuds et liens hors écran, LOD (sous 0,34× plaques sans icône ; labels à partir de 0,62× ou au survol).
+- Rendu : fond dégradé + grille statique, cartes plates avec liseré de catégorie et pastille d'état, liens fins sans fourreau ni comètes, mini-carte en points avec bouton NEXT, pastilles de secteur, brouillard limité à la frontière directe et au boss, almanach simplifié (vitrine cadre + sol, portrait 3D et badge BOSS conservés). Les 90 nœuds et la progression ne changent pas.
+- `gradlew compileJava` : BUILD SUCCESSFUL. Pas testé en jeu. Rien commité.
+
+### 2026-12-05 (plus tôt) : refonte visuelle « complète »
+- Demande « ajoute-moi tout ça » : plaques biseautées façon circuit imprimé, brouillard de guerre `???`, liens à fourreau et comètes, ambiance par système, mini-carte TACTICAL, anneaux de progression, panneau Trace / Almanac, touche N, toasts TECH UNLOCKED, célébrations SECTOR CLEAR / CORE ONLINE, compteur Geiger, almanach avec portraits 3D holographiques. Remplacée le soir même par la version simplifiée ci-dessus.
+
+### 2026-12-04
+- Boss Thorium intégré comme nœud bonus (`thorium_boss`, `bonusKill`), non bloquant ; crédité au joueur le plus proche (40 blocs) lors de la mort scénarisée.
+- Icônes du cerf corrigées (`crystalstag_spawn_egg`), boss ajouté à l'almanach, superposition `fuelrod` / `ia_leggings` corrigée (armures isolées en colonne 10), scan d'inventaire passé par `canUse`, libellé « NEXT IN PLUTONIUM », onglet Thorium avec progression bonus `0/1`.
+- Compilation réussie.
+
+### 2026-12-01 : refonte à 5 systèmes
+- Ordre voulu par Paul : Metals (acier, plomb) → Thorium → Uranium → Radium → Plutonium ; chaque partie part de la fin de la précédente.
+- Nouveau type de nœud `kill(...)` (champ `kill`, déblocage par `LivingDeathEvent`) ; `gate_uranium` = poisson-chat muté, `gate_radium` = cerf cristallin ; `Raw radium ore` à la fin du Radium.
+- Verrouillage côté serveur : résultat de la table de craft et de la grille 2×2 vidé, clic droit sur les machines annulé si `canUse` est faux. Fioles déplacées dans Uranium. Décalages de colonnes par système (`off()` : 0 / 5 / 9 / 21 / 24).
+
+### 2026-11-30
+- 6 nœuds Radium ajoutés (`encapsulating`, `empty_capsule`, `rdiderous_capsule`, `xrf`, `valid_capsule`, `invalid_capsule`) avec leurs procédés ; `pitch_ore` repointé de `penchblendeore` (disparu) vers `rawradiumore`.
+
+### Avant le 2026-11-30 : première version et réécriture
+- Écran d'arbre à la place des advancements normaux (ceux-ci existent toujours en parallèle), inspiré de SQ-Nuclear (jar `nuclearsq-0_99_4-beta_1` fourni par Paul), 3 systèmes (Radium, Uranium, Plutonium).
+- Réécriture complète de la note [[Arbre technologique]] (structure en sections, tableau des systèmes, détail par système, recettes de machines, guide « Modifier l'arbre », « À surveiller »), avec vérification dans `UraniumTechTree.java` : **K** ouvre l'arbre, **M** ouvre l'almanach depuis l'arbre, le bouton ☢ de l'inventaire ouvre aussi l'arbre et clignote à un nouveau déblocage, almanach sans butin renseigné.
