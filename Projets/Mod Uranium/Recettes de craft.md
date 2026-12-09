@@ -26,6 +26,19 @@ Source : `data/uranium/recipe/*.json` (37 fichiers) et éléments de type recett
 | Barre MOX ×1 | **2 dioxyde de plutonium** (milieu gauche et droite) + 1 uranium appauvri (centre) + 2 zicronium (haut et bas du centre) |
 | Cœur de plutonium ×1 | 4 acier (coins) + 4 lingots de plomb (côtés) + 1 dioxyde de plutonium (centre) |
 
+## Thorium et acier (ajoutés le 2026-12-09)
+| Résultat | Recette |
+|---|---|
+| Acier ×2 | 2 lingots de fer + 1 charbon (sans forme) |
+| Marteau en acier | 3 acier (haut) + 2 bâtons (colonne du milieu) |
+| Réactif de lixiviation | bouteille en verre + poudre à canon + poudre d'os + charbon (sans forme) |
+| Bloc de thorium | 9 lingots de thorium ; et 1 bloc → 9 lingots |
+| Armure thorium | forme vanilla (casque, plastron, jambières, bottes) en lingots de thorium |
+| Broyeur à thorium | fer / piston / fer, silex / tailleur de pierre / silex, 3 fer |
+| Cuve de lixiviation | fer / verre / fer, fer / chaudron / fer, fer / lingot de cuivre / fer |
+| Séchoir de précipitation | fer / verre / fer, verre / fourneau / verre, 3 briques |
+| Four métallurgique | briques / fer / briques, briques / haut fourneau / briques, briques / seau de lave / briques |
+
 ## Alambic (brewing, 200 ticks)
 | Résultat | Fiole / base | Ingrédient |
 |---|---|---|

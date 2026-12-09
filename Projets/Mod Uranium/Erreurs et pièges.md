@@ -59,6 +59,26 @@ Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle p
 - **Règle** : pour chaque test de sortie (vide OU déjà la bonne capsule), le slot testé comme vide doit être le même que celui testé comme capsule. Relire les numéros de slot après tout copier-coller de blocs.
 - « Définir » dans un slot écrase la pile (quantité 1) : pour empiler, mettre quantité = quantité actuelle du slot + 1.
 
+## 10. Ce qui a marché le 2026-12-08 (MCreator 2026.2)
+- **Modifier une procédure sans l'éditeur** : fermer MCreator, modifier le `procedurexml` du `.mod.json` (même format JSON, indentation 2), rouvrir, *Construire & exécuter → Régénérer le code et construire*. Blocs utilisés sans souci : `variables_set_number` / `variables_get_number` (variable `local:nom` déclarée dans `<variables>`), `math_dual_ops` (`ADD`, `MINUS`, `MULTIPLY`, `DIVIDE`), `math_binary_ops` (`GT`, `LT`…), `controls_if`, `coord_y`.
+- **Régénérer le code garde les fichiers ajoutés à la main** (`UraniumTechTree.java`, `loot_table/entities/*.json`).
+- **Synchro** : la flèche verte de MCreator (*Espace de travail à distance → Synchronisation des changements locaux*) demande un message de commit et envoie **toutes** les modifs locales en attente, y compris celles des autres ; vérifier la liste avant de valider.
+- Au lancement, MCreator peut afficher « Vous utilisez une version obsolète » : *Me le rappeler plus tard*.
+
+## 11. Remplacer un rendu généré par MCreator sans verrouiller l'élément (2026-12-08)
+- Un `BlockEntityRenderer` enregistré dans un fichier custom avec `@SubscribeEvent(priority = EventPriority.LOWEST)` sur `EntityRenderersEvent.RegisterRenderers` passe **après** celui de MCreator et le remplace (exemple : `UraniumWindTurbineRenderer`). Pas besoin de verrouiller le code de l'élément, MCreator peut continuer à régénérer.
+- Un bloc animé plus grand qu'un bloc disparaît quand son pied sort de l'écran : surcharger `getRenderBoundingBox(be)` (et `shouldRenderOffScreen()`) dans le renderer.
+- Pour tester en jeu depuis MCreator : bouton ▶ (Lancer le client), monde créatif, `/give @s uranium:<id>` pour débloquer les nœuds de l'arbre. Arrêter le client avec le carré rouge de MCreator avant de rebuild.
+- Les classes du jar Minecraft sont en Java 25 : impossible de compiler hors MCreator avec un JDK 21.
+
+## 12. Objets vanilla dans les `.mod.json` : noms « legacy » de MCreator (2026-12-09)
+- MCreator 2026.2 garde des noms d'avant 1.13 pour certains objets ; un nom inconnu devient **`minecraft:air`** sans erreur (recette cassée, test de slot toujours faux).
+- Vérifiés : `Items.COAL#0` (charbon), `Items.COAL#1` (charbon de bois), `Items.DYE#15` (poudre d'os), `Blocks.BRICK_BLOCK` (briques), `Blocks.SAND#0`. Fonctionnent tels quels : `Items.IRON_INGOT`, `Items.FLINT`, `Items.GUNPOWDER`, `Items.GLASS_BOTTLE`, `Items.COPPER_INGOT`, `Items.LAVA_BUCKET`, `Items.STICK`, `Blocks.PISTON`, `Blocks.STONECUTTER`, `Blocks.GLASS`, `Blocks.CAULDRON`, `Blocks.FURNACE`, `Blocks.BLAST_FURNACE`.
+- Toujours relire les JSON générés dans `data/uranium/recipe/` (chercher `minecraft:air`) et le Java des procédures après un build.
+- Après « Régénérer », MCreator réécrit les `.mod.json` (même contenu) : relire le fichier avant de l'écraser.
+- Nouvelle recette JSON = l'ajouter aussi à `RecipeIndex.RECIPE_FILES` dans `UraniumTechTree.java`, sinon l'arbre affiche « No crafting recipe yet ».
+- Dans un modèle JSON custom, ne mettre dans `textures` que les clés présentes dans le `.json.textures` (pas de `particle` en plus).
+
 ## Liste de contrôle avant de rendre la main à Paul
 1. MCreator fermé ? sauvegarde du registre faite ?
 2. Chaque GUI / procédure / objet créé est dans `mod_elements` ?

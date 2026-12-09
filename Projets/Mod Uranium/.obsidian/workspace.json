@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "a022f8fe0bd17913",
+        "id": "dace44d421e2c9f0",
         "type": "tabs",
         "children": [
           {
-            "id": "7062a81a35d60899",
+            "id": "b10bcb044ce7c593",
             "type": "leaf",
             "state": {
               "type": "graph",
@@ -178,9 +178,23 @@
       "daily-notes:Ouvrir la note quotidienne": false,
       "templates:Insérer le modèle": false,
       "command-palette:Ouvrir la palette de commandes": false,
-      "bases:Créer une nouvelle base": false
+      "bases:Créer une nouvelle base": false,
+      "github-sync:Sync with Remote": false
     }
   },
-  "active": "7062a81a35d60899",
-  "lastOpenFiles": []
+  "active": "b10bcb044ce7c593",
+  "lastOpenFiles": [
+    "Arbre technologique.md",
+    "Textures/item/resin_clump.png",
+    "Textures/item/pale_oak_sign_1.png",
+    "Textures/item/pale_oak_sign.png",
+    "Textures/item/diamond_sword_1.png",
+    "Textures/item/diamond_sword.png",
+    "Textures/entities/lien_thorium_uranium.png",
+    "Textures/block/pastilleuse.png",
+    "Textures/block/analyseur_xrf.png",
+    "Textures/_archives/cerf_cristallin_glowmask_2026-11-25.png",
+    "Textures/_archives/cerf_cristallin_2026-11-25.png",
+    "Textures/_archives"
+  ]
 }

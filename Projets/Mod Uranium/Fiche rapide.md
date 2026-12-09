@@ -35,7 +35,7 @@ Point d'entrée à lire en premier pour toute question sur le mod. Retour : [[Mo
 - Paul fait les textures ; Claude fait la logique et les modèles
 
 ## Chaîne en une ligne
-Ordre de l'arbre technologique (5 systèmes, 89 nœuds obligatoires + 1 boss bonus = 90) : Metals (acier, plomb) → Thorium (boss bonus) → Uranium → Radium → Plutonium ; craft et machines verrouillés tant que la technologie précédente n'est pas découverte (voir [[Arbre technologique]])
+Ordre de l'arbre technologique (5 systèmes, 104 nœuds obligatoires + 2 bonus = 106) : Metals (acier, plomb) → Thorium (minerai Overworld → broyeur → cuve de lixiviation → séchoir → four métallurgique → lingot / armure, sans énergie) → Uranium → Radium → Plutonium ; craft et machines verrouillés tant que la technologie précédente n'est pas découverte (voir [[Arbre technologique]])
 Radium (branche annexe) : pitchblende → concasseur → séparateur → CIPU → concentré radiférent → cristalliseur → cristal radiférent → Encapsulating unit (+ capsule vide) → capsule radiférente → analyseur XRF → capsule validée (60 %) ou invalide (40 %)
 minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafluorure → centrifugeuse → U-235 / U-238 → pastille → barre (+ zicronium) → réacteur → barre usagée → bassin → retraitement (PUREX) → nitrate Pu → calcination → PuO2 → MOX / cœur de plutonium
 
@@ -51,7 +51,8 @@ minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafl
 - Tuyau : capacité 500, transfert max 40 par tick, équilibrage si écart > 4
 - Machines thermiques (`Rcmachinethermal`) : chaleur 0–100, gain 0,5 en marche, refroidissement 0,04 + 0,003 × chaleur, +0,6 avec eau au-dessus de 40 (eau −1 par tick), surchauffe à 95 (retour à 60), eau max 4000
 - Barres de GUI : FE 0–20 (pas 1000) ou 0–7 (pas 2500), chaleur = rcHeat ÷ 5, eau = rcWater ÷ 200, progression 0–8
-- Éolienne : 32 FE (pluie/orage + ciel), 16 FE (clair + ciel ou pluie sans ciel), 8 FE (clair sans ciel)
+- Éolienne : 32 FE (pluie/orage + ciel), 16 FE (clair + ciel ou pluie sans ciel), 8 FE (clair sans ciel), ciel testé au-dessus ; × bonus de hauteur `y/100` (0,25–1, plein à y = 100) ; puissance partagée entre les câbles branchés ; rendu custom `UraniumWindTurbineRenderer` (hélice 60/180/360 °/s avec accélération progressive, ne disparaît plus en levant la tête)
+- Ponder (**How it works**, touche P) : uniquement les 12 machines à interface, avec leur vraie interface animée ; les autres nœuds montrent juste leurs crafts
 - Panneau solaire : 48 FE/tick (clair + ciel), 24 FE/tick (pluie ou orage + ciel), 12 FE/tick (pluie + orage + ciel)
 - ForgeFlow : compte à rebours de 300 ticks ; câble actif = `forgeFlow` 1024
 
@@ -63,11 +64,11 @@ minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafl
 - L'œuf de spawn du cerf cristallin s'appelle `crystalstag_spawn_egg` ; l'ancien id `crystalstagspawnegg` (et l'élément `Crystalstagspawnegg`) a été supprimé le 2026-12-03
 
 ## Trous connus
-- Recettes de craft introuvables : capsule vide, Encapsulating unit, analyseur XRF, acier (Steel), marteau, concasseur, centrifugeuse, séparateur, CIPU, cristalliseur, réacteur, solaire, éolienne, batterie, câbles, seau d'acide sulfurique (détail dans [[Recettes de craft]])
+- Recettes de craft introuvables : capsule vide, Encapsulating unit, analyseur XRF, concasseur, centrifugeuse, séparateur, CIPU, cristalliseur, réacteur, solaire, éolienne, batterie, câbles, seau d'acide sulfurique (détail dans [[Recettes de craft]])
 - Recettes des outils et armures en uranium : cassées (ingrédient `deleted_mod_element`)
 - Arbre technologique : le nœud `pitch_ore` pointe par défaut sur `rawradiumore` (l'ancien `penchblendeore` n'existe plus) ; le système Radium ne peut pas être terminé en survie tant que la capsule vide n'est pas obtenable (voir [[Arbre technologique]])
-- Almanach de l'arbre : aucun butin renseigné pour le poisson-chat muté, le cerf cristallin ni le boss Thorium (appels `mob(...)` sans `drop(...)`) ; la section DROPS affiche « No drops listed yet »
-- Boss Thorium (`thoriumboss`) : 10 PV, pas de spawn naturel (œuf créatif seulement), pas de butin, mort scénarisée (120 ticks puis explosion) ; nœud bonus de l'arbre, non bloquant, crédité au joueur le plus proche dans 40 blocs lors de l'auto-destruction
+- Butins des mobs (2026-12-08, compilés, non testés en jeu) : poisson-chat → morue ×1–2 + déchets de fission ×1 (30 %) ; cerf → cristal radiférent ×1–2 (50 %) ; boss → uranium enrichi ×4, lâché 3 s après sa mort (sinon `Thoriumbossmort` l'efface)
+- Boss Thorium (`thoriumboss`) : 10 PV, pas de spawn naturel (œuf créatif seulement), butin différé de 3 s, mort scénarisée (120 ticks puis explosion) ; nœud bonus de l'arbre, non bloquant, crédité au joueur le plus proche dans 40 blocs lors de l'auto-destruction
 - Concasseur : 10 000 FE retirés par tick de broyage (probable valeur de test, à confirmer)
 - Valeur exacte de l'évent « fermé » du réacteur : à vérifier
 - Presse hydraulique et générateur à charbon : pas d'élément correspondant dans le workspace

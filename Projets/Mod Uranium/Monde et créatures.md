@@ -20,7 +20,17 @@ Retour : [[Mod Uranium]]
 |---|---|---|
 | Poisson-chat muté (`Poissonchatte`) | `Poissonchatte`, `PoissonchatteOnEntityTickUpdate`, `PoissonchattePlaybackCondition` (+ `_swim`) | Mob aquatique ; animations GeckoLib ; apparition via `poissonchatte_biome_modifier.json` ; œuf `poissonchatte_spawn_egg` |
 | Cerf cristallin (`Crystalstag`) | `Crystalstag`, `CrystalstagConditionDeLecture_run` | Modded Entity (plus GeckoLib) ; 4 blocs de haut, 50 PV, armure 6, vitesse 0,4, attaque 3, knockback 6, résistance au knockback 3 ; montable au clic droit ; attiré par `Rawradiumore` ; apparition dans le Sulfuric Wasteland (ambient, 2–4) ; œuf `crystalstag_spawn_egg` ; immunisé feu, cactus, foudre, enclume, wither, souffle de dragon et potions |
-| Boss « Lien Thorium-Uranium » (`Thoriumboss`) | `Thoriumboss`, `Thoriumbossmort`, `ThoriumbossChaqueMiseAJourDeTickDeLentite`, `ThoriumbossQuandLentiteEstBlessee`, `ThoriumbossConditionDeLecture`, `ThoriumbossConditionDeLecture_death` | Modded Entity 3×5, 10 PV, attaque 3, vitesse 0,3, barre de boss verte, animations `idle`/`walk`/`death_sequence` ; pas de spawn naturel (`spawnThisMob: false`), œuf `thoriumboss_spawn_egg` ; à ≤5 PV, `mort` déclenche une séquence de 120 ticks puis auto-destruction (explosion de 10 dégâts dans 20 blocs, items détruits) ; aucun butin ; WIP |
+| Boss « Lien Thorium-Uranium » (`Thoriumboss`) | `Thoriumboss`, `Thoriumbossmort`, `ThoriumbossChaqueMiseAJourDeTickDeLentite`, `ThoriumbossQuandLentiteEstBlessee`, `ThoriumbossConditionDeLecture`, `ThoriumbossConditionDeLecture_death` | Modded Entity 3×5, 10 PV, attaque 3, vitesse 0,3, barre de boss verte, animations `idle`/`walk`/`death_sequence` ; pas de spawn naturel (`spawnThisMob: false`), œuf `thoriumboss_spawn_egg` ; à ≤5 PV, `mort` déclenche une séquence de 120 ticks puis auto-destruction (10 dégâts d'explosion aux entités et objets au sol supprimés dans 40 blocs) ; butin uranium enrichi ×4 lâché 3 s après la mort ; WIP |
+
+### Butins (2026-12-08, choix de Frivolus, compilés, non testés en jeu)
+| Mob | Butin | Source |
+|---|---|---|
+| Poisson-chat muté | morue ×1–2 (100 %) ; déchets de fission ×1 (30 %) | `loot_table/entities/poissonchatte.json` |
+| Cerf cristallin | cristal radiférent ×1–2 (50 %) | `loot_table/entities/crystalstag.json` |
+| Boss Thorium | uranium enrichi ×4 (100 %) | `GameBus.bossLoot` dans `UraniumTechTree.java` |
+
+- Les tables sont des fichiers JSON ajoutés à la main dans `src/main/resources/data/uranium/loot_table/entities/` (le champ « drop » de MCreator ne gère qu'un objet sans chance) ; le champ `mobDrop` des mobs reste vide.
+- Boss : la mort scénarisée (`Thoriumbossmort`) supprime tous les objets au sol dans 40 blocs pendant quelques ticks, donc le butin tombe **3 s (60 ticks) après la mort**, à l'endroit du boss, via `GameBus.bossLoot` dans `UraniumTechTree.java` (`UraniumMod.queueServerWork`) ; pas de table de butin pour le boss, sinon il serait effacé ou donné deux fois.
 
 Les trois sont dans l'almanach de l'[[Arbre technologique]] (touche M depuis l'écran de l'arbre) ; le boss y apparaît aussi comme nœud bonus du système Thorium.
 

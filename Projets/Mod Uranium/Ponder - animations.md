@@ -6,6 +6,47 @@ tags: [projet, mod-uranium, ponder, ui, rendu-3d, handoff]
 
 Retour : [[Mod Uranium]] · [[Arbre technologique]] · [[Journal]] · [[Erreurs et pièges]]
 
+## 0bis. Version 5 (2026-12-09, Claude, ticket UM-2) — À LIRE EN PREMIER
+Demande de Frivolus : « refais bien les animations, fais attention au placage et aux dimensions en fonction de la taille de la fenêtre ». **Compilé et testé en jeu** (broyeur à thorium).
+- **Mise en page** (`extractRenderState`) : `sideText = width >= 520 || (width >= 330 && width > height × 1,3)`. Colonne de texte à droite (`txtW` = 30 % de la largeur, 150–230) ou bandeau en bas (`capH`). La scène 3D est cadrée dans la zone restante (`areaX0..areaY1`), la bulle ne la recouvre plus.
+- **Cadrage** : hauteur réelle de la scène (`hMax` = plus haut objet / trajet d'objet) au lieu d'une marge fixe de 3 blocs, remplissage 90 %, centre caméra `pcy = hMax / 2`.
+- **Caméra rendue** `camYaw` / `camPitch` : balayage de 38° et +16° d'inclinaison qui se pose en 1,3 s à l'ouverture et au Replay ; zoom lissé (`zoomS`). `project()` et le PiP utilisent la même caméra.
+- **Apparition des blocs** (`appearT`) : chute accélérée 0,32 s, écrasement 0,3 s, 8 grains de poussière projetés en 3D.
+- **Objets qui circulent** : trajet adouci (`smooth`), grossissent au départ / rétrécissent à l'arrivée, flottent légèrement, apparaissent 0,4 s après le début de l'étape.
+- **Texte** (`drawCaption`, remplace `drawBubble3D`) : en-tête « Step i/n », glisse depuis la droite (ou le bas), lignes en cascade, trait vers la cible et repère carré pulsant.
+- **Scènes thorium** : `thGrinderScene`, `thVatScene`, `thDryerScene`, `thFurnaceScene` ; `thStd(tex, over, twoInputs)` = GUI sans barre FE. `MACHINES` contient `th_grinder`, `th_vat`, `th_dryer`, `th_furnace` (16 machines).
+
+## 0. Version 4 (2026-12-08, Claude, demande de Frivolus)
+Ticket Root de Frivolus : « la vue parallax comme Create ne marche pas et n'est pas assez détaillée ; pas besoin pour les blocs de minerais et les items, seulement les blocs à GUI et comment ils marchent ; pour le reste montre juste les crafts ; on voit en dessous, c'est vraiment bugué ».
+
+**Compilé (BUILD SUCCESSFUL) et testé en jeu par Claude** (concasseur ouvert de bout en bout, captures d'écran).
+
+### 0.1 Bug « on voit en dessous » : corrigé
+- Cause : dans `UraniumPonderPip.cameraRotation`, le pitch était **positif**. Avec `rotateZ(π)` + le `scale(s, s, -s)` du PiP, l'observateur est du côté −Z : un pitch positif fait regarder la scène **par en dessous** (on voyait le dessous de la plateforme, la machine posée dessus était cachée derrière).
+- Correction : `rotateX(-pitch)`. Les overlays 2D utilisent la même fonction, donc ils restent alignés.
+
+### 0.2 Ponder seulement pour les machines à interface
+- `PonderScreen.MACHINES` = `crusher, centrifuge, splitter, closed, crystallizer, encapsulating, xrf, cooling_pool, reprocessing, calcination, lead_table, reactor` ; `PonderScreen.hasPonder(n)` décide si le bouton **How it works (P)** et la touche **P** existent.
+- Les autres nœuds (minerais, objets, énergie…) : plus de Ponder, le panneau de détail montre leurs crafts (HOW TO GET).
+- Supprimé : scènes automatiques (`stationScene`, `mine`, `hunt`, `energy`, `coolant`…), le raccourci **T** (repli 2D, le code `extractLegacy2D` reste mais n'est plus accessible).
+
+### 0.3 Scènes écrites à la main (une méthode par machine : `crusherScene()`, `reactorScene()`…)
+Toutes suivent le même plan : 1) poser la machine (3D) ; 2) énergie : panneau solaire → câble → machine + batterie (`powered(...)`) ; 3) eau si besoin : pompe + tuyaux (`cooled(...)`, séparateur, bassin, réacteur) ; 4) **étape interface** ; 5) cycle / chances / où vont les sorties. Chiffres repris de [[Recettes des machines]], [[Machines]] et [[Réacteur]].
+
+### 0.4 Étape « interface » (nouveau)
+- DSL : `.step("texte").gui(spec)` ; `GuiSpec` = texture du GUI (`textures/screens/<nom>.png`), taille (176×166 ou 331×240 pour le réacteur), **hauteur montrée** (`crop` = 82 px pour couper l'inventaire du joueur, 158 pour le réacteur), sprite de cadre `rc_m_*`, flèche `rc_arrow` (9 images de 38×38, image 8 = pleine), sprites animés `GSprite` (barres 50×50 sur 21 images, image 20 = pleine ; jauges du réacteur 44×44 sur 41 images ; statut, évent, profondeur), slots `in(x, y, clé, légende)` / `out(...)` / `outChance(..., chance, ...)`, boutons dessinés `btn(...)` (le réacteur a de vrais widgets), notes.
+- Les coordonnées de slots sont **celles des Menu générés** (`world/inventory/*Menu.java`, `ResourceHandlerSlot(..., index, x, y)`) et celles des sprites viennent des `client/gui/*Screen.java`. Si Paul déplace un slot dans MCreator, mettre à jour la scène.
+- Rendu (`drawGuiStep`) : voile sombre sur la 3D, GUI agrandi (multiples de 0,5), cycle animé (chargement → flèche qui se remplit, énergie qui baisse → sortie), piles d'entrée qui diminuent, sorties qui s'accumulent (sorties à chance tirées de façon déterministe par cycle), slot actif entouré (or = entrée, vert = sortie), **repères numérotés** + légende à droite, barre de cycle « Loading / Processing x % / Output! », texte de l'étape en bas. La légende ne déborde plus sur le texte (notes masquées s'il n'y a pas la place, ex. grande échelle d'interface).
+- Durée d'une étape interface : au moins 8 s ou 3 cycles.
+
+### 0.5 Ouverture / fermeture
+- Ouverture : fond qui apparaît, scène 3D qui grandit (0,6 → 1). Fermeture (Échap, P, K, bouton Close) : 0,2 s de repli puis retour à l'arbre.
+
+### 0.6 Ajouter une machine
+1. Ajouter son id de nœud dans `MACHINES`. 2. Écrire `xxxScene()` sur le modèle des autres et l'ajouter au `switch` de `sceneFor`. 3. Pour l'interface : relever les slots dans le `*Menu.java` et les sprites dans le `*Screen.java` générés.
+
+---
+
 > **But de cette note** : permettre à une autre IA (ou à Paul) de comprendre ce qui a été fait, pourquoi, avec quelles contraintes, et de l'améliorer sans tout redécouvrir. Rédigée le 2026-12-06 par Claude. **Rien de ce qui suit n'a été compilé ni testé en jeu par Claude** (pas de shell dans la session) : Paul teste. Les erreurs de compilation éventuelles sont à corriger avec ce document + le dossier `mcreator\ref` (sources Minecraft/NeoForge).
 
 ## 1. Demande de Paul (historique)
