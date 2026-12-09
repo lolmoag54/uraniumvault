@@ -79,6 +79,19 @@ Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle p
 - Nouvelle recette JSON = l'ajouter aussi à `RecipeIndex.RECIPE_FILES` dans `UraniumTechTree.java`, sinon l'arbre affiche « No crafting recipe yet ».
 - Dans un modèle JSON custom, ne mettre dans `textures` que les clés présentes dans le `.json.textures` (pas de `particle` en plus).
 
+## 13. Commandes et textures vanilla dans le code custom (2026-12-09)
+- Minecraft 26.1 : permission de commande = `.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))` (plus de `hasPermission(2)`). Sources Minecraft lisibles dans le workspace : `build/moddev/artifacts/minecraft-patched-26.1.2.95-sources.jar`.
+- Dessiner une texture vanilla ou un sprite dans un écran : `g.blit(RenderPipelines.GUI_TEXTURED, Identifier.withDefaultNamespace("textures/gui/sprites/advancements/task_frame_obtained.png"), x, y, 0f, 0f, w, h, 26, 26, 26, 26, couleur)`.
+- Éléments achievement : `triggerxml` avec `advancement_trigger` + `item_in_inventory` / `item_predicate` ; clés de langue `advancements.<registre>.title` / `.descr`.
+
+## 14. Stockage UM-5 et audit (2026-12-09)
+- Un nouveau nœud de l'arbre de catégorie MACHINE **bloque le clic droit** sur son bloc tant qu'il n'est pas débloqué (`lockMachines`) : en test, faire `/uranium unlockall <joueur>` avant de croire à un bug.
+- Un bloc qui ouvre une interface « mange » le clic droit des objets qui doivent agir sur lui (outil, terminal sans fil) : renvoyer `InteractionResult.PASS` dans `useItemOn` pour ces objets.
+- Recette de forge (Smithing) MCreator : si le champ « modèle » (template) est vide, le JSON contient `"template": []` et la recette est refusée au chargement.
+- Une recette dont l'objet de déblocage (`unlockingItems`) a été supprimé génère un progrès `uranium:deleted_mod_element` qui ne se charge pas : vérifier ce champ aussi.
+- Données dans un composant d'objet (26.1) : utiliser `ItemStackTemplate` (immuable, avec `equals`) et pas `ItemStack`.
+- Le journal du jeu (`run/logs/latest.log`) liste les textures manquantes et les fichiers de données refusés : c'est le meilleur audit après un build.
+
 ## Liste de contrôle avant de rendre la main à Paul
 1. MCreator fermé ? sauvegarde du registre faite ?
 2. Chaque GUI / procédure / objet créé est dans `mod_elements` ?

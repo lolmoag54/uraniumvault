@@ -37,5 +37,20 @@ Consignes de lolmoag : minerai dans l'**Overworld**, **machines dédiées** pour
 - Détail des éléments, GUI et procédures : [[Machines]] ; arbre : [[Arbre technologique]] (Thorium = 15 nœuds obligatoires + monazite et boss en bonus, il faut tout découvrir pour ouvrir Uranium).
 - Testé en jeu le 2026-12-09 : les 4 machines produisent (vérifié avec `/data get block`), interfaces et modèles OK.
 
+## Stockage en réseau (ticket Root UM-5) — fait le 2026-12-09
+Inspiré d'Applied Energistics 2, **sans** autocraft, spatial, météorites ni recettes d'AE2. Code : `UraniumStorage.java` (écrit à la main, enregistré par `RegisterEvent`, survit à « Régénérer »).
+- **Réseau** : tous les blocs de stockage qui se touchent (câble de stockage, lecteur, terminal, bus, établi, IO port, point d'accès). Le graphe est mis en cache et recalculé seulement quand un de ces blocs est posé/cassé ou qu'un chunk change. Un bus ne se branche que par son dos.
+- **Contrôleur** : obligatoire, reçoit des FE par les câbles en cuivre du mod (tampon 200 000 FE). Coût : 2 FE/t + 2 par lecteur + 1 par bus, terminal, établi, IO port, point d'accès. Sans énergie : réseau hors ligne (texture éteinte, terminal « Offline »). Un seul contrôleur compte (le premier).
+- **Cellules** (dans le lecteur, 10 par lecteur) : objets 1k/4k/16k/64k octets, **63 types** max ; fluides 1k/4k/16k, **5 types** max (8 000 mB par octet). Chaque type coûte octets/128 ; 8 objets par octet. Les objets avec contenu (shulker plein, bundle plein, cellule pleine) sont refusés (protection NBT).
+- **Priorité** (outil réseau en sneak sur un lecteur ou un bus, 0–9) : le réseau remplit d'abord les plus hautes priorités, et toujours d'abord là où l'objet est déjà rangé.
+- **Établi de cellules** : partition (18 filtres fantômes, bouton « From cell »), carte **égalité** (même place pour chaque type), carte **trop-plein** (détruit l'excédent des objets de la partition ou déjà présents quand la cellule est pleine). Les cartes sont prises dans l'inventaire et rendues quand on les retire.
+- **Terminal** : recherche par nom, `@mod`, `#tag` ; tri A-Z / quantité / mod ; clic gauche = une pile, droit = moitié, shift = vers l'inventaire ; « Dump » vide l'inventaire (pas la barre rapide) dans le réseau ; seaux pleins → cellules fluides, clic sur un fluide avec un seau vide → seau plein.
+- **Bus** (toutes les 10 ticks, 16 objets par opération) : import (inventaire → réseau), export (filtre → inventaire), stockage (l'inventaire devient un stockage du réseau). Filtre 9 cases en liste blanche ou noire. Les côtés des machines (WorldlyContainer) sont respectés.
+- **IO port** : vide une cellule dans le réseau ou la remplit depuis le réseau (bouton Mode), puis la pousse en sortie.
+- **Sans fil** : point d'accès (portée 32 blocs + 16 par carte de portée, 4 max ; clic droit avec la carte, sneak main vide pour les reprendre). Terminal sans fil : clic droit sur le point d'accès pour le lier, puis clic droit dans les airs.
+- **Outil réseau** : clic droit = diagnostic (état, blocs, FE/t, énergie, octets, types).
+- Arbre : nœuds bonus du système Radium (sous la RAM) ; les blocs de stockage sont **verrouillés** tant que leur nœud n'est pas débloqué (normal, `/uranium unlockall` pour tester).
+- Recettes : voir les fichiers `data/uranium/recipe/storage_*.json` (processeur, RAM, DRAM, carte mère, unité centrale, acier, plomb, thorium). À ajuster librement.
+
 ## Voir aussi
 [[Arbre technologique]] · [[Réacteur]] · [[Énergie]] · [[Fluides et tuyaux]] · [[Machines]] · [[Monde et créatures]] · [[Inventaire des éléments]]
