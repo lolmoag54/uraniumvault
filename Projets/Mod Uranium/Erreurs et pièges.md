@@ -71,6 +71,14 @@ Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle p
 - Pour tester en jeu depuis MCreator : bouton ▶ (Lancer le client), monde créatif, `/give @s uranium:<id>` pour débloquer les nœuds de l'arbre. Arrêter le client avec le carré rouge de MCreator avant de rebuild.
 - Les classes du jar Minecraft sont en Java 25 : impossible de compiler hors MCreator avec un JDK 21.
 
+## 12. Objets vanilla dans les `.mod.json` : noms « legacy » de MCreator (2026-12-09)
+- MCreator 2026.2 garde des noms d'avant 1.13 pour certains objets ; un nom inconnu devient **`minecraft:air`** sans erreur (recette cassée, test de slot toujours faux).
+- Vérifiés : `Items.COAL#0` (charbon), `Items.COAL#1` (charbon de bois), `Items.DYE#15` (poudre d'os), `Blocks.BRICK_BLOCK` (briques), `Blocks.SAND#0`. Fonctionnent tels quels : `Items.IRON_INGOT`, `Items.FLINT`, `Items.GUNPOWDER`, `Items.GLASS_BOTTLE`, `Items.COPPER_INGOT`, `Items.LAVA_BUCKET`, `Items.STICK`, `Blocks.PISTON`, `Blocks.STONECUTTER`, `Blocks.GLASS`, `Blocks.CAULDRON`, `Blocks.FURNACE`, `Blocks.BLAST_FURNACE`.
+- Toujours relire les JSON générés dans `data/uranium/recipe/` (chercher `minecraft:air`) et le Java des procédures après un build.
+- Après « Régénérer », MCreator réécrit les `.mod.json` (même contenu) : relire le fichier avant de l'écraser.
+- Nouvelle recette JSON = l'ajouter aussi à `RecipeIndex.RECIPE_FILES` dans `UraniumTechTree.java`, sinon l'arbre affiche « No crafting recipe yet ».
+- Dans un modèle JSON custom, ne mettre dans `textures` que les clés présentes dans le `.json.textures` (pas de `particle` en plus).
+
 ## Liste de contrôle avant de rendre la main à Paul
 1. MCreator fermé ? sauvegarde du registre faite ?
 2. Chaque GUI / procédure / objet créé est dans `mod_elements` ?

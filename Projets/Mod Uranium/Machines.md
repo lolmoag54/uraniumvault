@@ -24,6 +24,15 @@ Chaque machine a un élément bloc, un GUI, une procédure « OnTickUpdate » et
 | Encapsulating unit | Capsule vide + cristal radiférent → capsule radiférente (`Rdiderouscapsule`), FE | `Encapsulatingunit` (bloc), `Encapsulatingunitgui`, `Rcencapprogress`, `Rcencaptick` ; 30 FE/tick, 5 s, 20 000 FE max, propriété `encapsulating` |
 | Analyseur XRF | Capsule radiférente → capsule valide (`Radiferouscapsuleanalysed`) ou invalide + rapport valide/invalide, FE | `XRFanalyser` (bloc, dureté 4 depuis le 2026-12-03), `XRFanalysergui`, `Rcxrfprogress`, `Rcxrftick` ; 40 FE/tick, 5 s, 20 000 FE max, propriété `analysing`, 60 % valide (`Radiferouscapsuleanalysed` en sortie 1), 40 % invalide (`Invalidradiferouscapsule` en sortie 2), sans rapports dans la version actuelle de Paul (`random(1,10) ≤ 6`) ; test des sorties corrigé par Paul (slots 1 et 2, vérifié dans `RcxrftickProcedure.java` le 2026-11-30), la machine démarre sorties vides |
 
+## Machines thorium (2026-12-09, sans énergie)
+Modèles Blockbench `thorium_grinder`, `leaching_vat`, `precipitation_dryer`, `metallurgical_furnace` (atlas `thorium_machines.png` + textures animées `thorium_rollers`, `thorium_liquid`, `thorium_furnace_glow`), rotation horizontale, transparence CUTOUT. Procédures sur le modèle de `Siliciumcraft` sans énergie : produit 1 par cycle, propriété entière remise à 0 quand l'entrée manque.
+| Machine | Slots | Cycle | Éléments |
+|---|---|---|---|
+| Broyeur à thorium | 0 = thorium brut ou sable de monazite → 1 = concentré | 100 ticks | `Thoriumgrinder`, `Thoriumgrindergui`, `Thgrindtick`, `Thgrindprogress` (propriété `grinding`) |
+| Cuve de lixiviation | 0 = concentré, 1 = réactif → 2 = solution | 160 ticks | `Leachingvat`, `Leachingvatgui`, `Thleachtick`, `Thleachprogress` (`leaching`) |
+| Séchoir de précipitation | 0 = solution → 1 = oxyde | 120 ticks | `Precipitationdryer`, `Precipitationdryergui`, `Thdrytick`, `Thdryprogress` (`drying`) |
+| Four métallurgique | 0 = oxyde, 1 = charbon / charbon de bois → 2 = lingot | 200 ticks | `Metallurgicalfurnace` (lumière 3), `Metallurgicalfurnacegui`, `Thsmelttick`, `Thsmeltprogress` (`smelting`) |
+
 ## Fonctionnement vérifié dans le code
 ### Concasseur
 - Slot 0 = entrée. Uranium brut (normal ou deepslate) → `CrusherrecipeProcedure` ; pitchblende → `Crucherrecipepitchblende` ; sinon l'état `crushing` retombe à 0.

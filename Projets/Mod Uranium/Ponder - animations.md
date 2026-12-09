@@ -6,7 +6,17 @@ tags: [projet, mod-uranium, ponder, ui, rendu-3d, handoff]
 
 Retour : [[Mod Uranium]] · [[Arbre technologique]] · [[Journal]] · [[Erreurs et pièges]]
 
-## 0. Version 4 (2026-12-08, Claude, demande de Frivolus) — À LIRE EN PREMIER
+## 0bis. Version 5 (2026-12-09, Claude, ticket UM-2) — À LIRE EN PREMIER
+Demande de Frivolus : « refais bien les animations, fais attention au placage et aux dimensions en fonction de la taille de la fenêtre ». **Compilé et testé en jeu** (broyeur à thorium).
+- **Mise en page** (`extractRenderState`) : `sideText = width >= 520 || (width >= 330 && width > height × 1,3)`. Colonne de texte à droite (`txtW` = 30 % de la largeur, 150–230) ou bandeau en bas (`capH`). La scène 3D est cadrée dans la zone restante (`areaX0..areaY1`), la bulle ne la recouvre plus.
+- **Cadrage** : hauteur réelle de la scène (`hMax` = plus haut objet / trajet d'objet) au lieu d'une marge fixe de 3 blocs, remplissage 90 %, centre caméra `pcy = hMax / 2`.
+- **Caméra rendue** `camYaw` / `camPitch` : balayage de 38° et +16° d'inclinaison qui se pose en 1,3 s à l'ouverture et au Replay ; zoom lissé (`zoomS`). `project()` et le PiP utilisent la même caméra.
+- **Apparition des blocs** (`appearT`) : chute accélérée 0,32 s, écrasement 0,3 s, 8 grains de poussière projetés en 3D.
+- **Objets qui circulent** : trajet adouci (`smooth`), grossissent au départ / rétrécissent à l'arrivée, flottent légèrement, apparaissent 0,4 s après le début de l'étape.
+- **Texte** (`drawCaption`, remplace `drawBubble3D`) : en-tête « Step i/n », glisse depuis la droite (ou le bas), lignes en cascade, trait vers la cible et repère carré pulsant.
+- **Scènes thorium** : `thGrinderScene`, `thVatScene`, `thDryerScene`, `thFurnaceScene` ; `thStd(tex, over, twoInputs)` = GUI sans barre FE. `MACHINES` contient `th_grinder`, `th_vat`, `th_dryer`, `th_furnace` (16 machines).
+
+## 0. Version 4 (2026-12-08, Claude, demande de Frivolus)
 Ticket Root de Frivolus : « la vue parallax comme Create ne marche pas et n'est pas assez détaillée ; pas besoin pour les blocs de minerais et les items, seulement les blocs à GUI et comment ils marchent ; pour le reste montre juste les crafts ; on voit en dessous, c'est vraiment bugué ».
 
 **Compilé (BUILD SUCCESSFUL) et testé en jeu par Claude** (concasseur ouvert de bout en bout, captures d'écran).

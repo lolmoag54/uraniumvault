@@ -34,7 +34,7 @@ Point d'entrée à lire en premier pour toute question sur le mod. Retour : [[Mo
 - Paul fait les textures ; Claude fait la logique et les modèles
 
 ## Chaîne en une ligne
-Ordre de l'arbre technologique (5 systèmes, 89 nœuds obligatoires + 1 boss bonus = 90) : Metals (acier, plomb) → Thorium (boss bonus) → Uranium → Radium → Plutonium ; craft et machines verrouillés tant que la technologie précédente n'est pas découverte (voir [[Arbre technologique]])
+Ordre de l'arbre technologique (5 systèmes, 104 nœuds obligatoires + 2 bonus = 106) : Metals (acier, plomb) → Thorium (minerai Overworld → broyeur → cuve de lixiviation → séchoir → four métallurgique → lingot / armure, sans énergie) → Uranium → Radium → Plutonium ; craft et machines verrouillés tant que la technologie précédente n'est pas découverte (voir [[Arbre technologique]])
 Radium (branche annexe) : pitchblende → concasseur → séparateur → CIPU → concentré radiférent → cristalliseur → cristal radiférent → Encapsulating unit (+ capsule vide) → capsule radiférente → analyseur XRF → capsule validée (60 %) ou invalide (40 %)
 minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafluorure → centrifugeuse → U-235 / U-238 → pastille → barre (+ zicronium) → réacteur → barre usagée → bassin → retraitement (PUREX) → nitrate Pu → calcination → PuO2 → MOX / cœur de plutonium
 
@@ -63,7 +63,7 @@ minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafl
 - L'œuf de spawn du cerf cristallin s'appelle `crystalstag_spawn_egg` ; l'ancien id `crystalstagspawnegg` (et l'élément `Crystalstagspawnegg`) a été supprimé le 2026-12-03
 
 ## Trous connus
-- Recettes de craft introuvables : capsule vide, Encapsulating unit, analyseur XRF, acier (Steel), marteau, concasseur, centrifugeuse, séparateur, CIPU, cristalliseur, réacteur, solaire, éolienne, batterie, câbles, seau d'acide sulfurique (détail dans [[Recettes de craft]])
+- Recettes de craft introuvables : capsule vide, Encapsulating unit, analyseur XRF, concasseur, centrifugeuse, séparateur, CIPU, cristalliseur, réacteur, solaire, éolienne, batterie, câbles, seau d'acide sulfurique (détail dans [[Recettes de craft]])
 - Recettes des outils et armures en uranium : cassées (ingrédient `deleted_mod_element`)
 - Arbre technologique : le nœud `pitch_ore` pointe par défaut sur `rawradiumore` (l'ancien `penchblendeore` n'existe plus) ; le système Radium ne peut pas être terminé en survie tant que la capsule vide n'est pas obtenable (voir [[Arbre technologique]])
 - Butins des mobs (2026-12-08, compilés, non testés en jeu) : poisson-chat → morue ×1–2 + déchets de fission ×1 (30 %) ; cerf → cristal radiférent ×1–2 (50 %) ; boss → uranium enrichi ×4, lâché 3 s après sa mort (sinon `Thoriumbossmort` l'efface)

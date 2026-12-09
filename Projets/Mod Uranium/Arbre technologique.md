@@ -14,7 +14,7 @@ Voir aussi : [[Chaîne uranium]] · [[Machines]] · [[Monde et créatures]]
 |---|---|
 | Ouverture | touche **K** (par défaut) ou bouton **☢** dans l'inventaire |
 | Almanach | touche **M** depuis l'arbre |
-| Progression | 5 systèmes en chaîne stricte, **89 nœuds obligatoires + 1 boss bonus = 90** |
+| Progression | 5 systèmes en chaîne stricte, **104 nœuds obligatoires + 2 bonus = 106** (depuis le 2026-12-09) |
 | Déblocage | objet dans l'inventaire (scan 1×/s, si le système est ouvert et les parents découverts) ou mob tué pour les nœuds de chasse |
 | Verrouillage | crafts et machines bloqués tant que le nœud n'est pas découvert |
 | Fichier | `src/main/java/net/mcreator/uranium/UraniumTechTree.java` |
@@ -33,14 +33,14 @@ Voir aussi : [[Chaîne uranium]] · [[Machines]] · [[Monde et créatures]]
 | # | Système | Couleur | Icône | Décalage | Nœuds | Contenu |
 |---|---|---|---|---|---|---|
 | 1 | Metals | gris acier `0xFF9AA4B0` | `steel` | 0 | 8 | départ auto, acier, plomb (minerai → lingot → pépite/bloc/table), marteau |
-| 2 | Thorium | bleu `0xFF4DA3FF` | `thoriumboss_spawn_egg` | 5 | 1 bonus | boss Lien Thorium-Uranium (optionnel, ne bloque pas Uranium) |
-| 3 | Uranium | vert vif `0xFF7BE83A` | `enricheduranium` | 9 | 47 | minerais, concasseur, énergie, fioles, centrifugeuse, réacteur, outils et armures |
-| 4 | Radium | vert menthe `0xFF47E5A6` | `radiferouscrystal` | 21 | 22 | pitchblende, séparateur, CIPU, cristalliseur, capsules, XRF, portail |
-| 5 | Plutonium | orange-rouge `0xFFFF6A4D` | `plutoniumdioxide` | 24 | 12 | bassin, retraitement, calcination, MOX |
+| 2 | Thorium | bleu `0xFF4DA3FF` | `thoriumboss_spawn_egg` | 5 | 15 + 2 bonus | minerai (Overworld), broyeur, cuve de lixiviation, séchoir, four métallurgique, lingot, bloc, armure ; monazite et boss en bonus |
+| 3 | Uranium | vert vif `0xFF7BE83A` | `enricheduranium` | 15 | 47 | minerais, concasseur, énergie, fioles, centrifugeuse, réacteur, outils et armures |
+| 4 | Radium | vert menthe `0xFF47E5A6` | `radiferouscrystal` | 27 | 22 | pitchblende, séparateur, CIPU, cristalliseur, capsules, XRF, portail |
+| 5 | Plutonium | orange-rouge `0xFFFF6A4D` | `plutoniumdioxide` | 30 | 12 | bassin, retraitement, calcination, MOX |
 
-Les colonnes des nœuds sont **locales à chaque système** ; `off()` ajoute le décalage (0 / 5 / 9 / 21 / 24) pour aligner les systèmes de gauche à droite. Les rangées sont globales (0 à 18).
+Les colonnes des nœuds sont **locales à chaque système** ; `off()` ajoute le décalage (0 / 5 / 15 / 27 / 30 depuis le 2026-12-09 ; avant : 0 / 5 / 9 / 21 / 24) pour aligner les systèmes de gauche à droite. Les rangées sont globales (0 à 18).
 
-**Chaîne stricte** : un système est terminé quand tous ses nœuds obligatoires sont découverts ; le suivant s'ouvre alors. Les nœuds bonus (`bonusKill`) sont visibles et déblocables mais ne comptent pas. Thorium n'a aucun nœud obligatoire : Metals ouvre donc directement Uranium, et le boss Thorium est un défi optionnel.
+**Chaîne stricte** : un système est terminé quand tous ses nœuds obligatoires sont découverts ; le suivant s'ouvre alors. Les nœuds bonus (`bonusKill`) sont visibles et déblocables mais ne comptent pas. Depuis le 2026-12-09, Thorium a 15 nœuds obligatoires : Metals → Thorium → Uranium. Le boss Thorium et le sable de monazite restent optionnels.
 
 ## Déblocage et progression
 ### Nœuds
@@ -126,14 +126,28 @@ Côté serveur (`TechTreeCommon.GameBus`) :
 - `leadore` → `lead` → `nugget`, `lead_block`, `lead_table`.
 - `steel` + `lead` → `hammer` (fin du système).
 - Particularité : les nœuds du plomb sont dans Metals, même s'ils sont déclarés au milieu du bloc Uranium dans le code ; la table de craft en plomb est une machine.
-- Fin : `hammer` ouvre Uranium (Thorium n'a pas de nœud obligatoire entre les deux).
+- Fin : `hammer` ouvre Thorium. Acier (`Steelrecipe` : 2 fer + 1 charbon → 2) et marteau (`SteelHammerRecipe`) ont une recette depuis le 2026-12-09 ; avant, Metals ne pouvait pas être fini en survie.
 
-### Thorium — 1 nœud bonus
-- Système quasi vide : un seul nœud, `thorium_boss`, icône `thoriumboss_spawn_egg`, décalage 5, colonne locale 2.
-- `bonusKill(...)` : se débloque en tuant `thoriumboss` (le boss Lien Thorium-Uranium), sans parent. Il est **optionnel** : `systemDone` et la progression des onglets ignorent les nœuds bonus, donc il ne bloque pas Uranium. L'onglet Thorium montre `0/1` et la barre de page affiche « Bonus remaining » tant que le boss est vivant.
-- La mort scénarisée du boss se fait par auto-destruction (`DamageTypes.GENERIC`, sans joueur source) : `onKill` crédite alors le **joueur le plus proche dans 40 blocs**, sinon le nœud ne pourrait jamais se débloquer. Un coup fatal porté par un joueur fonctionne aussi normalement.
-- Le boss n'a pas encore de spawn naturel en survie (œuf de spawn créatif seulement) ; c'est pour cela qu'il reste bonus. Quand un summon/spawn survie existera, remplacer `bonusKill` par `kill` et retirer l'exception bonus pour en faire le gardien du palier.
-- Pour ajouter de vrais objets thorium : `add("id", "item", ..., SYS_THORIUM, ...)` avec des colonnes locales 0..4.
+### Thorium — 15 nœuds + 2 bonus (depuis le 2026-12-09, ticket UM-2)
+Colonnes locales 0–9 (décalage 5). Aucune machine thorium n'utilise d'énergie FE.
+| Nœud | Objet | (col, rang) | Parents |
+|---|---|---|---|
+| `th_raw` | `rawthorium` | 0, 2 | — (recettes « Mining » sur `thoriumore` et `thoriumore_deepslate`) |
+| `th_monazite` (bonus) | `monazitesand` | 0, 4 | — |
+| `th_grinder` | `thoriumgrinder` | 1, 3 | `th_raw` |
+| `th_conc` | `thoriumconcentrate` | 2, 3 | `th_grinder` |
+| `th_reagent` | `leachingreagent` | 2, 5 | `th_conc` |
+| `th_vat` | `leachingvat` | 3, 4 | `th_conc`, `th_reagent` |
+| `th_solution` | `thoriumsolution` | 4, 4 | `th_vat` |
+| `th_dryer` | `precipitationdryer` | 5, 4 | `th_solution` |
+| `th_oxide` | `thoriumoxide` | 6, 4 | `th_dryer` |
+| `th_furnace` | `metallurgicalfurnace` | 7, 4 | `th_oxide` |
+| `th_ingot` | `thoriumingot` | 8, 4 | `th_furnace` |
+| `th_block`, `ta_helmet`, `ta_chestplate`, `ta_leggings`, `ta_boots` | bloc et armure | 9, 3 / 9, 5–8 | `th_ingot` |
+| `thorium_boss` (bonus) | `thoriumboss_spawn_egg` | 8, 1 | `th_ingot` |
+- Helper `bonus(...)` : nœud bonus sans combat (se débloque par l'inventaire, ne compte pas pour finir le système). Étiquette « BONUS » (« BOSS » seulement pour les nœuds de chasse).
+- Tous les nœuds obligatoires de Thorium doivent être découverts pour ouvrir Uranium (`systemDone`).
+- Le boss reste bonus (pas de spawn survie) : la mort scénarisée crédite toujours le joueur le plus proche dans 40 blocs.
 
 ### Uranium — 47 nœuds
 **Racines** (parent `hammer`) : `raw`, `raw_deep`, `fluorite`, `fluorite_deep`, `zicron_ore`, `solar`, `sulfuric`, `empty_vial`.
@@ -250,6 +264,7 @@ Classe `PonderScreen` dans `UraniumTechTree.java` (avant `Draw`). Bouton **How i
 - **Panneau de détail** : la section Plutonium est affichée pour tous les nœuds ; le libellé devient « NEXT IN PLUTONIUM » sur un nœud Plutonium.
 
 ## Historique
+- **2026-12-09** : système Thorium rempli (ticket UM-2), décalages 15/27/30. Ouverture v3 : onde radiale depuis le centre de la vue (délai ≤ 0,48 s + 0,3 s), deux anneaux, voile de couleur et « pop » `easeOutBack` des nœuds (`appear`, `drawNodes`). Optimisation : `nodeOfItem` passe par un index en cache. `RecipeIndex.RECIPE_FILES` complété (recettes qui manquaient + thorium + acier) : **toute nouvelle recette JSON doit y être ajoutée**, sinon « No crafting recipe yet ». Message des nœuds sans recette : « No crafting recipe yet: this item is still work in progress in the mod. » ; minerais en sable : « Dig it with a shovel ». Testé en jeu.
 - **2026-12-05 (soir)** : simplification et optimisation de l'écran (retour de Paul : « c'est très mal optimisé ça lag et c'est très moche »). Fond dégradé + grille statique, cartes de nœuds plates, liens fins sans fourreau ni comètes, mini-carte en points, pastilles de secteur, suppression des particules/étoiles/poussière/scanlines/balayage radar/halos/anneaux/Geiger, brouillard limité à la frontière directe + boss. Les diagonales et anneaux passent par des quads pivotés et des segments. `gradlew compileJava` réussi ; pas encore testé en jeu.
 - **2026-12-05** : refonte visuelle complète de l'écran (demande de Paul « ajoute-moi tout ça ») : plaques biseautées façon circuit imprimé, brouillard de guerre `???` non interactif, liens à fourreau/cœur/comètes, ambiance par système (teinte, filigrane, grille parallaxe, poussière, scanlines), mini-carte **TACTICAL** avec bouton **NEXT** et recentrage, anneaux de progression par secteur, panneau **Trace** / **Almanac**, guide **N** vers la prochaine étape, toasts **TECH UNLOCKED**, célébrations **SECTOR CLEAR** / **CORE ONLINE**, compteur Geiger au survol Radium, et almanach avec portraits 3D holographiques (boss avec halo/hazard). `gradlew compileJava` réussi ; pas encore testé en jeu.
 - **2026-12-04** : boss Thorium intégré comme nœud bonus (`thorium_boss`, `bonusKill`) ; icônes du cerf corrigées (`crystalstag_spawn_egg`), boss ajouté à l'almanach, superposition `fuelrod`/`ia_leggings` corrigée (armures isolées en colonne 10), scan d'inventaire passé par `canUse` (progression stricte), libellé « NEXT IN PLUTONIUM », onglet Thorium avec progression bonus `0/1` / « Bonus remaining » et crédit du nœud boss au joueur le plus proche lors de la mort scénarisée ; compilation Gradle réussie.
