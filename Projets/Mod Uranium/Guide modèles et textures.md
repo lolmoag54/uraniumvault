@@ -49,6 +49,37 @@ Objectif : Claude applique ces règles sans que Paul ait à les réexpliquer. Ch
 - **Câbles et tuyaux** : une forme par combinaison de voisins : `E F I L LC LCC LT LTC S T TC TX TXC TXCC X XC` (+ `N` côté câbles). Chaque forme a son modèle (`electrical_cable_<forme>.json`, `pipe_<forme>.json`) et son élément (`Cable<Forme>`, `Coolantpipe<Forme>`). Voir [[Énergie]] et [[Fluides et tuyaux]].
 - **Armures** : deux couches de modèle porté (`*_layer_1.png`, `*_layer_2.png`) + quatre icônes d'objet par armure.
 
+### Stockage (UM-5) : blocs et objets en éléments MCreator (depuis le 2026-12-10)
+Les 10 blocs, le câble (14 blocs) et les 12 objets du stockage sont de **vrais éléments MCreator**, dossier `computing/stockage/` (`blocs`, `cable`, `objets`) + l'onglet `Uraniumstorage`. Toute la logique est dans l'élément **Code personnalisé `UraniumStorage`** (verrouillé, même dossier), qui retrouve les éléments par leur **nom de registre**.
+
+**Ce qu'on peut changer librement dans MCreator** : nom affiché, texture, modèle (onglet Ressources → Modèles 3D), dureté, résistance, son, lumière, outil de minage, onglet créatif, taille de pile des objets, butin, capacité/débit d'énergie du contrôleur.
+
+**À ne pas changer** (sinon le code ne retrouve plus le bloc ou casse son comportement) :
+- le **nom de registre** de chaque élément (`storage_controller`, `storage_drive`, `storage_terminal`, `import_bus`, `export_bus`, `storage_bus`, `cell_workbench`, `io_port`, `wireless_access_point`, `storage_cable` + `storage_cable_<forme>`, `item_cell_1k`… `network_tool`) ;
+- la **rotation** : lecteur et terminal « Y (S/W/N/E) », bus « D/U/N/S/W/E depuis la face du bloc », formes du câble « D/U/N/S/W/E » ;
+- la propriété logique **`active`** du contrôleur (le code l'allume/éteint ; l'état `active=true` utilise le mapping `on` du modèle) ;
+- l'**inventaire** : lecteur 10 cases, établi 1, IO port 2 (case 0 = entrée, 1 = sortie), point d'accès 4 (cartes de portée), contrôleur et bus 1 (cachée) ; pas de GUI MCreator ni de procédure à brancher (les interfaces sont celles du code).
+
+| Modèle (`models/…json`) | Élément | Clés de texture |
+|---|---|---|
+| `storage_controller` | `StorageController` (éteint = `default`, allumé = `on`) | `0` = `storage_controller` / `storage_controller_on` |
+| `storage_cable` | `StorageCable` (câble seul + objet) | `0` = `storage_cable` |
+| `storage_cable_<forme>` (13) | `StorageCable<FORME>` (posées par le code) | `0` = `storage_cable` |
+| `storage_drive`, `storage_terminal` | lecteur, terminal (face avant au nord) | `0` = `storage_casing`, `1` = face avant |
+| `import_bus`, `export_bus`, `storage_bus` | bus (**plaque au sud**, bout de câble vers le nord) | `0` = face, `1` = `storage_casing`, `2` = `storage_cable` |
+| `cell_workbench` | établi de cellules | `0` = côté, `1` = dessus, `2` = `storage_casing` |
+| `io_port` | IO port | `0` = côté, `1` = dessus/dessous |
+| `wireless_access_point` | point d'accès sans fil | `0` = socle, `1` = antenne |
+
+**Formes du câble** : lettres = bras du modèle vu avec `facing=north` (n nord, s sud, e est, w ouest, u haut, d bas) : `s`, `ns`, `ed`, `wu`, `ned`, `sew`, `swu`, `sud`, `nseu`, `nswd`, `ewud`, `sewud`, `nsewud`. Avec les 6 orientations, ces 13 formes + le câble seul couvrent les 64 cas de voisins (calcul fait, le câble FE en utilise 17 parce que certaines font doublon). Le code (`updateCable`) choisit la forme et l'orientation à chaque bloc posé/cassé à côté. Garder les bras aux mêmes endroits si on retouche un modèle de forme.
+
+**Modifier un modèle** :
+1. Ouvrir `models/<nom>.json` dans Blockbench (textures dans `src/main/resources/assets/uranium/textures/block/`).
+2. Garder le **même nom de fichier** et les **mêmes clés de texture** (`0`, `1`, `2`). Pour une nouvelle texture : l'ajouter aussi dans le mapping du modèle (Ressources → Modèles 3D → *Modifier le mappage de textures*).
+3. Exporter en « Java Block/Item » par-dessus `models/<nom>.json` (ou *Importer un modèle JSON 3D* avec le même nom), UV entre 0 et 16, face avant au nord (bus : plaque au sud).
+4. Si la forme change, mettre à jour la **boîte de collision** dans l'élément (onglet Bounding box).
+5. *Construire & exécuter → Régénérer le code et construire*, tester, puis flèche verte.
+
 ## Textures de GUI (`textures/screens/<machine>gui.png`)
 Base : trois captures d'écran fournies par Paul (Reprocessing plant, Centrifuge, Mineral separator). Tout nouveau GUI de machine doit reprendre le même modèle. Marquage : **[capture]** = observé sur les captures, **[déduit]** = déduit du code du mod, à confirmer par Paul.
 

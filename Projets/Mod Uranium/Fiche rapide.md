@@ -21,6 +21,7 @@ Point d'entrée à lire en premier pour toute question sur le mod. Retour : [[Mo
 | Dimension, biome, mobs, minerais | [[Monde et créatures]] |
 | Modèles 3D, style, demandes de textures | [[Modèles Blockbench]] |
 | Comment faire un modèle ou une texture (règles de Paul, conventions) | [[Guide modèles et textures]] |
+| Modifier un bloc ou un objet du stockage (propriétés, modèle, ce qu'il ne faut pas toucher) | [[Guide modèles et textures]] § « Stockage (UM-5) » |
 | Procédures de GUI : FE, température, eau, progression | [[Guide modèles et textures]] (section « Procédures de GUI ») |
 | Textures (chemins, catégories) | [[Textures]] |
 | Un élément ou fichier précis | [[Inventaire des éléments]], [[Workspace]] |
