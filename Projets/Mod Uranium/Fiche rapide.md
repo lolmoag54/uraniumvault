@@ -11,6 +11,7 @@ Point d'entrée à lire en premier pour toute question sur le mod. Retour : [[Mo
 |---|---|
 | Matériaux, recettes, étapes uranium/plutonium | [[Chaîne uranium]] |
 | Arbre technologique, nœuds, progression | [[Arbre technologique]] |
+| Suivi de l'arbre : état, historique, à faire (**écrire chaque changement + synchroniser**) | [[Journal arbre technologique]] |
 | Une machine précise | [[Machines]] |
 | Recette, slots, FE, durée d'une machine | [[Recettes des machines]] |
 | Recette de craft (grille), alambic, forge | [[Recettes de craft]] |
