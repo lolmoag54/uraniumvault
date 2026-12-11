@@ -79,6 +79,35 @@ Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle p
 - Nouvelle recette JSON = l'ajouter aussi à `RecipeIndex.RECIPE_FILES` dans `UraniumTechTree.java`, sinon l'arbre affiche « No crafting recipe yet ».
 - Dans un modèle JSON custom, ne mettre dans `textures` que les clés présentes dans le `.json.textures` (pas de `particle` en plus).
 
+## 13. Commandes et textures vanilla dans le code custom (2026-12-09)
+- Minecraft 26.1 : permission de commande = `.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))` (plus de `hasPermission(2)`). Sources Minecraft lisibles dans le workspace : `build/moddev/artifacts/minecraft-patched-26.1.2.95-sources.jar`.
+- Dessiner une texture vanilla ou un sprite dans un écran : `g.blit(RenderPipelines.GUI_TEXTURED, Identifier.withDefaultNamespace("textures/gui/sprites/advancements/task_frame_obtained.png"), x, y, 0f, 0f, w, h, 26, 26, 26, 26, couleur)`.
+- Éléments achievement : `triggerxml` avec `advancement_trigger` + `item_in_inventory` / `item_predicate` ; clés de langue `advancements.<registre>.title` / `.descr`.
+
+## 14. Stockage UM-5 et audit (2026-12-09)
+- Un nouveau nœud de l'arbre de catégorie MACHINE **bloque le clic droit** sur son bloc tant qu'il n'est pas débloqué (`lockMachines`) : en test, faire `/uranium unlockall <joueur>` avant de croire à un bug.
+- Un bloc qui ouvre une interface « mange » le clic droit des objets qui doivent agir sur lui (outil, terminal sans fil) : renvoyer `InteractionResult.PASS` dans `useItemOn` pour ces objets.
+- Recette de forge (Smithing) MCreator : si le champ « modèle » (template) est vide, le JSON contient `"template": []` et la recette est refusée au chargement.
+- Une recette dont l'objet de déblocage (`unlockingItems`) a été supprimé génère un progrès `uranium:deleted_mod_element` qui ne se charge pas : vérifier ce champ aussi.
+- Données dans un composant d'objet (26.1) : utiliser `ItemStackTemplate` (immuable, avec `equals`) et pas `ItemStack`.
+- Le journal du jeu (`run/logs/latest.log`) liste les textures manquantes et les fichiers de données refusés : c'est le meilleur audit après un build.
+
+## 15. Modèles de blocs écrits en Java (2026-12-09, remplacé le 2026-12-10 par le §16 pour le stockage)
+- À « Régénérer », MCreator recopie **tous** les `models/*.json` du workspace dans `assets/uranium/models/custom/` (même sans élément qui les utilise) en **retirant la section `textures`**. Un bloc écrit à la main peut donc utiliser un modèle MCreator : `models/block/<bloc>.json` = `{"parent": "uranium:custom/<modèle>", "textures": {"0": "uranium:block/…", "particle": …}}`.
+- Les fichiers de `models/block/` et les blockstates qui n'appartiennent à aucun élément ne sont pas écrasés par la régénération.
+- Ne pas renommer ni supprimer un de ces modèles dans MCreator : le bloc pointe dessus par son nom (sinon damier violet).
+- Un modèle sans parent n'a pas de réglages d'affichage : mettre la section `display` dans le modèle Blockbench, sinon l'objet s'affiche mal en main et dans l'inventaire.
+
+## 16. Logique en code personnalisé sur des éléments MCreator (stockage, 2026-12-10)
+- Modèle à suivre pour garder des blocs modifiables dans MCreator avec une logique Java : les éléments MCreator gardent les propriétés, un élément **Code personnalisé** (verrouillé, entrée `type: code` dans le registre, sans `.mod.json`) retrouve les blocs **par nom de registre** et agit par événements : `PlayerInteractEvent.RightClickBlock/RightClickItem` (priorité `LOW` pour laisser passer `UraniumTechTree.lockMachines`), `BlockEvent.NeighborNotifyEvent` (pose, casse, `/setblock`), `LevelTickEvent.Post` (ticks), `ChunkEvent.Load` (retrouver les blocs-entités au chargement, à traiter au tick suivant).
+- Ne jamais appeler `level.getBlockState` sur une position non chargée dans `NeighborNotifyEvent` (charge le chunk) : tester `level.isLoaded` d'abord.
+- Dans un menu (`AbstractContainerMenu`), une méthode statique à soi nommée `setData(...)` est masquée par `AbstractContainerMenu.setData(int,int)` → erreur de compilation : donner d'autres noms (`partOf`, `savePart`).
+- Données en plus de l'inventaire MCreator : `AttachmentType.builder(...).serialize(MapCodec)` enregistré dans `NeoForgeRegistries.Keys.ATTACHMENT_TYPES`, puis `be.getData/setData` + `be.setChanged()`.
+- Inventaire MCreator : une case à la fois dans « entrée » et « sortie » = les entonnoirs ne peuvent ni mettre ni prendre (pratique pour une case cachée).
+- Rotation MCreator : 1 = `getHorizontalDirection().getOpposite()`, 2 = `getNearestLookingDirection().getOpposite()`, 4 = `getClickedFace()` (vérifié dans le code généré).
+- Un modèle Blockbench dont un cube n'a plus aucune face est **refusé** par Minecraft (« Expected between 1 and 6 unique faces, got 0 ») : supprimer le cube.
+- Changer le type d'entité de bloc d'un bloc déjà posé dans un monde : une erreur « Invalid block entity » au chargement, puis l'entité est recréée vide.
+
 ## Liste de contrôle avant de rendre la main à Paul
 1. MCreator fermé ? sauvegarde du registre faite ?
 2. Chaque GUI / procédure / objet créé est dans `mod_elements` ?

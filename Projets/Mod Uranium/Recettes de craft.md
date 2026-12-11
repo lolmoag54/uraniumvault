@@ -39,6 +39,26 @@ Source : `data/uranium/recipe/*.json` (37 fichiers) et éléments de type recett
 | Séchoir de précipitation | fer / verre / fer, verre / fourneau / verre, 3 briques |
 | Four métallurgique | briques / fer / briques, briques / haut fourneau / briques, briques / seau de lave / briques |
 
+## Machines et objets sans recette jusqu'ici (ajoutés le 2026-12-09, éléments `Craft*`)
+| Résultat | Recette |
+|---|---|
+| Panneau solaire | 3 verre / quartz, redstone, quartz / 3 acier |
+| Câble ×6 | cuivre, redstone, cuivre (rangée du milieu) |
+| Grosse batterie | acier, plomb, acier / cuivre, bloc de redstone, cuivre / acier, plomb, acier |
+| Éolienne | acier en croix autour d'un lingot de cuivre, lingot de thorium en bas |
+| Concasseur | acier, piston, acier / thorium, tailleur de pierre, thorium / 3 acier |
+| Centrifugeuse | acier, verre, acier / thorium, redstone, thorium / acier, béton armé, acier |
+| Réacteur | béton armé aux coins, plomb sur les côtés, zicronium au centre, tuyau de refroidissement en bas |
+| Séparateur | acier, verre, acier / thorium, piston, thorium / acier, chaudron, acier |
+| Unité de traitement (CIPU) | acier, processeur, acier / verre, fourneau, verre / 3 acier |
+| Cristalliseur | 3 verre / acier, chaudron, acier / acier, redstone, acier |
+| Encapsulating unit | acier, piston, acier / verre, processeur, verre / 3 acier |
+| Analyseur XRF | acier, verre, acier / plomb, processeur, plomb / acier, redstone, acier |
+| Capsule vide ×4 | verre en haut et en bas, plomb à gauche et à droite |
+| Fiole vide ×2 | bâton au-dessus de 2 verres (colonne du milieu) |
+| Seau d'acide sulfurique | seau d'eau + 2 poudre à canon (sans forme) |
+- Outils et armure en uranium **réparés** : la pioche et les 4 pièces d'armure utilisaient `UraniumIngot` (élément supprimé) ; ils utilisent maintenant l'**uranium isolé**, comme l'épée, la hache, la pelle et la houe.
+
 ## Alambic (brewing, 200 ticks)
 | Résultat | Fiole / base | Ingrédient |
 |---|---|---|
@@ -57,7 +77,7 @@ Source : `data/uranium/recipe/*.json` (37 fichiers) et éléments de type recett
 | Table de craft en plomb | forge : modèle = lingot de plomb, base = table de craft, ajout = lingot de plomb |
 
 ## Outils et armures
-- **Recettes cassées** : les recettes de la pioche et du casque en uranium utilisent l'ingrédient `uranium:deleted_mod_element`, un élément supprimé du mod. Elles ne peuvent pas être craftées tant qu'on ne les corrige pas (vérifié sur ces deux recettes ; les autres outils et armures en uranium suivent probablement le même schéma).
+- **(Corrigé le 2026-12-09, voir plus haut)** Recettes cassées : les recettes de la pioche et du casque en uranium utilisaient l'ingrédient `uranium:deleted_mod_element`, un élément supprimé du mod. Elles ne peuvent pas être craftées tant qu'on ne les corrige pas (vérifié sur ces deux recettes ; les autres outils et armures en uranium suivent probablement le même schéma).
 - Armure isolée : forge sans modèle, base = pièce d'armure en uranium, ajout = uranium isolé (vérifié sur le casque).
 
 ## Recettes introuvables (à confirmer)

@@ -17,10 +17,12 @@ Point d'entrée à lire en premier pour toute question sur le mod. Retour : [[Mo
 | Recette de craft (grille), alambic, forge | [[Recettes de craft]] |
 | Réacteur : chaleur, vapeur, SCRAM, explosion | [[Réacteur]] |
 | Câbles, solaire, éolienne, batterie, FE | [[Énergie]] |
+| Stockage en réseau (contrôleur, cellules, terminal, bus, sans fil) | [[Systèmes techniques]] § Stockage |
 | Tuyaux, eau, refroidissement | [[Fluides et tuyaux]] |
 | Dimension, biome, mobs, minerais | [[Monde et créatures]] |
 | Modèles 3D, style, demandes de textures | [[Modèles Blockbench]] |
 | Comment faire un modèle ou une texture (règles de Paul, conventions) | [[Guide modèles et textures]] |
+| Modifier un bloc ou un objet du stockage (propriétés, modèle, ce qu'il ne faut pas toucher) | [[Guide modèles et textures]] § « Stockage (UM-5) » |
 | Procédures de GUI : FE, température, eau, progression | [[Guide modèles et textures]] (section « Procédures de GUI ») |
 | Textures (chemins, catégories) | [[Textures]] |
 | Un élément ou fichier précis | [[Inventaire des éléments]], [[Workspace]] |
@@ -33,6 +35,7 @@ Point d'entrée à lire en premier pour toute question sur le mod. Retour : [[Mo
 - Mod ID `uranium`, version 0.0.1, auteur `moddeurs`, NeoForge ≥ 26.1.2.95, Minecraft 26.1.2, GeckoLib et JEI optionnels
 - Workspace : `C:\Users\lolmo\Documents\mcreator` (`uranium.mcreator`) ; vault : `C:\Users\lolmo\Documents\claude`
 - Paul fait les textures ; Claude fait la logique et les modèles
+- **Paul = lolmoag** (même personne, pseudo Discord/Root : lolmoag) ; Frivolus est l'autre membre de l'équipe
 
 ## Chaîne en une ligne
 Ordre de l'arbre technologique (5 systèmes, 104 nœuds obligatoires + 2 bonus = 106) : Metals (acier, plomb) → Thorium (minerai Overworld → broyeur → cuve de lixiviation → séchoir → four métallurgique → lingot / armure, sans énergie) → Uranium → Radium → Plutonium ; craft et machines verrouillés tant que la technologie précédente n'est pas découverte (voir [[Arbre technologique]])
@@ -56,6 +59,9 @@ minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafl
 - Panneau solaire : 48 FE/tick (clair + ciel), 24 FE/tick (pluie ou orage + ciel), 12 FE/tick (pluie + orage + ciel)
 - ForgeFlow : compte à rebours de 300 ticks ; câble actif = `forgeFlow` 1024
 
+## Commandes utiles
+- `/uranium unlockall <joueur>` : tout l'arbre découvert, toutes les machines et crafts utilisables ; `/uranium resetall <joueur>` : remise à zéro (opérateur)
+
 ## Pièges de nommage
 - Préfixe `Rc` = procédures « reactor control » (réacteur, mais aussi séparateur, CIPU, bassin, etc.)
 - Formes de câbles et tuyaux : E F I L LC LCC LT LTC S T TC TX TXC TXCC X XC (+ N pour le modèle de câble) ; le sens exact de chaque lettre n'est pas documenté
@@ -64,7 +70,7 @@ minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafl
 - L'œuf de spawn du cerf cristallin s'appelle `crystalstag_spawn_egg` ; l'ancien id `crystalstagspawnegg` (et l'élément `Crystalstagspawnegg`) a été supprimé le 2026-12-03
 
 ## Trous connus
-- Recettes de craft introuvables : capsule vide, Encapsulating unit, analyseur XRF, concasseur, centrifugeuse, séparateur, CIPU, cristalliseur, réacteur, solaire, éolienne, batterie, câbles, seau d'acide sulfurique (détail dans [[Recettes de craft]])
+- (Réglé le 2026-12-09 : toutes ces machines ont maintenant une recette `Craft*`, outils/armure uranium réparés) Anciennes recettes introuvables : capsule vide, Encapsulating unit, analyseur XRF, concasseur, centrifugeuse, séparateur, CIPU, cristalliseur, réacteur, solaire, éolienne, batterie, câbles, seau d'acide sulfurique (détail dans [[Recettes de craft]])
 - Recettes des outils et armures en uranium : cassées (ingrédient `deleted_mod_element`)
 - Arbre technologique : le nœud `pitch_ore` pointe par défaut sur `rawradiumore` (l'ancien `penchblendeore` n'existe plus) ; le système Radium ne peut pas être terminé en survie tant que la capsule vide n'est pas obtenable (voir [[Arbre technologique]])
 - Butins des mobs (2026-12-08, compilés, non testés en jeu) : poisson-chat → morue ×1–2 + déchets de fission ×1 (30 %) ; cerf → cristal radiférent ×1–2 (50 %) ; boss → uranium enrichi ×4, lâché 3 s après sa mort (sinon `Thoriumbossmort` l'efface)
