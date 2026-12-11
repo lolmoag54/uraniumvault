@@ -81,2610 +81,2615 @@
     }
   ],
   "positionCache": {
-    "Bienvenue.md": [
-      -244.9,
-      -67.2,
-      -157.4
-    ],
     "_Claude.md": [
-      -101.6,
-      502.7,
-      103.5
+      -104.1,
+      508,
+      39.4
     ],
     "UraniumAxeRecipe.md": [
-      -382.7,
-      27.4,
-      345.9
+      -419.7,
+      46.1,
+      290
     ],
     "Projets/Mod Uranium/Énergie.md": [
-      -101.3,
-      251.4,
-      9.1
-    ],
-    "Projets/Mod Uranium/Textures.md": [
-      -192.6,
-      362.5,
-      -61.5
+      -104.2,
+      250.1,
+      -38.1
     ],
     "Projets/Mod Uranium/Workspace/Éléments - Recettes.md": [
-      -212,
-      -107.5,
-      256.9
+      -250.5,
+      -100.1,
+      222.8
     ],
     "Projets/Mod Uranium/Workspace/Éléments - Procédures Rc.md": [
-      103,
-      310.3,
-      332.4
+      51.6,
+      336.4,
+      310.1
     ],
     "Projets/Mod Uranium/Workspace/Éléments - Outils et armures.md": [
-      -297.1,
-      114.5,
-      262.9
+      -336.3,
+      119,
+      196
     ],
     "Projets/Mod Uranium/Workspace/Éléments - Monde et mobs.md": [
-      -18.9,
-      374.3,
-      -41.8
-    ],
-    "Projets/Mod Uranium/Workspace/Éléments - Matériaux et minerais.md": [
-      -399.1,
-      83.3,
-      -5.4
-    ],
-    "Projets/Mod Uranium/Workspace/Éléments - Câbles et tuyaux.md": [
-      -99.1,
-      -227.7,
-      18.8
-    ],
-    "Projets/Mod Uranium/Workspace/Éléments - Machines et GUI.md": [
-      54.7,
-      143.2,
-      -258.3
-    ],
-    "Projets/Mod Uranium/Workspace/Workspace.md": [
-      -155.8,
-      136.5,
-      40.9
-    ],
-    "Projets/Mod Uranium/Workspace/Éléments - Chaîne nucléaire.md": [
-      -223.6,
-      217.2,
-      -96.5
-    ],
-    "Projets/Mod Uranium/Workspace/Fichiers - Modèles.md": [
-      -76.6,
-      -183.9,
-      -235.3
-    ],
-    "Projets/Mod Uranium/Workspace/Fichiers - Données et config.md": [
-      -160.9,
-      322.1,
-      -148.3
-    ],
-    "Projets/Mod Uranium/Workspace/Fichiers - Code Java.md": [
-      102.5,
-      85.7,
-      124.1
-    ],
-    "Projets/Mod Uranium/Textures - Objets.md": [
-      -380.6,
-      335.1,
-      68.3
-    ],
-    "Projets/Mod Uranium/Textures - Interfaces.md": [
-      21.2,
-      328.5,
-      -219.3
-    ],
-    "Projets/Mod Uranium/Textures - Entités et armures.md": [
-      -284.3,
-      419.6,
-      96.8
-    ],
-    "Projets/Mod Uranium/Textures - Blocs.md": [
-      -198.3,
-      99,
-      -246.7
-    ],
-    "Projets/Mod Uranium/Systèmes techniques.md": [
-      -134.9,
-      411.4,
-      139.1
-    ],
-    "Projets/Mod Uranium/Recettes des machines.md": [
-      -167.1,
-      372.9,
-      270.1
-    ],
-    "Projets/Mod Uranium/Réacteur.md": [
-      -65.7,
-      347.6,
-      50.8
-    ],
-    "Projets/Mod Uranium/Recettes de craft.md": [
-      -252.5,
-      381.7,
-      218.9
-    ],
-    "Projets/Mod Uranium/Ponder - animations.md": [
-      -207.2,
-      152.3,
-      141.1
-    ],
-    "Projets/Mod Uranium/Monde et créatures.md": [
-      -238.4,
-      322.5,
-      53.7
-    ],
-    "Projets/Mod Uranium/Modèles Blockbench.md": [
-      -188.8,
-      223.6,
-      -28.1
-    ],
-    "Projets/Mod Uranium/Mod Uranium.md": [
-      -176.5,
-      266.8,
-      79.2
-    ],
-    "Projets/Mod Uranium/Machines.md": [
-      -75.2,
-      374.3,
-      156.8
-    ],
-    "Projets/Mod Uranium/Inventaire des éléments.md": [
-      -180.1,
-      346.2,
-      183.2
-    ],
-    "Projets/Mod Uranium/Journal.md": [
-      -147.4,
-      365.8,
-      81.2
-    ],
-    "Projets/Mod Uranium/Guide modèles et textures.md": [
-      -250.7,
-      377.9,
-      133.3
-    ],
-    "Projets/Mod Uranium/Fluides et tuyaux.md": [
-      -123.8,
-      242.3,
-      171.5
-    ],
-    "Projets/Mod Uranium/Erreurs et pièges.md": [
-      -203.2,
-      336.7,
-      232.4
-    ],
-    "Projets/Mod Uranium/Fiche rapide.md": [
-      -190.9,
-      435,
-      127.3
-    ],
-    "Projets/Mod Uranium/Chaîne uranium.md": [
-      -246.7,
-      248.7,
-      209.7
-    ],
-    "Projets/Mod Uranium/Chaîne nucléaire.canvas": [
-      -135.6,
-      400.1,
-      229.8
-    ],
-    "Projets/Mod Uranium/Arbre technologique.md": [
-      -176.3,
-      257.3,
-      223.1
-    ],
-    "unresolved:Grossebatterie": [
-      -98.8,
-      6.3,
-      -290.5
-    ],
-    "unresolved:Crusher": [
-      -70,
-      29.9,
-      -303.4
-    ],
-    "unresolved:Centrifuge": [
-      -45.9,
-      6,
-      -277
-    ],
-    "unresolved:Crystallizer": [
-      -73.8,
-      11.3,
-      -259.3
-    ],
-    "unresolved:Reactor": [
-      -188.8,
-      4,
-      -212.6
-    ],
-    "unresolved:Splitter": [
-      -95,
-      10.8,
-      -327.3
-    ],
-    "unresolved:Waterpump": [
-      -41,
-      7.4,
-      -316.5
-    ],
-    "unresolved:Solarpanel": [
-      -63.3,
-      21,
-      -342.4
-    ],
-    "unresolved:Windturbine": [
-      -73.7,
-      125.6,
-      -348.2
-    ],
-    "unresolved:Leadcraftingtable": [
-      -79.4,
-      154.9,
-      -331.6
-    ],
-    "unresolved:Cable": [
-      -154.8,
-      -93.7,
-      -152.6
-    ],
-    "unresolved:Coolantpipe": [
-      -183.8,
-      -112.4,
-      -160.3
-    ],
-    "unresolved:Leadore": [
-      -315.3,
-      62.4,
-      -147.9
-    ],
-    "unresolved:Blockdeplomb": [
-      -328.1,
-      103,
-      -155.2
-    ],
-    "unresolved:ZicronOre": [
-      -356.1,
-      110.8,
-      -184.3
-    ],
-    "unresolved:FluoriteOre": [
-      -355.7,
-      74.3,
-      -190.4
-    ],
-    "unresolved:DeepslateFluoriteOre": [
-      -321.9,
-      27.6,
-      -155
-    ],
-    "unresolved:Reinforcedconcrete": [
-      -349.1,
-      41.7,
-      -181.4
-    ],
-    "unresolved:Crystalstag": [
-      -196.2,
-      416.8,
-      27.3
-    ],
-    "unresolved:Poissonchatte": [
-      -199.6,
-      440.6,
-      9.3
-    ],
-    "unresolved:Thoriumboss": [
-      -216.8,
-      424.4,
-      -14
-    ],
-    "unresolved:UraniumArmor": [
-      -320,
-      303.4,
-      219.7
-    ],
-    "unresolved:Enriched_uranium_armorArmor": [
-      -348.1,
-      301,
-      212.9
-    ],
-    "unresolved:Crushergui": [
-      140.5,
-      286.7,
-      -279.3
-    ],
-    "unresolved:Centrifugegui": [
-      84.1,
-      247.2,
-      -347.4
-    ],
-    "unresolved:Splittergui": [
-      155,
-      253.9,
-      -288.6
-    ],
-    "unresolved:Cipugui": [
-      118.2,
-      256,
-      -294.6
-    ],
-    "unresolved:Crystallizergui": [
-      44.2,
-      260.4,
-      -352.1
-    ],
-    "unresolved:Coolingpoolgui": [
-      67.4,
-      275.9,
-      -327.4
-    ],
-    "unresolved:Reprocessingplantgui": [
-      106.2,
-      291.3,
-      -315.2
-    ],
-    "unresolved:Calcinationfurnacegui": [
-      11.5,
-      252,
-      -338
-    ],
-    "unresolved:LeadcraftingtableGui": [
-      121,
-      249.7,
-      -328.4
-    ],
-    "unresolved:Reactorcontrolgui": [
-      -117.3,
-      274.4,
-      -209
-    ],
-    "unresolved:Crusherprogressbar": [
-      142.3,
-      216.4,
-      -146
-    ],
-    "unresolved:Progressbarcentrifugegui": [
-      79,
-      206.9,
-      -128
-    ],
-    "unresolved:Crusherpowerbar": [
-      120.2,
-      226.3,
-      -125.8
-    ],
-    "unresolved:Enricheduranium": [
-      -311.6,
-      330.9,
-      -54.3
-    ],
-    "unresolved:Depleteduranium": [
-      -281.7,
-      320,
-      -13.5
-    ],
-    "unresolved:Insulateduranium": [
-      -280.5,
-      358.4,
-      -33.7
-    ],
-    "unresolved:Uraniumhexafluoride": [
-      -334.3,
-      305.4,
-      -96.4
-    ],
-    "unresolved:Yellowcake": [
-      -368,
-      191.9,
-      62.2
-    ],
-    "unresolved:Fuelrod": [
-      -340.4,
-      299,
-      -56.7
-    ],
-    "unresolved:Plutoniumcore": [
-      -304.4,
-      250.9,
-      13.7
-    ],
-    "unresolved:Plutoniumdioxide": [
-      -364.1,
-      328.3,
-      -80
-    ],
-    "unresolved:Plutoniumnitrate": [
-      -371.8,
-      278.8,
-      -93.5
-    ],
-    "unresolved:Fissionwaste": [
-      -294.9,
-      364.7,
-      -66.5
-    ],
-    "unresolved:Nitricacid": [
-      -396.7,
-      200.2,
-      77.9
-    ],
-    "unresolved:Oxalicacid": [
-      -435.7,
-      197.8,
-      58
-    ],
-    "unresolved:Tbpsolvent": [
-      -462.4,
-      246.2,
-      -15.6
-    ],
-    "unresolved:Penchblende": [
-      -401.6,
-      216.6,
-      -17
-    ],
-    "unresolved:Radiferousconcentrate": [
-      -336.5,
-      233.3,
-      -23.6
-    ],
-    "unresolved:LiquifiedRadiferouscencentrate": [
-      -326,
-      349.4,
-      -87.2
-    ],
-    "unresolved:Radiferouscrystal": [
-      -326.8,
-      276.9,
-      -27.7
-    ],
-    "unresolved:Crystaliserbase": [
-      -360.8,
-      261.9,
-      -65.4
-    ],
-    "unresolved:Rochesteril": [
-      -448.1,
-      215.3,
-      94.3
-    ],
-    "unresolved:Lingotdeplomb": [
-      -470.3,
-      232.2,
-      44.4
-    ],
-    "unresolved:Pepitedeplomb": [
-      -444.4,
-      180.1,
-      105.7
-    ],
-    "unresolved:Steel": [
-      -466.5,
-      215,
-      -16
-    ],
-    "unresolved:SteelHammer": [
-      -386.6,
-      152.6,
-      145.8
-    ],
-    "unresolved:Zicron": [
-      -402.7,
-      175.7,
-      107.7
-    ],
-    "unresolved:Fluor": [
-      -431.3,
-      214.4,
-      18.7
-    ],
-    "unresolved:Emptyvial": [
-      -484.3,
-      206.9,
-      27.3
-    ],
-    "unresolved:Watervial": [
-      -436.9,
-      229.1,
-      -49.5
-    ],
-    "unresolved:Prossesor": [
-      -476.9,
-      196.3,
-      72.1
-    ],
-    "unresolved:UraniumPickaxe": [
-      -395.7,
-      225.7,
-      211.5
-    ],
-    "unresolved:UraniumAxe": [
-      -391.8,
-      203.8,
-      184.3
-    ],
-    "unresolved:UraniumShovel": [
-      -382,
-      251.3,
-      228.3
-    ],
-    "unresolved:UraniumHoe": [
-      -353.8,
-      228.5,
-      187.3
-    ],
-    "unresolved:UraniumSword": [
-      -351.5,
-      254.6,
-      229
-    ],
-    "unresolved:thoriumboss_spawn_egg_generated.png": [
-      -442.3,
-      358,
-      174.6
-    ],
-    "unresolved:UraniumMod.java": [
-      276.6,
-      -33.6,
-      194.5
-    ],
-    "unresolved:UraniumTechTree.java": [
-      314,
-      79.5,
-      120.9
-    ],
-    "unresolved:SulfuricacidFluid.java": [
-      256.2,
-      -76.2,
-      81.1
-    ],
-    "unresolved:Reactorblockadded": [
-      -83.3,
-      118.5,
-      -5.9
-    ],
-    "unresolved:ReactorblockaddedProcedure.java": [
-      101.2,
-      -73.3,
-      264.4
-    ],
-    "unresolved:ReactorOnTickUpdate": [
-      -60,
-      150.8,
-      -25
-    ],
-    "unresolved:ReactorOnTickUpdateProcedure.java": [
-      158.6,
-      24.3,
-      262.1
-    ],
-    "unresolved:Reactorcraftingrecipe": [
-      -146.3,
-      40.7,
-      89.7
-    ],
-    "unresolved:ReactorcraftingrecipeProcedure.java": [
-      258.7,
-      17,
-      149.6
-    ],
-    "unresolved:Reactorenergyoutput": [
-      -87.3,
-      143.1,
-      22.1
-    ],
-    "unresolved:ReactorenergyoutputProcedure.java": [
-      143.7,
-      -45.3,
-      279
-    ],
-    "unresolved:Reactorprogressbar": [
-      -66.3,
-      172.9,
-      2.8
-    ],
-    "unresolved:ReactorprogressbarProcedure.java": [
-      217.7,
-      27.7,
-      236.8
-    ],
-    "unresolved:Rcreactorlogic": [
-      78.2,
-      221,
-      219.4
-    ],
-    "unresolved:RcreactorlogicProcedure.java": [
-      165,
-      -46.1,
-      60.8
-    ],
-    "unresolved:Rcmeltdown": [
-      130.9,
-      160.2,
-      274.1
-    ],
-    "unresolved:RcmeltdownProcedure.java": [
-      104,
-      -33.4,
-      242.8
-    ],
-    "unresolved:Rcscram": [
-      64.8,
-      273.4,
-      223.2
-    ],
-    "unresolved:RcscramProcedure.java": [
-      306.4,
-      31.1,
-      57.9
-    ],
-    "unresolved:Rcdismantle": [
-      217.8,
-      266.2,
-      248.9
-    ],
-    "unresolved:RcdismantleProcedure.java": [
-      36.9,
-      13.2,
-      4.8
-    ],
-    "unresolved:Rcstatus": [
-      74.3,
-      214.8,
-      278.4
-    ],
-    "unresolved:RcstatusProcedure.java": [
-      253.1,
-      -48.9,
-      33.6
-    ],
-    "unresolved:Rcwaterintake": [
-      141.3,
-      305.2,
-      181
-    ],
-    "unresolved:RcwaterintakeProcedure.java": [
-      229.1,
-      -49.9,
-      204.4
-    ],
-    "unresolved:Rcmachinethermal": [
-      81.9,
-      170.7,
-      267.8
-    ],
-    "unresolved:RcmachinethermalProcedure.java": [
-      150.1,
-      -100.4,
-      204
-    ],
-    "unresolved:Rcdepthbar": [
-      120.6,
-      234.9,
-      204.4
-    ],
-    "unresolved:RcdepthbarProcedure.java": [
-      302.3,
-      -1.7,
-      74.6
-    ],
-    "unresolved:Rcdepthminus": [
-      182.7,
-      178.7,
-      261.5
-    ],
-    "unresolved:RcdepthminusProcedure.java": [
-      147.8,
-      -22.1,
-      -27
-    ],
-    "unresolved:Rcdepthplus": [
-      170.8,
-      154.3,
-      287.2
-    ],
-    "unresolved:RcdepthplusProcedure.java": [
-      155.1,
-      -113.5,
-      110.2
-    ],
-    "unresolved:Rcbarfuel": [
-      68.9,
-      140,
-      306.8
-    ],
-    "unresolved:RcbarfuelProcedure.java": [
-      268.1,
-      108.6,
-      165.6
-    ],
-    "unresolved:Rcbarheat": [
-      35,
-      234.6,
-      270.7
-    ],
-    "unresolved:RcbarheatProcedure.java": [
-      273.4,
-      62.9,
-      234.7
-    ],
-    "unresolved:Rcbartank": [
-      164.8,
-      223.9,
-      269.6
-    ],
-    "unresolved:RcbartankProcedure.java": [
-      226.6,
-      45.3,
-      -41.9
-    ],
-    "unresolved:Rcbarwater": [
-      119.9,
-      199.6,
-      248.1
-    ],
-    "unresolved:RcbarwaterProcedure.java": [
-      289.2,
-      161.2,
-      131.7
-    ],
-    "unresolved:Rcgaugefuel": [
-      125.2,
-      283.9,
-      214.1
-    ],
-    "unresolved:RcgaugefuelProcedure.java": [
-      215.3,
-      -90.2,
-      172.9
-    ],
-    "unresolved:Rcgaugeheat": [
-      172.1,
-      302.4,
-      214.4
-    ],
-    "unresolved:RcgaugeheatProcedure.java": [
-      103.2,
-      -86.4,
-      121.5
-    ],
-    "unresolved:Rcgaugesteam": [
-      205.1,
-      212.9,
-      307.9
-    ],
-    "unresolved:RcgaugesteamProcedure.java": [
-      11,
-      58.9,
-      261.8
-    ],
-    "unresolved:Rcfueld1": [
-      182.3,
-      181.1,
-      332.2
-    ],
-    "unresolved:Rcfueld1Procedure.java": [
-      -40.4,
-      50.1,
-      101.4
-    ],
-    "unresolved:Rcfueld2": [
-      208.3,
-      268,
-      189.8
-    ],
-    "unresolved:Rcfueld2Procedure.java": [
-      18.3,
-      5.8,
-      247.5
-    ],
-    "unresolved:Rcfueld3": [
-      89.4,
-      170.9,
-      351.4
-    ],
-    "unresolved:Rcfueld3Procedure.java": [
-      267.1,
-      0.2,
-      238.7
-    ],
-    "unresolved:Rcheatd1": [
-      154.8,
-      202.9,
-      318.2
-    ],
-    "unresolved:Rcheatd1Procedure.java": [
-      -5.7,
-      7.3,
-      58.5
-    ],
-    "unresolved:Rcheatd2": [
-      67.7,
-      292,
-      188.7
-    ],
-    "unresolved:Rcheatd2Procedure.java": [
-      64.8,
-      -90.6,
-      190.6
-    ],
-    "unresolved:Rcsteamd1": [
-      86.1,
-      255.4,
-      173.7
-    ],
-    "unresolved:Rcsteamd1Procedure.java": [
-      45.7,
-      43,
-      297.7
-    ],
-    "unresolved:Rcsteamd2": [
-      172.4,
-      201.3,
-      235.3
-    ],
-    "unresolved:Rcsteamd2Procedure.java": [
-      257,
-      140.8,
-      84.1
-    ],
-    "unresolved:Rcventauto": [
-      218.4,
-      207.3,
-      246.7
-    ],
-    "unresolved:RcventautoProcedure.java": [
-      49.9,
-      -38.4,
-      260.5
-    ],
-    "unresolved:Rcventclosed": [
-      154.5,
-      251.8,
-      224.2
-    ],
-    "unresolved:RcventclosedProcedure.java": [
-      278.3,
-      121.7,
-      5.5
-    ],
-    "unresolved:Rcventmark": [
-      209.1,
-      287.3,
-      217.8
-    ],
-    "unresolved:RcventmarkProcedure.java": [
-      238.8,
-      -27.9,
-      236.3
-    ],
-    "unresolved:Rcventopen": [
-      10.1,
-      189.1,
-      284.8
-    ],
-    "unresolved:RcventopenProcedure.java": [
-      319.4,
-      116.4,
-      100.5
-    ],
-    "unresolved:Crusherblockadded": [
-      178.7,
-      124,
-      -122.2
-    ],
-    "unresolved:CrusherblockaddedProcedure.java": [
-      103.8,
-      -64.7,
-      161.1
-    ],
-    "unresolved:CrusherOnTickUpdate": [
-      102.7,
-      130.9,
-      -107.4
-    ],
-    "unresolved:CrusherOnTickUpdateProcedure.java": [
-      212.2,
-      47,
-      282.9
-    ],
-    "unresolved:CrusherpowerbarProcedure.java": [
-      240.9,
-      73.3,
-      255.6
-    ],
-    "unresolved:CrusherprogressbarProcedure.java": [
-      244.3,
-      195.7,
-      16.1
-    ],
-    "unresolved:Crusherrecipe": [
-      -82.7,
-      -37.4,
-      194.2
-    ],
-    "unresolved:CrusherrecipeProcedure.java": [
-      139.8,
-      -122.4,
-      153.1
-    ],
-    "unresolved:Crucherrecipepitchblende": [
-      -59.6,
-      -32.7,
-      268.5
-    ],
-    "unresolved:CrucherrecipepitchblendeProcedure.java": [
-      187,
-      2.2,
-      -1.8
-    ],
-    "unresolved:Rcthermalcrusher": [
-      42.2,
-      225.4,
-      217.1
-    ],
-    "unresolved:RcthermalcrusherProcedure.java": [
-      221,
-      170.8,
-      -8
-    ],
-    "unresolved:CentrifugeBlockAdded": [
-      143.5,
-      120.7,
-      -102.9
-    ],
-    "unresolved:CentrifugeBlockAddedProcedure.java": [
-      52.8,
-      -8.5,
-      287.8
-    ],
-    "unresolved:CentrifugeOnTickUpdate": [
-      77.4,
-      49.9,
-      -108.1
-    ],
-    "unresolved:CentrifugeOnTickUpdateProcedure.java": [
-      273.6,
-      207,
-      103.8
-    ],
-    "unresolved:Centrifugeenergyprocedure": [
-      36.4,
-      88.7,
-      -92.2
-    ],
-    "unresolved:CentrifugeenergyprocedureProcedure.java": [
-      43,
-      -58.2,
-      211.3
-    ],
-    "unresolved:ProgressbarcentrifugeguiProcedure.java": [
-      104.9,
-      -120.9,
-      192.7
-    ],
-    "unresolved:Uraniumcentrifugerecipe": [
-      -43.8,
-      -72.5,
-      254.8
-    ],
-    "unresolved:UraniumcentrifugerecipeProcedure.java": [
-      279.9,
-      -8.9,
-      29.6
-    ],
-    "unresolved:Rcthermalcentrifuge": [
-      119.7,
-      184.5,
-      315.4
-    ],
-    "unresolved:RcthermalcentrifugeProcedure.java": [
-      164.8,
-      -103,
-      52.1
-    ],
-    "unresolved:Rcsplitheat": [
-      19.5,
-      181.6,
-      320.2
-    ],
-    "unresolved:RcsplitheatProcedure.java": [
-      216.4,
-      5.5,
-      282.6
-    ],
-    "unresolved:Rcsplitpower": [
-      192.8,
-      250.2,
-      265.2
-    ],
-    "unresolved:RcsplitpowerProcedure.java": [
-      215.9,
-      1.1,
-      -38
-    ],
-    "unresolved:Rcsplitprogress": [
-      119.7,
-      126,
-      344.8
-    ],
-    "unresolved:RcsplitprogressProcedure.java": [
-      270.8,
-      63.6,
-      -9
-    ],
-    "unresolved:Rcsplittick": [
-      3,
-      220,
-      261
-    ],
-    "unresolved:RcsplittickProcedure.java": [
-      267.1,
-      184.2,
-      160.9
-    ],
-    "unresolved:Rcsplitwater": [
-      105.5,
-      297,
-      176.1
-    ],
-    "unresolved:RcsplitwaterProcedure.java": [
-      171.2,
-      -67.7,
-      140.1
-    ],
-    "unresolved:Rcthermalsplit": [
-      232.6,
-      189.5,
-      288.1
-    ],
-    "unresolved:RcthermalsplitProcedure.java": [
-      154.1,
-      -70.8,
-      6.9
-    ],
-    "unresolved:Rcciputick": [
-      195.7,
-      231.7,
-      206
-    ],
-    "unresolved:RcciputickProcedure.java": [
-      230.7,
-      215.3,
-      71.4
-    ],
-    "unresolved:Rcciputprogress": [
-      36.8,
-      158.4,
-      284.6
-    ],
-    "unresolved:RcciputprogressProcedure.java": [
-      201.4,
-      219,
-      37.6
-    ],
-    "unresolved:Rcxtaltick": [
-      15.3,
-      247.6,
-      232.1
-    ],
-    "unresolved:RcxtaltickProcedure.java": [
-      161.4,
-      -40.7,
-      207.9
-    ],
-    "unresolved:Rcxtalprogress": [
-      121.5,
-      132.1,
-      306.8
-    ],
-    "unresolved:RcxtalprogressProcedure.java": [
-      122,
-      18.7,
-      291.6
-    ],
-    "unresolved:Rcpooltick": [
-      75.3,
-      136.2,
-      350.4
-    ],
-    "unresolved:RcpooltickProcedure.java": [
-      217.5,
-      -27.2,
-      80.4
-    ],
-    "unresolved:Rcpoolprogress": [
-      160.2,
-      140.2,
-      346.7
-    ],
-    "unresolved:RcpoolprogressProcedure.java": [
-      235,
-      -23.6,
-      -1.2
-    ],
-    "unresolved:Rcpoolwater": [
-      32.5,
-      268.6,
-      200.9
-    ],
-    "unresolved:RcpoolwaterProcedure.java": [
-      253.9,
-      -76,
-      174.7
-    ],
-    "unresolved:Rcreptick": [
-      210.2,
-      162.4,
-      306.1
-    ],
-    "unresolved:RcreptickProcedure.java": [
-      188.9,
-      237.2,
-      67.6
-    ],
-    "unresolved:Rcrepprogress": [
-      238.6,
-      241,
-      227.8
-    ],
-    "unresolved:RcrepprogressProcedure.java": [
-      309.7,
-      118.6,
-      160.8
-    ],
-    "unresolved:Rcreppower": [
-      51.6,
-      189,
-      331.2
-    ],
-    "unresolved:RcreppowerProcedure.java": [
-      -27.6,
-      72.4,
-      191.3
-    ],
-    "unresolved:Rccalctick": [
-      141.5,
-      269.8,
-      169.4
-    ],
-    "unresolved:RccalctickProcedure.java": [
-      287.6,
-      47.5,
-      34.1
-    ],
-    "unresolved:Rccalcprogress": [
-      43,
-      192.5,
-      257.7
-    ],
-    "unresolved:RccalcprogressProcedure.java": [
-      228.7,
-      -9.9,
-      169.3
-    ],
-    "unresolved:Rccalcpower": [
-      182.6,
-      290.9,
-      174.9
-    ],
-    "unresolved:RccalcpowerProcedure.java": [
-      166.8,
-      -81.5,
-      250.6
-    ],
-    "unresolved:Poudreradiferecraft": [
-      -59.3,
-      -68.6,
-      217.4
-    ],
-    "unresolved:PoudreradiferecraftProcedure.java": [
-      295.6,
-      -23.3,
-      116.7
-    ],
-    "unresolved:Siliciumcraft": [
-      -75.6,
-      -21.7,
-      230.8
-    ],
-    "unresolved:SiliciumcraftProcedure.java": [
-      132,
-      -100.5,
-      232.6
-    ],
-    "unresolved:LeadcraftingtableOnTickUpdate": [
-      45.4,
-      129.6,
-      -87.6
-    ],
-    "unresolved:LeadcraftingtableOnTickUpdateProcedure.java": [
-      222.9,
-      20.1,
-      33.6
-    ],
-    "unresolved:Rcpipetick": [
-      128.3,
-      159.4,
-      356.9
-    ],
-    "unresolved:RcpipetickProcedure.java": [
-      26.4,
-      -37.7,
-      163.6
-    ],
-    "unresolved:Rcpipeshape": [
-      180,
-      137.2,
-      316
-    ],
-    "unresolved:RcpipeshapeProcedure.java": [
-      298.2,
-      142.4,
-      67.4
-    ],
-    "unresolved:Rcpipeupdate": [
-      238.9,
-      226.3,
-      268.9
-    ],
-    "unresolved:RcpipeupdateProcedure.java": [
-      259.8,
-      112,
-      36.8
-    ],
-    "unresolved:Rcpumptick": [
-      38.1,
-      148.8,
-      326.4
-    ],
-    "unresolved:RcpumptickProcedure.java": [
-      171,
-      189.4,
-      7.6
-    ],
-    "unresolved:CableForgeEnergyMain": [
-      -62.4,
-      -91.1,
-      107.9
-    ],
-    "unresolved:CableForgeEnergyMainProcedure.java": [
-      196.5,
-      -115.4,
-      100.6
-    ],
-    "unresolved:CableOnTickUpdate": [
-      -24.5,
-      -132.6,
-      135.7
-    ],
-    "unresolved:CableOnTickUpdateProcedure.java": [
-      273.8,
-      156.6,
-      28.3
-    ],
-    "unresolved:CableModelUpdaterMain": [
-      -6.6,
-      -86.9,
-      20.2
-    ],
-    "unresolved:CableModelUpdaterMainProcedure.java": [
-      310.8,
-      81.1,
-      55.8
-    ],
-    "unresolved:CableModelUpdaterE": [
-      -5.4,
-      -138.9,
-      96
-    ],
-    "unresolved:CableModelUpdaterEProcedure.java": [
-      308.8,
-      22.4,
-      167.6
-    ],
-    "unresolved:CableModelUpdaterF": [
-      68.5,
-      -151.4,
-      43.7
-    ],
-    "unresolved:CableModelUpdaterFProcedure.java": [
-      251.7,
-      65.4,
-      200.2
-    ],
-    "unresolved:CableModelUpdaterI": [
-      -39.7,
-      -112,
-      113.4
-    ],
-    "unresolved:CableModelUpdaterIProcedure.java": [
-      157.9,
-      138.2,
-      -10.6
-    ],
-    "unresolved:CableModelUpdaterL": [
-      48.3,
-      -167.8,
-      119.4
-    ],
-    "unresolved:CableModelUpdaterLProcedure.java": [
-      -22,
-      5.5,
-      159
-    ],
-    "unresolved:CableModelUpdaterLC": [
-      -21.5,
-      -96.3,
-      71.6
-    ],
-    "unresolved:CableModelUpdaterLCProcedure.java": [
-      192,
-      90.3,
-      -14.2
-    ],
-    "unresolved:CableModelUpdaterLCC": [
-      -61.6,
-      -72.3,
-      72.6
-    ],
-    "unresolved:CableModelUpdaterLCCProcedure.java": [
-      198.9,
-      -90.1,
-      216.2
-    ],
-    "unresolved:CableModelUpdaterLT": [
-      36.6,
-      -112.5,
-      14.9
-    ],
-    "unresolved:CableModelUpdaterLTProcedure.java": [
-      183.1,
-      -34.5,
-      286.5
-    ],
-    "unresolved:CableModelUpdaterLTC": [
-      -38.8,
-      -76.4,
-      43.8
-    ],
-    "unresolved:CableModelUpdaterLTCProcedure.java": [
-      181.3,
-      -121,
-      169.5
-    ],
-    "unresolved:CableModelUpdaterN": [
-      5.7,
-      -121.7,
-      -62.8
-    ],
-    "unresolved:CableModelUpdaterNProcedure.java": [
-      268.5,
-      93.9,
-      111.4
-    ],
-    "unresolved:CableModelUpdaterS": [
-      46.1,
-      -175.7,
-      96.1
-    ],
-    "unresolved:CableModelUpdaterSProcedure.java": [
-      72.4,
-      -17.1,
-      -2.6
-    ],
-    "unresolved:CableModelUpdaterT": [
-      36.7,
-      -154.6,
-      63.1
-    ],
-    "unresolved:CableModelUpdaterTProcedure.java": [
-      286.7,
-      -39.1,
-      70.8
-    ],
-    "unresolved:CableModelUpdaterTC": [
-      69.4,
-      -165.8,
-      72
-    ],
-    "unresolved:CableModelUpdaterTCProcedure.java": [
-      290.2,
-      19.5,
-      203.1
-    ],
-    "unresolved:CableModelUpdaterTX": [
-      58.8,
-      -134.6,
-      22.7
-    ],
-    "unresolved:CableModelUpdaterTXProcedure.java": [
-      164.4,
-      0.4,
-      303.6
-    ],
-    "unresolved:CableModelUpdaterTXC": [
-      15.8,
-      -169.7,
-      130
-    ],
-    "unresolved:CableModelUpdaterTXCProcedure.java": [
-      168.3,
-      47.9,
-      -27.5
-    ],
-    "unresolved:CableModelUpdaterTXCC": [
-      12.5,
-      -112.8,
-      51.9
-    ],
-    "unresolved:CableModelUpdaterTXCCProcedure.java": [
-      281.4,
-      -63.4,
-      126.7
-    ],
-    "unresolved:CableModelUpdaterX": [
-      30.8,
-      -126.6,
-      88.8
-    ],
-    "unresolved:CableModelUpdaterXProcedure.java": [
-      125.7,
-      -83.6,
-      75.1
-    ],
-    "unresolved:CableModelUpdaterXC": [
-      8.9,
-      -145.5,
-      137.1
-    ],
-    "unresolved:CableModelUpdaterXCProcedure.java": [
-      246.4,
-      66.5,
-      12.9
-    ],
-    "unresolved:ForgeFlowTimer": [
-      75.7,
-      237.1,
-      -92.8
-    ],
-    "unresolved:ForgeFlowTimerProcedure.java": [
-      99.6,
-      -30.9,
-      301.9
-    ],
-    "unresolved:GrossebatterieBlockAdded": [
-      121.7,
-      73,
-      -106.7
-    ],
-    "unresolved:GrossebatterieBlockAddedProcedure.java": [
-      251.6,
-      14.2,
-      85.4
-    ],
-    "unresolved:GrossebatterieOnTickUpdate": [
-      76,
-      156.1,
-      -83
-    ],
-    "unresolved:GrossebatterieOnTickUpdateProcedure.java": [
-      238.6,
-      99.4,
-      -30.1
-    ],
-    "unresolved:SolarpanelBlockAdded": [
-      69.1,
-      80.8,
-      -109.5
-    ],
-    "unresolved:SolarpanelBlockAddedProcedure.java": [
-      223.5,
-      127,
-      8.7
-    ],
-    "unresolved:SolarpanelOnTickUpdate": [
-      128.9,
-      97.2,
-      -127.8
-    ],
-    "unresolved:SolarpanelOnTickUpdateProcedure.java": [
-      88.1,
-      16,
-      312.2
-    ],
-    "unresolved:Windpower": [
-      126.9,
-      163.7,
-      -94.6
-    ],
-    "unresolved:WindpowerProcedure.java": [
-      -24.6,
-      131.8,
-      170.9
-    ],
-    "unresolved:WindturbineConditionDeLectureFast": [
-      83.4,
-      102.3,
-      -85.2
-    ],
-    "unresolved:WindturbineConditionDeLectureFastProcedure.java": [
-      274.3,
-      187.3,
-      65.7
-    ],
-    "unresolved:WindturbineConditionDeLectureMedium": [
-      160.1,
-      155.4,
-      -107.4
-    ],
-    "unresolved:WindturbineConditionDeLectureMediumProcedure.java": [
-      114.8,
-      0.9,
-      -26.2
-    ],
-    "unresolved:WindturbineConditionDeLectureSlow": [
-      120.3,
-      39.7,
-      -127.1
-    ],
-    "unresolved:WindturbineConditionDeLectureSlowProcedure.java": [
-      267.6,
-      -38.2,
-      147.4
-    ],
-    "unresolved:WindturbineLorsDeLaMiseAJourDuTick": [
-      176.9,
-      87.4,
-      -125.9
-    ],
-    "unresolved:WindturbineLorsDeLaMiseAJourDuTickProcedure.java": [
-      257.2,
-      18.3,
-      -12.2
-    ],
-    "unresolved:WindturbineQuandLeBlocEstAjoute": [
-      151.2,
-      59.2,
-      -128.3
-    ],
-    "unresolved:WindturbineQuandLeBlocEstAjouteProcedure.java": [
-      307.1,
-      67.2,
-      180.1
-    ],
-    "unresolved:PoissonchatteOnEntityTickUpdate": [
-      17.8,
-      255.1,
-      58.6
-    ],
-    "unresolved:PoissonchatteOnEntityTickUpdateProcedure.java": [
-      219,
-      -91.6,
-      60.7
-    ],
-    "unresolved:PoissonchattePlaybackCondition": [
-      44,
-      281.6,
-      69.9
-    ],
-    "unresolved:PoissonchattePlaybackConditionProcedure.java": [
-      187.3,
-      -37.5,
-      -19.1
-    ],
-    "unresolved:PoissonchattePlaybackCondition_swim": [
-      86.1,
-      256.5,
-      -12.7
-    ],
-    "unresolved:PoissonchattePlaybackCondition_swimProcedure.java": [
-      208.7,
-      216.3,
-      98.2
-    ],
-    "unresolved:CrystalstagConditionDeLecture_run": [
-      116.2,
-      279.7,
-      -7.4
-    ],
-    "unresolved:CrystalstagConditionDeLecture_runProcedure.java": [
-      304.1,
-      34.2,
-      125.4
-    ],
-    "unresolved:Thoriumbossmort": [
-      101.5,
-      302.4,
-      52
-    ],
-    "unresolved:ThoriumbossmortProcedure.java": [
-      261.4,
-      108.8,
-      212.4
-    ],
-    "unresolved:ThoriumbossChaqueMiseAJourDeTickDeLentite": [
-      49.7,
-      232.1,
-      -12.2
-    ],
-    "unresolved:ThoriumbossChaqueMiseAJourDeTickDeLentiteProcedure.java": [
-      68.4,
-      -84.5,
-      236.1
-    ],
-    "unresolved:ThoriumbossQuandLentiteEstBlessee": [
-      50.6,
-      254.4,
-      29.4
-    ],
-    "unresolved:ThoriumbossQuandLentiteEstBlesseeProcedure.java": [
-      35,
-      113.5,
-      4.1
-    ],
-    "unresolved:ThoriumbossConditionDeLecture": [
-      88.3,
-      275.1,
-      31.3
-    ],
-    "unresolved:ThoriumbossConditionDeLectureProcedure.java": [
-      189.1,
-      -50.9,
-      248.8
-    ],
-    "unresolved:ThoriumbossConditionDeLecture_death": [
-      16.3,
-      229.9,
-      17.6
-    ],
-    "unresolved:ThoriumbossConditionDeLecture_deathProcedure.java": [
-      200.9,
-      -70.5,
-      16
-    ],
-    "unresolved:AlleffectLorsqueVousCliquezAvecLeBoutonDroitDeLaSourisSurUnBloc": [
-      73.7,
-      296.9,
-      70
-    ],
-    "unresolved:AlleffectLorsqueVousCliquezAvecLeBoutonDroitDeLaSourisSurUnBlocProcedure.java": [
-      232.4,
-      -107.1,
-      130.8
-    ],
-    "unresolved:EmptyvialEvenementAuClicDroitDansLair": [
-      123.7,
-      296.9,
-      24
-    ],
-    "unresolved:EmptyvialEvenementAuClicDroitDansLairProcedure.java": [
-      194.4,
-      -6.8,
-      237.2
-    ],
-    "unresolved:UraniumArmorEvenementDeTick": [
-      -117,
-      65.5,
-      225.2
-    ],
-    "unresolved:UraniumArmorEvenementDeTickProcedure.java": [
-      22.4,
-      -23.5,
-      223.9
-    ],
-    "unresolved:EnricheduraniumarmorArmorEvenementDeTickDuCasque": [
-      -126.3,
-      74.1,
-      191.2
-    ],
-    "unresolved:EnricheduraniumarmorArmorEvenementDeTickDuCasqueProcedure.java": [
-      246.8,
-      208.1,
-      132.2
-    ],
-    "unresolved:EnricheduraniumarmorArmorEvenementDeTickDuPlastron": [
-      -109.6,
-      107.3,
-      248.6
-    ],
-    "unresolved:EnricheduraniumarmorArmorEvenementDeTickDuPlastronProcedure.java": [
-      277.9,
-      68.6,
-      80.3
-    ],
-    "unresolved:EnricheduraniumarmorArmorEvenementDeTickDesJambieres": [
-      -110.8,
-      69.8,
-      260.1
-    ],
-    "unresolved:EnricheduraniumarmorArmorEvenementDeTickDesJambieresProcedure.java": [
-      106.9,
-      -50.5,
-      19.5
-    ],
-    "unresolved:EnricheduraniumarmorArmorEvenementDeTickDesBottes": [
-      -120.4,
-      106.8,
-      208
-    ],
-    "unresolved:EnricheduraniumarmorArmorEvenementDeTickDesBottesProcedure.java": [
-      274.7,
-      144.7,
-      189.1
-    ],
-    "unresolved:uranium.mcreator": [
-      -188.3,
-      379,
-      -275.5
-    ],
-    "unresolved:build.gradle": [
-      -105.6,
-      351.2,
-      -279.9
-    ],
-    "unresolved:mcreator.gradle": [
-      -206.9,
-      317.4,
-      -285.1
-    ],
-    "unresolved:settings.gradle": [
-      -209.3,
-      436.2,
-      -198.8
-    ],
-    "unresolved:gradle.properties": [
-      -247.9,
-      359.8,
-      -252.2
-    ],
-    "unresolved:neoforge.mods.toml": [
-      -143.3,
-      455.2,
-      -184.4
-    ],
-    "unresolved:radioactivewasteland.json": [
-      -82.2,
-      390.2,
-      -250.9
-    ],
-    "unresolved:sulfuricwasteland.json": [
-      -157.7,
-      422.2,
-      -250.9
-    ],
-    "unresolved:crystalstag_biome_modifier.json": [
-      -152.3,
-      329.5,
-      -294.5
-    ],
-    "unresolved:poissonchatte_biome_modifier.json": [
-      -102,
-      434.4,
-      -219.5
-    ],
-    "unresolved:crusher.json": [
-      88,
-      -212.1,
-      -249.2
-    ],
-    "unresolved:centrifugeuse.json": [
-      -122,
-      -286.1,
-      -335.7
-    ],
-    "unresolved:separateur.json": [
-      72,
-      -219.7,
-      -297.3
-    ],
-    "unresolved:cristalliseur.json": [
-      -95.5,
-      -340.9,
-      -239.4
-    ],
-    "unresolved:Coolingpool": [
-      23.7,
-      -27.4,
-      -323
-    ],
-    "unresolved:coolingpool.json": [
-      63.4,
-      -179.7,
-      -322.6
-    ],
-    "unresolved:Reprocessingplant": [
-      22.4,
-      -31.2,
-      -284.9
-    ],
-    "unresolved:reprocessingplant.json": [
-      23,
-      -147.8,
-      -358.4
-    ],
-    "unresolved:Calcinationfurnace": [
-      55.8,
-      -39.9,
-      -295.8
-    ],
-    "unresolved:calcinationfurnace.json": [
-      -42.8,
-      -261.4,
-      -362.9
-    ],
-    "unresolved:pompe_a_eau.json": [
-      -170.6,
-      -177.9,
-      -358.2
-    ],
-    "unresolved:panneau_solaire.json": [
-      -127.8,
-      -177.9,
-      -378.3
-    ],
-    "unresolved:battery.json": [
-      -58.7,
-      -157.6,
-      -395.6
-    ],
-    "unresolved:reacteur_cuve.json": [
-      45.3,
-      -248.6,
-      -325
-    ],
-    "unresolved:uraniumreactor.json": [
-      -13.1,
-      -170,
-      -390.1
-    ],
-    "unresolved:electrical_cable.json": [
-      15,
-      -196.1,
-      -366.4
-    ],
-    "unresolved:CableE": [
-      -174.9,
-      -257,
-      -80.3
-    ],
-    "unresolved:electrical_cable_e.json": [
-      -74.7,
-      -110.6,
-      -370.4
-    ],
-    "unresolved:CableF": [
-      -163,
-      -306.2,
-      -83.6
-    ],
-    "unresolved:electrical_cable_f.json": [
-      -98.7,
-      -137,
-      -388.5
-    ],
-    "unresolved:CableI": [
-      -6.9,
-      -215.5,
-      -109.2
-    ],
-    "unresolved:electrical_cable_i.json": [
-      70.9,
-      -256.7,
-      -275.3
-    ],
-    "unresolved:CableL": [
-      -158.2,
-      -266.2,
-      -138.8
-    ],
-    "unresolved:electrical_cable_l.json": [
-      -80.9,
-      -200.1,
-      -388.8
-    ],
-    "unresolved:CableLC": [
-      -193.4,
-      -258.1,
-      -133
-    ],
-    "unresolved:electrical_cable_lc.json": [
-      -202.2,
-      -185.4,
-      -330.7
-    ],
-    "unresolved:CableLCC": [
-      -121,
-      -338.1,
-      -128.4
-    ],
-    "unresolved:electrical_cable_lcc.json": [
-      -145.2,
-      -234.2,
-      -365.1
-    ],
-    "unresolved:CableLT": [
-      -43.6,
-      -299.4,
-      -135.1
-    ],
-    "unresolved:electrical_cable_lt.json": [
-      75.2,
-      -169.9,
-      -278.1
-    ],
-    "unresolved:CableLTC": [
-      -180.9,
-      -195,
-      -96.8
-    ],
-    "unresolved:electrical_cable_ltc.json": [
-      -215.8,
-      -145.7,
-      -287.3
-    ],
-    "unresolved:electrical_cable_n.json": [
-      29.9,
-      -290.2,
-      -306
-    ],
-    "unresolved:CableS": [
-      -50.8,
-      -342.5,
-      -114.8
-    ],
-    "unresolved:electrical_cable_s.json": [
-      -2,
-      -331.9,
-      -219.6
-    ],
-    "unresolved:CableT": [
-      -20.7,
-      -253.9,
-      -88.2
-    ],
-    "unresolved:electrical_cable_t.json": [
-      -28.9,
-      -125.9,
-      -373
-    ],
-    "unresolved:CableTC": [
-      -0.5,
-      -296.9,
-      -77.5
-    ],
-    "unresolved:electrical_cable_tc.json": [
-      -190.8,
-      -127.6,
-      -330.1
-    ],
-    "unresolved:CableTX": [
-      -88.2,
-      -286.2,
-      -134
-    ],
-    "unresolved:electrical_cable_tx.json": [
-      -18.9,
-      -304.4,
-      -313.8
-    ],
-    "unresolved:CableTXC": [
-      -194.7,
-      -280.5,
-      -103.7
-    ],
-    "unresolved:electrical_cable_txc.json": [
-      16.7,
-      -314.6,
-      -268
-    ],
-    "unresolved:CableTXCC": [
-      -22.2,
-      -260.7,
-      -128.4
-    ],
-    "unresolved:electrical_cable_txcc.json": [
-      -157.2,
-      -297,
-      -301.3
-    ],
-    "unresolved:CableX": [
-      -49.6,
-      -299.9,
-      -81.3
-    ],
-    "unresolved:electrical_cable_x.json": [
-      -151.9,
-      -99.9,
-      -329.4
-    ],
-    "unresolved:CableXC": [
-      -93.7,
-      -346.2,
-      -88.8
-    ],
-    "unresolved:electrical_cable_xc.json": [
-      -94,
-      -327.8,
-      -282.3
-    ],
-    "unresolved:pipe.json": [
-      -145.2,
-      -325.4,
-      -236.6
-    ],
-    "unresolved:CoolantpipeE": [
-      -11.3,
-      -320.5,
-      -108.5
-    ],
-    "unresolved:pipe_e.json": [
-      40.7,
-      -208.3,
-      -343.4
-    ],
-    "unresolved:CoolantpipeF": [
-      -61.8,
-      -234.3,
-      -109.4
-    ],
-    "unresolved:pipe_f.json": [
-      -37.8,
-      -209.6,
-      -374.5
-    ],
-    "unresolved:CoolantpipeI": [
-      -134.4,
-      -302.3,
-      -139
-    ],
-    "unresolved:pipe_i.json": [
-      43.2,
-      -138.9,
-      -320.1
-    ],
-    "unresolved:CoolantpipeL": [
-      -125.9,
-      -247.3,
-      -95.5
-    ],
-    "unresolved:pipe_l.json": [
-      -223.2,
-      -248.8,
-      -239.2
-    ],
-    "unresolved:CoolantpipeLC": [
-      -166.9,
-      -313.7,
-      -122.6
-    ],
-    "unresolved:pipe_lc.json": [
-      -198.1,
-      -271.7,
-      -270.2
-    ],
-    "unresolved:CoolantpipeLCC": [
-      -100.8,
-      -189.7,
-      -105.6
-    ],
-    "unresolved:pipe_lcc.json": [
-      40.5,
-      -308.7,
-      -223.1
-    ],
-    "unresolved:CoolantpipeLT": [
-      -203,
-      -233.5,
-      -98.1
-    ],
-    "unresolved:pipe_lt.json": [
-      -230.7,
-      -190.4,
-      -243.4
-    ],
-    "unresolved:CoolantpipeLTC": [
-      -51.8,
-      -336.5,
-      -77.7
-    ],
-    "unresolved:pipe_ltc.json": [
-      4.8,
-      -255.2,
-      -348.8
-    ],
-    "unresolved:CoolantpipeS": [
-      -117.7,
-      -251.2,
-      -130.3
-    ],
-    "unresolved:pipe_s.json": [
-      -37,
-      -332,
-      -265.9
-    ],
-    "unresolved:CoolantpipeT": [
-      -76.3,
-      -329.2,
-      -139.6
-    ],
-    "unresolved:pipe_t.json": [
-      -92.5,
-      -253.9,
-      -367
-    ],
-    "unresolved:CoolantpipeTC": [
-      -98.8,
-      -305.5,
-      -79
-    ],
-    "unresolved:pipe_tc.json": [
-      -224.6,
-      -212.8,
-      -286.2
-    ],
-    "unresolved:CoolantpipeTX": [
-      -132.3,
-      -329.1,
-      -91.9
-    ],
-    "unresolved:pipe_tx.json": [
-      -66.9,
-      -302.4,
-      -328.8
-    ],
-    "unresolved:CoolantpipeTXC": [
-      -150.2,
-      -183.1,
-      -105
-    ],
-    "unresolved:pipe_txc.json": [
-      -51.7,
-      -348.8,
-      -233.6
-    ],
-    "unresolved:CoolantpipeTXCC": [
-      15.2,
-      -288.5,
-      -114.4
-    ],
-    "unresolved:pipe_txcc.json": [
-      52.1,
-      -290.3,
-      -255.2
-    ],
-    "unresolved:CoolantpipeX": [
-      24.2,
-      -251.5,
-      -104.1
-    ],
-    "unresolved:pipe_x.json": [
-      -138.4,
-      -131.3,
-      -367.7
-    ],
-    "unresolved:CoolantpipeXC": [
-      -186.8,
-      -209.6,
-      -129.1
-    ],
-    "unresolved:pipe_xc.json": [
-      -193.4,
-      -233.9,
-      -317.6
-    ],
-    "unresolved:Dildo": [
-      -59.6,
-      97.1,
-      -178.4
-    ],
-    "unresolved:dildo.json": [
-      75.2,
-      -258,
-      -226.8
-    ],
-    "unresolved:plaque_de_plomb_1.obj": [
-      -187.3,
-      -294.5,
-      -236.9
-    ],
-    "unresolved:Uraniumpellet": [
-      -266.8,
-      149.3,
-      -214.6
-    ],
-    "unresolved:Moxfuelrod": [
-      -252.8,
-      228.3,
-      -241.8
-    ],
-    "unresolved:Spentfuelrod": [
-      -256.1,
-      185.1,
-      -239.1
-    ],
-    "unresolved:Cooledspentfuelrod": [
-      -300.9,
-      247.2,
-      -219.2
-    ],
-    "unresolved:Coolantpiperecipe": [
-      -178,
-      -243.2,
-      154.7
-    ],
-    "unresolved:Closedindustrialprocessingunit": [
-      96.5,
-      139.7,
-      -401.4
-    ],
-    "unresolved:Encapsulatingunit": [
-      157.5,
-      152.2,
-      -370
-    ],
-    "unresolved:Encapsulatingunitgui": [
-      167.5,
-      82.3,
-      -347.1
-    ],
-    "unresolved:XRFanalyser": [
-      129.9,
-      97.8,
-      -383.8
-    ],
-    "unresolved:XRFanalysergui": [
-      192.6,
-      135.6,
-      -334.6
-    ],
-    "unresolved:Rawradiumore": [
-      -495.2,
-      -30.3,
-      -4
-    ],
-    "unresolved:Rawuranium": [
-      -441.5,
-      -55.1,
-      -69.6
-    ],
-    "unresolved:RawuraniumDeepslate": [
-      -428.9,
-      -71.7,
-      14.6
-    ],
-    "unresolved:Powderedfertilizedsoil": [
-      -378.4,
-      -61.9,
-      -28.9
-    ],
-    "unresolved:Pitchblendeconcentrate": [
-      -375.9,
-      -60.4,
-      21.6
-    ],
-    "unresolved:CruchedRawuranium": [
-      -496.2,
-      30.1,
-      -102.7
-    ],
-    "unresolved:Fluoride": [
-      -517.6,
-      31.2,
-      56.6
-    ],
-    "unresolved:Zicronium": [
-      -407,
-      -47.7,
-      65.7
-    ],
-    "unresolved:Silicon": [
-      -492.4,
-      -15.6,
-      -67.1
-    ],
-    "unresolved:Emptycapsule": [
-      -386.3,
-      -41.5,
+      -17,
+      367.8,
       -81.1
     ],
-    "unresolved:Rdiderouscapsule": [
-      -522.5,
-      8.8,
-      -11.8
+    "Projets/Mod Uranium/Workspace/Éléments - Matériaux et minerais.md": [
+      -393.2,
+      68,
+      -79.5
     ],
-    "unresolved:Radiferouscapsuleanalysed": [
-      -489.9,
-      -8.7,
-      60
+    "Projets/Mod Uranium/Workspace/Éléments - Machines et GUI.md": [
+      89.8,
+      130.9,
+      -265.4
     ],
-    "unresolved:Invalidradiferouscapsule": [
-      -536.8,
-      58,
-      6.2
+    "Projets/Mod Uranium/Workspace/Éléments - Câbles et tuyaux.md": [
+      -98.9,
+      -233,
+      9.7
     ],
-    "unresolved:IngottoblockLead": [
-      -467.8,
-      103.1,
-      -131.5
+    "Projets/Mod Uranium/Workspace/Workspace.md": [
+      -166.6,
+      135.4,
+      -9.5
     ],
-    "unresolved:NuggettoingotLead": [
-      -521,
-      84.9,
-      -74.5
-    ],
-    "unresolved:Lingoblock": [
-      -457.9,
-      -2.6,
-      -112.5
-    ],
-    "unresolved:Blocklingo": [
-      -443.8,
-      41,
-      -143.3
-    ],
-    "unresolved:Lingopepite": [
-      -412.6,
-      -13.1,
-      99.5
-    ],
-    "unresolved:Pepitelingo": [
-      -457.6,
-      13,
-      110.2
-    ],
-    "unresolved:RandomAccesMemory": [
-      -420.2,
-      -24.6,
-      -108.8
-    ],
-    "unresolved:SterilizedWaterVial": [
-      -452.6,
-      -59.1,
-      -24.1
-    ],
-    "unresolved:Sulfuricacid": [
-      -460,
-      -44.6,
-      53
-    ],
-    "unresolved:Radioactivewasteland": [
-      115.1,
-      439.1,
-      -88.3
-    ],
-    "unresolved:Sulfuricwasteland": [
-      -37.8,
-      502,
-      -81.6
-    ],
-    "unresolved:Radiumcreativetab": [
-      67.6,
-      486.6,
-      -2.1
-    ],
-    "unresolved:Uraniumcreativetab": [
-      39,
-      423.9,
-      -167.8
-    ],
-    "unresolved:Polonium": [
-      3.8,
-      509.5,
-      -5.4
-    ],
-    "unresolved:Welcometo": [
-      -1.4,
-      477.1,
-      -139.4
-    ],
-    "unresolved:Beginrenewableenergie": [
-      65.9,
-      464.6,
-      -124
-    ],
-    "unresolved:Letthesunshine": [
-      87.5,
-      479.3,
-      -61.6
-    ],
-    "unresolved:Letscentrifuge": [
-      31.9,
-      502.3,
-      -76.1
-    ],
-    "unresolved:Weneeareactornow": [
-      91.4,
-      417.8,
-      -143.3
-    ],
-    "unresolved:UraniumPickaxeRecipe": [
-      -274.3,
-      12.3,
-      369.2
-    ],
-    "unresolved:UraniumSwordRecipe": [
-      -323.2,
-      36,
-      383.8
-    ],
-    "unresolved:UraniumShovelRecipe": [
-      -323.3,
-      151.7,
-      389.6
-    ],
-    "unresolved:UraniumHoeRecipe": [
-      -379.9,
-      83,
-      367.7
-    ],
-    "unresolved:UraniumArmorHelmetRecipe": [
-      -252.3,
-      123.2,
-      396
-    ],
-    "unresolved:UraniumArmorChestplateRecipe": [
-      -249.3,
-      55,
-      389
-    ],
-    "unresolved:UraniumArmorLeggingsRecipe": [
-      -306.6,
-      88.9,
-      403.1
-    ],
-    "unresolved:UraniumArmorBootsRecipe": [
-      -334.7,
-      0.9,
-      353.7
-    ],
-    "unresolved:Enriched_uranium_armorArmorHelmetRecipe": [
-      -339.3,
-      -18.9,
-      300.6
-    ],
-    "unresolved:Enriched_uranium_armorArmorChestplateRecipe": [
-      -394.9,
-      14.6,
-      295
-    ],
-    "unresolved:Enriched_uranium_armorArmorLeggingsRecipe": [
-      -379.3,
-      -4.8,
-      252.8
-    ],
-    "unresolved:Enriched_uranium_armorArmorBootsRecipe": [
-      -411.2,
-      75.1,
-      319.5
-    ],
-    "unresolved:Rcencaptick": [
-      196.7,
-      280.4,
-      428.1
-    ],
-    "unresolved:Rcencapprogress": [
-      78.1,
-      313.9,
-      463.9
-    ],
-    "unresolved:Rcxrftick": [
-      73.3,
-      407.4,
-      395
-    ],
-    "unresolved:Rcxrfprogress": [
-      131.7,
-      271.1,
-      464.2
-    ],
-    "unresolved:Coolingpoolrecipe": [
-      -331.2,
-      -173.5,
-      230.4
-    ],
-    "unresolved:Reprocessingplantrecipe": [
-      -172.9,
-      -207.1,
-      367.3
-    ],
-    "unresolved:Calcinationfurnacerecipe": [
-      -130.1,
-      -227.1,
-      319.3
-    ],
-    "unresolved:Leadcraftingtablerecipe": [
-      -253.1,
-      -245.7,
-      294.4
-    ],
-    "unresolved:Yellowcakerecipe": [
-      -230.4,
-      -144.8,
-      393.6
-    ],
-    "unresolved:Fluorrecipe": [
-      -150.7,
-      -251.8,
-      264.2
-    ],
-    "unresolved:UraniumhexafluorideRecipe": [
-      -262.9,
-      -216.7,
-      340
-    ],
-    "unresolved:Enricheduraniumrecipe": [
-      -315.3,
+    "Projets/Mod Uranium/Workspace/Éléments - Chaîne nucléaire.md": [
       -209.7,
-      246.2
+      209.6,
+      -157.1
     ],
-    "unresolved:Insulateduraniumrecipe": [
-      -208.8,
+    "Projets/Mod Uranium/Workspace/Fichiers - Code Java.md": [
+      66.5,
+      93,
+      124.4
+    ],
+    "Projets/Mod Uranium/Workspace/Fichiers - Modèles.md": [
+      -8.2,
+      -195.4,
+      -241.3
+    ],
+    "Projets/Mod Uranium/Workspace/Fichiers - Données et config.md": [
+      -152.5,
+      300.7,
+      -203.6
+    ],
+    "Projets/Mod Uranium/Textures.md": [
+      -183.1,
+      348,
+      -126.5
+    ],
+    "Projets/Mod Uranium/Textures - Objets.md": [
+      -392.9,
+      319.6,
+      -19.4
+    ],
+    "Projets/Mod Uranium/Textures - Interfaces.md": [
+      53.9,
+      310.8,
+      -245.7
+    ],
+    "Projets/Mod Uranium/Textures - Blocs.md": [
+      -152.2,
+      75.1,
+      -285.2
+    ],
+    "Projets/Mod Uranium/Textures - Entités et armures.md": [
+      -302.9,
+      423.6,
+      14.1
+    ],
+    "Projets/Mod Uranium/Réacteur.md": [
+      -82,
+      346.8,
+      5.5
+    ],
+    "Projets/Mod Uranium/Systèmes techniques.md": [
+      -157.6,
+      426.3,
+      92
+    ],
+    "Projets/Mod Uranium/Recettes de craft.md": [
+      -284.1,
+      401.9,
+      132.1
+    ],
+    "Projets/Mod Uranium/Recettes des machines.md": [
+      -215.4,
+      382.2,
+      198.9
+    ],
+    "Projets/Mod Uranium/Ponder - animations.md": [
+      -216.6,
+      217.1,
+      112.3
+    ],
+    "Projets/Mod Uranium/Monde et créatures.md": [
+      -257,
+      310.5,
+      -2.3
+    ],
+    "Projets/Mod Uranium/Modèles Blockbench.md": [
+      -183.3,
+      217,
+      -83.8
+    ],
+    "Projets/Mod Uranium/Machines.md": [
+      -94.2,
+      388.1,
+      99
+    ],
+    "Projets/Mod Uranium/Mod Uranium.md": [
+      -183.6,
+      273.8,
+      18.5
+    ],
+    "Projets/Mod Uranium/Journal.md": [
+      -154.4,
+      380.3,
+      21.9
+    ],
+    "Projets/Mod Uranium/Chaîne nucléaire.canvas": [
+      -175.2,
+      430.2,
+      154.3
+    ],
+    "Projets/Mod Uranium/Journal arbre technologique.md": [
+      -165.2,
+      387.5,
+      168.5
+    ],
+    "Projets/Mod Uranium/Fluides et tuyaux.md": [
+      -151.5,
+      246.1,
+      112.1
+    ],
+    "Projets/Mod Uranium/Guide modèles et textures.md": [
       -266.5,
-      271.5
+      381.1,
+      40.5
     ],
-    "unresolved:UraniumPelletRecipe": [
-      -221.5,
-      -197.7,
-      371.8
+    "Projets/Mod Uranium/Inventaire des éléments.md": [
+      -198.7,
+      345.3,
+      110.4
     ],
-    "unresolved:Nitricacidrecipe": [
-      -278.7,
-      -243.4,
-      257.8
+    "Projets/Mod Uranium/Fiche rapide.md": [
+      -202,
+      438.2,
+      48.9
     ],
-    "unresolved:Oxalicacidrecipe": [
-      -207.2,
-      -257.2,
-      226.8
+    "Projets/Mod Uranium/Chaîne uranium.md": [
+      -276.3,
+      254,
+      114.7
     ],
-    "unresolved:Tbpsolventrecipe": [
-      -298.3,
-      -210.6,
-      191.9
+    "Projets/Mod Uranium/Erreurs et pièges.md": [
+      -254,
+      374,
+      158.8
     ],
-    "unresolved:Liquifiedradiferousrecipe": [
-      -287,
-      -165.8,
-      359
+    "Projets/Mod Uranium/Arbre technologique.md": [
+      -213.3,
+      281.6,
+      176.8
     ],
-    "unresolved:Zicroniumrecipe": [
-      -210,
-      -238.9,
-      329.3
-    ],
-    "unresolved:Fuelrodrecipe": [
-      -170.1,
-      -252.4,
-      310.8
-    ],
-    "unresolved:Moxfuelrodrecipe": [
-      -131.8,
-      -195.9,
-      362.4
-    ],
-    "unresolved:Plutoniumcorerecipe": [
-      -167.4,
-      -153,
-      391.9
-    ],
-    "unresolved:Reinforcedconcreterecipe": [
-      -314.8,
-      -194,
-      301.1
-    ],
-    "unresolved:Waterpumprecipe": [
-      -259.8,
-      -243,
-      205.4
+    "Bienvenue.md": [
+      -380.2,
+      -295.6,
+      -219.2
     ],
     "unresolved:créez un lien": [
-      -295.2,
-      -163.6,
-      -76.1
+      -367.3,
+      -354.2,
+      -114.2
+    ],
+    "unresolved:Grossebatterie": [
+      -43.2,
+      -17.1,
+      -312.5
+    ],
+    "unresolved:Crusher": [
+      -16.1,
+      11.7,
+      -322.9
+    ],
+    "unresolved:Centrifuge": [
+      9.6,
+      -8.7,
+      -286.5
+    ],
+    "unresolved:Crystallizer": [
+      -23.5,
+      -4.9,
+      -277.8
+    ],
+    "unresolved:Reactor": [
+      -143.6,
+      -13.5,
+      -248.5
+    ],
+    "unresolved:Splitter": [
+      -32.4,
+      -11.5,
+      -348.9
+    ],
+    "unresolved:Waterpump": [
+      18,
+      -13.1,
+      -329.4
+    ],
+    "unresolved:Solarpanel": [
+      2.7,
+      -0.4,
+      -356.4
+    ],
+    "unresolved:Windturbine": [
+      -18.2,
+      94.3,
+      -372
+    ],
+    "unresolved:Leadcraftingtable": [
+      -27.3,
+      127.4,
+      -362.5
+    ],
+    "unresolved:Cable": [
+      -122.8,
+      -107,
+      -179.8
+    ],
+    "unresolved:Coolantpipe": [
+      -148.6,
+      -125.4,
+      -192.6
+    ],
+    "unresolved:Leadore": [
+      -271.7,
+      37.8,
+      -193.5
+    ],
+    "unresolved:Blockdeplomb": [
+      -291.6,
+      68.6,
+      -214
+    ],
+    "unresolved:ZicronOre": [
+      -315.9,
+      81.5,
+      -244.9
+    ],
+    "unresolved:FluoriteOre": [
+      -318.2,
+      51.4,
+      -253.7
+    ],
+    "unresolved:DeepslateFluoriteOre": [
+      -288.7,
+      8,
+      -210
+    ],
+    "unresolved:Reinforcedconcrete": [
+      -308.7,
+      21.1,
+      -238.4
+    ],
+    "unresolved:Crystalstag": [
+      -201.1,
+      396.9,
+      -48.7
+    ],
+    "unresolved:Poissonchatte": [
+      -208,
+      434.9,
+      -48.2
+    ],
+    "unresolved:Thoriumboss": [
+      -214.7,
+      412.7,
+      -79.4
+    ],
+    "unresolved:UraniumArmor": [
+      -352,
+      297.3,
+      128.6
+    ],
+    "unresolved:Enriched_uranium_armorArmor": [
+      -385.9,
+      304.9,
+      133
+    ],
+    "unresolved:Crushergui": [
+      181,
+      264.9,
+      -284.3
+    ],
+    "unresolved:Centrifugegui": [
+      125.2,
+      223.2,
+      -351.4
+    ],
+    "unresolved:Splittergui": [
+      193.5,
+      232.6,
+      -294.9
+    ],
+    "unresolved:Cipugui": [
+      161,
+      233.5,
+      -300.1
+    ],
+    "unresolved:Crystallizergui": [
+      93.4,
+      229.6,
+      -370.8
+    ],
+    "unresolved:Coolingpoolgui": [
+      114,
+      259.5,
+      -351.2
+    ],
+    "unresolved:Reprocessingplantgui": [
+      147.9,
+      270.2,
+      -320.1
+    ],
+    "unresolved:Calcinationfurnacegui": [
+      60.6,
+      227.6,
+      -360.4
+    ],
+    "unresolved:LeadcraftingtableGui": [
+      159.9,
+      238.2,
+      -340
+    ],
+    "unresolved:Reactorcontrolgui": [
+      -79.9,
+      247,
+      -257.1
+    ],
+    "unresolved:Crusherprogressbar": [
+      158,
+      203.7,
+      -142.2
+    ],
+    "unresolved:Progressbarcentrifugegui": [
+      92.4,
+      198.2,
+      -137.1
+    ],
+    "unresolved:Crusherpowerbar": [
+      130.6,
+      220.5,
+      -130.1
+    ],
+    "unresolved:Enricheduranium": [
+      -296.7,
+      317.3,
+      -138.6
+    ],
+    "unresolved:Depleteduranium": [
+      -287.9,
+      303.3,
+      -87.4
+    ],
+    "unresolved:Insulateduranium": [
+      -275.3,
+      341.3,
+      -105
+    ],
+    "unresolved:Uraniumhexafluoride": [
+      -324.2,
+      300.2,
+      -180.7
+    ],
+    "unresolved:Yellowcake": [
+      -368.4,
+      181.8,
+      -22.9
+    ],
+    "unresolved:Fuelrod": [
+      -330.4,
+      297.5,
+      -134.6
+    ],
+    "unresolved:Plutoniumcore": [
+      -310.2,
+      236.3,
+      -73.2
+    ],
+    "unresolved:Plutoniumdioxide": [
+      -359.4,
+      308.7,
+      -161.6
+    ],
+    "unresolved:Plutoniumnitrate": [
+      -364.6,
+      274.7,
+      -174.6
+    ],
+    "unresolved:Fissionwaste": [
+      -298.8,
+      355.6,
+      -131.5
+    ],
+    "unresolved:Nitricacid": [
+      -401.9,
+      184.7,
+      -1.4
+    ],
+    "unresolved:Oxalicacid": [
+      -448.6,
+      182.3,
+      -27.7
+    ],
+    "unresolved:Tbpsolvent": [
+      -460.3,
+      223.9,
+      -102.5
+    ],
+    "unresolved:Penchblende": [
+      -396,
+      197.4,
+      -104.8
+    ],
+    "unresolved:Radiferousconcentrate": [
+      -345,
+      230,
+      -132.7
+    ],
+    "unresolved:LiquifiedRadiferouscencentrate": [
+      -319.8,
+      339,
+      -162.7
+    ],
+    "unresolved:Radiferouscrystal": [
+      -336.2,
+      261.1,
+      -118.3
+    ],
+    "unresolved:Crystaliserbase": [
+      -354.7,
+      244.7,
+      -165.8
+    ],
+    "unresolved:Rochesteril": [
+      -468.7,
+      196.4,
+      4.7
+    ],
+    "unresolved:Lingotdeplomb": [
+      -477.8,
+      210.4,
+      -51.6
+    ],
+    "unresolved:Pepitedeplomb": [
+      -456.4,
+      166.2,
+      17.5
+    ],
+    "unresolved:Steel": [
+      -455.6,
+      193.7,
+      -113.9
+    ],
+    "unresolved:SteelHammer": [
+      -397.5,
+      142,
+      61.2
+    ],
+    "unresolved:Zicron": [
+      -413.5,
+      167.4,
+      22.1
+    ],
+    "unresolved:Fluor": [
+      -421,
+      195.6,
+      -64.9
+    ],
+    "unresolved:Emptyvial": [
+      -483.3,
+      190.6,
+      -81.2
+    ],
+    "unresolved:Watervial": [
+      -426.1,
+      207.2,
+      -133.4
+    ],
+    "unresolved:Prossesor": [
+      -489.7,
+      178.4,
+      -27.1
+    ],
+    "unresolved:UraniumPickaxe": [
+      -436.5,
+      223.4,
+      123
+    ],
+    "unresolved:UraniumAxe": [
+      -415.3,
+      209.2,
+      105.9
+    ],
+    "unresolved:UraniumShovel": [
+      -417.2,
+      249.9,
+      140.7
+    ],
+    "unresolved:UraniumHoe": [
+      -375.5,
+      221.3,
+      105.1
+    ],
+    "unresolved:UraniumSword": [
+      -385.2,
+      244.4,
+      141.1
+    ],
+    "unresolved:thoriumboss_spawn_egg_generated.png": [
+      -450.4,
+      368,
+      79.6
+    ],
+    "unresolved:UraniumMod.java": [
+      223.7,
+      -14.3,
+      210.7
+    ],
+    "unresolved:UraniumTechTree.java": [
+      282.2,
+      98.2,
+      151.5
+    ],
+    "unresolved:SulfuricacidFluid.java": [
+      223.8,
+      -45.1,
+      105.3
+    ],
+    "unresolved:Reactorblockadded": [
+      -91.6,
+      115,
+      -42.8
+    ],
+    "unresolved:ReactorblockaddedProcedure.java": [
+      53.9,
+      -45.1,
+      261.2
+    ],
+    "unresolved:ReactorOnTickUpdate": [
+      -65.7,
+      143.4,
+      -52.3
+    ],
+    "unresolved:ReactorOnTickUpdateProcedure.java": [
+      115.7,
+      61.3,
+      285.7
+    ],
+    "unresolved:Reactorcraftingrecipe": [
+      -168.7,
+      42.8,
+      50.9
+    ],
+    "unresolved:ReactorcraftingrecipeProcedure.java": [
+      212.6,
+      21.3,
+      170.1
+    ],
+    "unresolved:Reactorenergyoutput": [
+      -99.3,
+      144.2,
+      -15.3
+    ],
+    "unresolved:ReactorenergyoutputProcedure.java": [
+      83.5,
+      -45.8,
+      284.1
+    ],
+    "unresolved:Reactorprogressbar": [
+      -75,
+      171.3,
+      -30.4
+    ],
+    "unresolved:ReactorprogressbarProcedure.java": [
+      153.4,
+      77.5,
+      262.9
+    ],
+    "unresolved:Rcreactorlogic": [
+      15.6,
+      230.9,
+      209
+    ],
+    "unresolved:RcreactorlogicProcedure.java": [
+      164.3,
+      -32.3,
+      75.5
+    ],
+    "unresolved:Rcmeltdown": [
+      58.7,
+      188.7,
+      261.1
+    ],
+    "unresolved:RcmeltdownProcedure.java": [
+      60.4,
+      4.4,
+      254.4
+    ],
+    "unresolved:Rcscram": [
+      22.2,
+      270.1,
+      207.6
+    ],
+    "unresolved:RcscramProcedure.java": [
+      286.8,
+      50.1,
+      83.1
+    ],
+    "unresolved:Rcdismantle": [
+      160.4,
+      277.5,
+      265.3
+    ],
+    "unresolved:RcdismantleProcedure.java": [
+      2.1,
+      27.2,
+      3.4
+    ],
+    "unresolved:Rcstatus": [
+      35.2,
+      232.4,
+      263.5
+    ],
+    "unresolved:RcstatusProcedure.java": [
+      236.6,
+      -25.5,
+      58.6
+    ],
+    "unresolved:Rcwaterintake": [
+      111.3,
+      310.6,
+      177.5
+    ],
+    "unresolved:RcwaterintakeProcedure.java": [
+      165.3,
+      -37.6,
+      219.5
+    ],
+    "unresolved:Rcmachinethermal": [
+      16.3,
+      200.3,
+      251.7
+    ],
+    "unresolved:RcmachinethermalProcedure.java": [
+      120.2,
+      -105.8,
+      219.3
+    ],
+    "unresolved:Rcdepthbar": [
+      71.2,
+      260.8,
+      175.3
+    ],
+    "unresolved:RcdepthbarProcedure.java": [
+      278.3,
+      22.3,
+      118.9
+    ],
+    "unresolved:Rcdepthminus": [
+      131.8,
+      202.4,
+      268.5
+    ],
+    "unresolved:RcdepthminusProcedure.java": [
+      137,
+      -23.9,
+      -15.3
+    ],
+    "unresolved:Rcdepthplus": [
+      108.4,
+      180.4,
+      269
+    ],
+    "unresolved:RcdepthplusProcedure.java": [
+      126.4,
+      -102.8,
+      125.4
+    ],
+    "unresolved:Rcbarfuel": [
+      22.4,
+      162.7,
+      295.2
+    ],
+    "unresolved:RcbarfuelProcedure.java": [
+      197.4,
+      103,
+      218.4
+    ],
+    "unresolved:Rcbarheat": [
+      -10.6,
+      237.9,
+      267.2
+    ],
+    "unresolved:RcbarheatProcedure.java": [
+      223.9,
+      49.9,
+      258.2
+    ],
+    "unresolved:Rcbartank": [
+      82.6,
+      226,
+      271.4
+    ],
+    "unresolved:RcbartankProcedure.java": [
+      198.5,
+      67.4,
+      -8.4
+    ],
+    "unresolved:Rcbarwater": [
+      61.5,
+      222.7,
+      224.1
+    ],
+    "unresolved:RcbarwaterProcedure.java": [
+      256.1,
+      175.3,
+      166.4
+    ],
+    "unresolved:Rcgaugefuel": [
+      66.4,
+      292,
+      198.5
+    ],
+    "unresolved:RcgaugefuelProcedure.java": [
+      164.5,
+      -88.3,
+      192.4
+    ],
+    "unresolved:Rcgaugeheat": [
+      121.6,
+      291.2,
+      221.3
+    ],
+    "unresolved:RcgaugeheatProcedure.java": [
+      59.9,
+      -68.4,
+      120.3
+    ],
+    "unresolved:Rcgaugesteam": [
+      150,
+      229.2,
+      312.8
+    ],
+    "unresolved:RcgaugesteamProcedure.java": [
+      -33,
+      63.7,
+      270.8
+    ],
+    "unresolved:Rcfueld1": [
+      123,
+      199.4,
+      333.2
+    ],
+    "unresolved:Rcfueld1Procedure.java": [
+      -76.3,
+      66.5,
+      96.8
+    ],
+    "unresolved:Rcfueld2": [
+      169,
+      280.6,
+      187.7
+    ],
+    "unresolved:Rcfueld2Procedure.java": [
+      -20.9,
+      17,
+      275.5
+    ],
+    "unresolved:Rcfueld3": [
+      27.2,
+      188.9,
+      346.5
+    ],
+    "unresolved:Rcfueld3Procedure.java": [
+      194.1,
+      19.4,
+      264
+    ],
+    "unresolved:Rcheatd1": [
+      102.9,
+      222.9,
+      313
+    ],
+    "unresolved:Rcheatd1Procedure.java": [
+      -53.2,
+      27.1,
+      66.3
+    ],
+    "unresolved:Rcheatd2": [
+      18.1,
+      298.6,
+      176.7
+    ],
+    "unresolved:Rcheatd2Procedure.java": [
+      18.5,
+      -76,
+      195.1
+    ],
+    "unresolved:Rcsteamd1": [
+      37.7,
+      273.4,
+      164.4
+    ],
+    "unresolved:Rcsteamd1Procedure.java": [
+      10.3,
+      58.1,
+      294.2
+    ],
+    "unresolved:Rcsteamd2": [
+      112.2,
+      225.7,
+      221.3
+    ],
+    "unresolved:Rcsteamd2Procedure.java": [
+      228.1,
+      135.8,
+      111.7
+    ],
+    "unresolved:Rcventauto": [
+      170.3,
+      213.4,
+      250.2
+    ],
+    "unresolved:RcventautoProcedure.java": [
+      12.8,
+      -32.2,
+      280.1
+    ],
+    "unresolved:Rcventclosed": [
+      101.9,
+      263.3,
+      198.6
+    ],
+    "unresolved:RcventclosedProcedure.java": [
+      267.4,
+      137.6,
+      42.1
+    ],
+    "unresolved:Rcventmark": [
+      162.7,
+      294.7,
+      220
+    ],
+    "unresolved:RcventmarkProcedure.java": [
+      199.3,
+      -26.8,
+      256.2
+    ],
+    "unresolved:Rcventopen": [
+      -45.3,
+      224.4,
+      281.6
+    ],
+    "unresolved:RcventopenProcedure.java": [
+      273.2,
+      139.1,
+      136.8
+    ],
+    "unresolved:Crusherblockadded": [
+      183.8,
+      113,
+      -108
+    ],
+    "unresolved:CrusherblockaddedProcedure.java": [
+      59.3,
+      -61.6,
+      167
+    ],
+    "unresolved:CrusherOnTickUpdate": [
+      110.3,
+      119,
+      -96.8
+    ],
+    "unresolved:CrusherOnTickUpdateProcedure.java": [
+      155.2,
+      68.8,
+      304.4
+    ],
+    "unresolved:CrusherpowerbarProcedure.java": [
+      193.1,
+      84.5,
+      262.5
+    ],
+    "unresolved:CrusherprogressbarProcedure.java": [
+      214.7,
+      196.2,
+      38.2
+    ],
+    "unresolved:Crusherrecipe": [
+      -121.4,
+      -24.5,
+      171.8
+    ],
+    "unresolved:CrusherrecipeProcedure.java": [
+      103.5,
+      -102.3,
+      168.7
+    ],
+    "unresolved:Crucherrecipepitchblende": [
+      -99.9,
+      -27.4,
+      255.8
+    ],
+    "unresolved:CrucherrecipepitchblendeProcedure.java": [
+      158.3,
+      -10.9,
+      26
+    ],
+    "unresolved:Rcthermalcrusher": [
+      -28.7,
+      236.8,
+      206.1
+    ],
+    "unresolved:RcthermalcrusherProcedure.java": [
+      196.8,
+      183.9,
+      7.1
+    ],
+    "unresolved:CentrifugeBlockAdded": [
+      148.4,
+      122.5,
+      -95.7
+    ],
+    "unresolved:CentrifugeBlockAddedProcedure.java": [
+      16.2,
+      10.7,
+      299.2
+    ],
+    "unresolved:CentrifugeOnTickUpdate": [
+      98,
+      52.3,
+      -111
+    ],
+    "unresolved:CentrifugeOnTickUpdateProcedure.java": [
+      246.7,
+      203.5,
+      127.8
+    ],
+    "unresolved:Centrifugeenergyprocedure": [
+      43.3,
+      89.2,
+      -100.8
+    ],
+    "unresolved:CentrifugeenergyprocedureProcedure.java": [
+      16,
+      -35.9,
+      228.7
+    ],
+    "unresolved:ProgressbarcentrifugeguiProcedure.java": [
+      62.9,
+      -109.7,
+      204.9
+    ],
+    "unresolved:Uraniumcentrifugerecipe": [
+      -87.2,
+      -65,
+      232.3
+    ],
+    "unresolved:UraniumcentrifugerecipeProcedure.java": [
+      260.3,
+      14.9,
+      54.3
+    ],
+    "unresolved:Rcthermalcentrifuge": [
+      57.6,
+      211.5,
+      318.3
+    ],
+    "unresolved:RcthermalcentrifugeProcedure.java": [
+      158.3,
+      -94.7,
+      90.2
+    ],
+    "unresolved:Rcsplitheat": [
+      -45.1,
+      198.6,
+      298.5
+    ],
+    "unresolved:RcsplitheatProcedure.java": [
+      169.2,
+      23.1,
+      297
+    ],
+    "unresolved:Rcsplitpower": [
+      146.6,
+      250.4,
+      276.4
+    ],
+    "unresolved:RcsplitpowerProcedure.java": [
+      204.8,
+      20.5,
+      -15.2
+    ],
+    "unresolved:Rcsplitprogress": [
+      62.1,
+      149.3,
+      338.2
+    ],
+    "unresolved:RcsplitprogressProcedure.java": [
+      251.1,
+      87.5,
+      17.4
+    ],
+    "unresolved:Rcsplittick": [
+      -51,
+      230.7,
+      238.9
+    ],
+    "unresolved:RcsplittickProcedure.java": [
+      214.4,
+      170.4,
+      182.4
+    ],
+    "unresolved:Rcsplitwater": [
+      75.8,
+      309.1,
+      161.6
+    ],
+    "unresolved:RcsplitwaterProcedure.java": [
+      136.6,
+      -43.3,
+      153.6
+    ],
+    "unresolved:Rcthermalsplit": [
+      183.1,
+      214.1,
+      283.1
+    ],
+    "unresolved:RcthermalsplitProcedure.java": [
+      148.7,
+      -71.3,
+      36.5
+    ],
+    "unresolved:Rcciputick": [
+      152.8,
+      241.5,
+      213.7
+    ],
+    "unresolved:RcciputickProcedure.java": [
+      218.1,
+      224.8,
+      82.8
+    ],
+    "unresolved:Rcciputprogress": [
+      -8.5,
+      185.6,
+      286.4
+    ],
+    "unresolved:RcciputprogressProcedure.java": [
+      182.6,
+      231.2,
+      52.3
+    ],
+    "unresolved:Rcxtaltick": [
+      -30.9,
+      269.8,
+      230.1
+    ],
+    "unresolved:RcxtaltickProcedure.java": [
+      92,
+      -43.6,
+      207
+    ],
+    "unresolved:Rcxtalprogress": [
+      73.6,
+      161.6,
+      295.5
+    ],
+    "unresolved:RcxtalprogressProcedure.java": [
+      80.3,
+      59.9,
+      308.6
+    ],
+    "unresolved:Rcpooltick": [
+      29.9,
+      152.2,
+      335.7
+    ],
+    "unresolved:RcpooltickProcedure.java": [
+      175.6,
+      -17.1,
+      127.3
+    ],
+    "unresolved:Rcpoolprogress": [
+      95.7,
+      163.4,
+      339.9
+    ],
+    "unresolved:RcpoolprogressProcedure.java": [
+      228.7,
+      -0.9,
+      19.3
+    ],
+    "unresolved:Rcpoolwater": [
+      -7.7,
+      267.3,
+      187.4
+    ],
+    "unresolved:RcpoolwaterProcedure.java": [
+      207.5,
+      -58.2,
+      215.4
+    ],
+    "unresolved:Rcreptick": [
+      159.6,
+      189.1,
+      308.5
+    ],
+    "unresolved:RcreptickProcedure.java": [
+      141.4,
+      240.9,
+      75.9
+    ],
+    "unresolved:Rcrepprogress": [
+      190.4,
+      270.5,
+      227.7
+    ],
+    "unresolved:RcrepprogressProcedure.java": [
+      266.7,
+      131,
+      191.2
+    ],
+    "unresolved:Rcreppower": [
+      -5.8,
+      211.4,
+      322.9
+    ],
+    "unresolved:RcreppowerProcedure.java": [
+      -49.7,
+      44,
+      225.9
+    ],
+    "unresolved:Rccalctick": [
+      113.8,
+      277.5,
+      159.3
+    ],
+    "unresolved:RccalctickProcedure.java": [
+      275.2,
+      65,
+      46.4
+    ],
+    "unresolved:Rccalcprogress": [
+      -30.7,
+      202.3,
+      240
+    ],
+    "unresolved:RccalcprogressProcedure.java": [
+      163.9,
+      -25,
+      185
+    ],
+    "unresolved:Rccalcpower": [
+      146.1,
+      299.6,
+      169.9
+    ],
+    "unresolved:RccalcpowerProcedure.java": [
+      118.6,
+      -55,
+      253.3
+    ],
+    "unresolved:Poudreradiferecraft": [
+      -100.7,
+      -57.6,
+      190.8
+    ],
+    "unresolved:PoudreradiferecraftProcedure.java": [
+      258,
+      -0.7,
+      160
+    ],
+    "unresolved:Siliciumcraft": [
+      -112.9,
+      -16.1,
+      220.7
+    ],
+    "unresolved:SiliciumcraftProcedure.java": [
+      77,
+      -87.9,
+      232.4
+    ],
+    "unresolved:LeadcraftingtableOnTickUpdate": [
+      53.1,
+      125.3,
+      -97.7
+    ],
+    "unresolved:LeadcraftingtableOnTickUpdateProcedure.java": [
+      198.1,
+      22.3,
+      62.8
+    ],
+    "unresolved:Rcpipetick": [
+      71.8,
+      189.2,
+      348.5
+    ],
+    "unresolved:RcpipetickProcedure.java": [
+      -17.5,
+      -23.6,
+      157.6
+    ],
+    "unresolved:Rcpipeshape": [
+      123.7,
+      168.5,
+      309.5
+    ],
+    "unresolved:RcpipeshapeProcedure.java": [
+      270.7,
+      164.5,
+      101.2
+    ],
+    "unresolved:Rcpipeupdate": [
+      185.4,
+      247.7,
+      256.9
+    ],
+    "unresolved:RcpipeupdateProcedure.java": [
+      261.6,
+      112.8,
+      66
+    ],
+    "unresolved:Rcpumptick": [
+      -15.5,
+      168.4,
+      322.3
+    ],
+    "unresolved:RcpumptickProcedure.java": [
+      151.2,
+      202.3,
+      30.3
+    ],
+    "unresolved:CableForgeEnergyMain": [
+      -88.4,
+      -82.1,
+      81.7
+    ],
+    "unresolved:CableForgeEnergyMainProcedure.java": [
+      170.1,
+      -92.4,
+      139.7
+    ],
+    "unresolved:CableOnTickUpdate": [
+      -49.9,
+      -122.3,
+      127.5
+    ],
+    "unresolved:CableOnTickUpdateProcedure.java": [
+      246.7,
+      167.4,
+      52.4
+    ],
+    "unresolved:CableModelUpdaterMain": [
+      -17.9,
+      -91.7,
+      24.6
+    ],
+    "unresolved:CableModelUpdaterMainProcedure.java": [
+      287.7,
+      102.7,
+      92.3
+    ],
+    "unresolved:CableModelUpdaterE": [
+      -37.6,
+      -119.5,
+      90.3
+    ],
+    "unresolved:CableModelUpdaterEProcedure.java": [
+      275.5,
+      44.6,
+      193.7
+    ],
+    "unresolved:CableModelUpdaterF": [
+      50.9,
+      -148.4,
+      54.6
+    ],
+    "unresolved:CableModelUpdaterFProcedure.java": [
+      214.5,
+      71.8,
+      187.4
+    ],
+    "unresolved:CableModelUpdaterI": [
+      -72.2,
+      -102.3,
+      103.9
+    ],
+    "unresolved:CableModelUpdaterIProcedure.java": [
+      144.4,
+      164.9,
+      1.6
+    ],
+    "unresolved:CableModelUpdaterL": [
+      22,
+      -171.1,
+      131.9
+    ],
+    "unresolved:CableModelUpdaterLProcedure.java": [
+      -63.2,
+      21.1,
+      149.4
+    ],
+    "unresolved:CableModelUpdaterLC": [
+      -47.4,
+      -82.4,
+      60.2
+    ],
+    "unresolved:CableModelUpdaterLCProcedure.java": [
+      170.1,
+      116.1,
+      2.1
+    ],
+    "unresolved:CableModelUpdaterLCC": [
+      -81.1,
+      -66.2,
+      46.3
+    ],
+    "unresolved:CableModelUpdaterLCCProcedure.java": [
+      160.8,
+      -76.4,
+      245.6
+    ],
+    "unresolved:CableModelUpdaterLT": [
+      15.3,
+      -106.8,
+      21.2
+    ],
+    "unresolved:CableModelUpdaterLTProcedure.java": [
+      127.2,
+      -26,
+      302.8
+    ],
+    "unresolved:CableModelUpdaterLTC": [
+      -47.8,
+      -71.6,
+      18.2
+    ],
+    "unresolved:CableModelUpdaterLTCProcedure.java": [
+      144.3,
+      -114.4,
+      168.1
+    ],
+    "unresolved:CableModelUpdaterN": [
+      22.8,
+      -124.9,
+      -53.4
+    ],
+    "unresolved:CableModelUpdaterNProcedure.java": [
+      223.7,
+      104.7,
+      154.2
+    ],
+    "unresolved:CableModelUpdaterS": [
+      34.8,
+      -175.2,
+      99
+    ],
+    "unresolved:CableModelUpdaterSProcedure.java": [
+      48.5,
+      -12.2,
+      5.7
+    ],
+    "unresolved:CableModelUpdaterT": [
+      5.7,
+      -137.1,
+      67.8
+    ],
+    "unresolved:CableModelUpdaterTProcedure.java": [
+      264.3,
+      -22.5,
+      106.2
+    ],
+    "unresolved:CableModelUpdaterTC": [
+      56,
+      -157.4,
+      84.3
+    ],
+    "unresolved:CableModelUpdaterTCProcedure.java": [
+      246.4,
+      12.9,
+      234.2
+    ],
+    "unresolved:CableModelUpdaterTX": [
+      45.8,
+      -130.1,
+      28.6
+    ],
+    "unresolved:CableModelUpdaterTXProcedure.java": [
+      105.1,
+      11.3,
+      308.1
+    ],
+    "unresolved:CableModelUpdaterTXC": [
+      -10,
+      -160.4,
+      122.2
+    ],
+    "unresolved:CableModelUpdaterTXCProcedure.java": [
+      143.9,
+      55.5,
+      -5
+    ],
+    "unresolved:CableModelUpdaterTXCC": [
+      -9.5,
+      -105.8,
+      67.2
+    ],
+    "unresolved:CableModelUpdaterTXCCProcedure.java": [
+      237.4,
+      -51.1,
+      149.1
+    ],
+    "unresolved:CableModelUpdaterX": [
+      13.9,
+      -138.1,
+      102.3
+    ],
+    "unresolved:CableModelUpdaterXProcedure.java": [
+      118.3,
+      -73.6,
+      75.3
+    ],
+    "unresolved:CableModelUpdaterXC": [
+      -24.6,
+      -145.9,
+      145.8
+    ],
+    "unresolved:CableModelUpdaterXCProcedure.java": [
+      219.1,
+      72.2,
+      52.7
+    ],
+    "unresolved:ForgeFlowTimer": [
+      71,
+      225.5,
+      -107.6
+    ],
+    "unresolved:ForgeFlowTimerProcedure.java": [
+      65.9,
+      -19.1,
+      310.1
+    ],
+    "unresolved:GrossebatterieBlockAdded": [
+      128.1,
+      68.5,
+      -93.4
+    ],
+    "unresolved:GrossebatterieBlockAddedProcedure.java": [
+      233.8,
+      31.6,
+      121
+    ],
+    "unresolved:GrossebatterieOnTickUpdate": [
+      86.9,
+      148.6,
+      -87.9
+    ],
+    "unresolved:GrossebatterieOnTickUpdateProcedure.java": [
+      223,
+      112.2,
+      -3.5
+    ],
+    "unresolved:SolarpanelBlockAdded": [
+      67.3,
+      57.7,
+      -105
+    ],
+    "unresolved:SolarpanelBlockAddedProcedure.java": [
+      228.5,
+      145.1,
+      15
+    ],
+    "unresolved:SolarpanelOnTickUpdate": [
+      140.6,
+      97.3,
+      -115.4
+    ],
+    "unresolved:SolarpanelOnTickUpdateProcedure.java": [
+      45.8,
+      40.9,
+      316.9
+    ],
+    "unresolved:Windpower": [
+      131.2,
+      160.8,
+      -88.9
+    ],
+    "unresolved:WindpowerProcedure.java": [
+      -67.7,
+      102.3,
+      180.7
+    ],
+    "unresolved:WindturbineConditionDeLectureFast": [
+      87.2,
+      93,
+      -91.1
+    ],
+    "unresolved:WindturbineConditionDeLectureFastProcedure.java": [
+      244.7,
+      191,
+      77.7
+    ],
+    "unresolved:WindturbineConditionDeLectureMedium": [
+      171.2,
+      150.3,
+      -95
+    ],
+    "unresolved:WindturbineConditionDeLectureMediumProcedure.java": [
+      89.8,
+      -1.4,
+      -11.4
+    ],
+    "unresolved:WindturbineConditionDeLectureSlow": [
+      131,
+      39.1,
+      -112.5
+    ],
+    "unresolved:WindturbineConditionDeLectureSlowProcedure.java": [
+      246.3,
+      -35.1,
+      180.2
+    ],
+    "unresolved:WindturbineLorsDeLaMiseAJourDuTick": [
+      183.2,
+      79.3,
+      -107.7
+    ],
+    "unresolved:WindturbineLorsDeLaMiseAJourDuTickProcedure.java": [
+      249.4,
+      48.3,
+      7.6
+    ],
+    "unresolved:WindturbineQuandLeBlocEstAjoute": [
+      162.1,
+      50.7,
+      -114.5
+    ],
+    "unresolved:WindturbineQuandLeBlocEstAjouteProcedure.java": [
+      254.6,
+      65.2,
+      214.7
+    ],
+    "unresolved:PoissonchatteOnEntityTickUpdate": [
+      -10.4,
+      251.3,
+      31.5
+    ],
+    "unresolved:PoissonchatteOnEntityTickUpdateProcedure.java": [
+      203,
+      -75.3,
+      81.4
+    ],
+    "unresolved:PoissonchattePlaybackCondition": [
+      13.1,
+      278.1,
+      47.5
+    ],
+    "unresolved:PoissonchattePlaybackConditionProcedure.java": [
+      196.3,
+      -26.4,
+      -2.3
+    ],
+    "unresolved:PoissonchattePlaybackCondition_swim": [
+      73.5,
+      250.4,
+      -25.3
+    ],
+    "unresolved:PoissonchattePlaybackCondition_swimProcedure.java": [
+      186.1,
+      212.3,
+      101.5
+    ],
+    "unresolved:CrystalstagConditionDeLecture_run": [
+      107.5,
+      275.2,
+      -18.5
+    ],
+    "unresolved:CrystalstagConditionDeLecture_runProcedure.java": [
+      276.7,
+      51.4,
+      156
+    ],
+    "unresolved:Thoriumbossmort": [
+      80,
+      306,
+      36.9
+    ],
+    "unresolved:ThoriumbossmortProcedure.java": [
+      229.3,
+      98.4,
+      247.9
+    ],
+    "unresolved:ThoriumbossChaqueMiseAJourDeTickDeLentite": [
+      43,
+      226.6,
+      -30.1
+    ],
+    "unresolved:ThoriumbossChaqueMiseAJourDeTickDeLentiteProcedure.java": [
+      35.8,
+      -69.3,
+      228.1
+    ],
+    "unresolved:ThoriumbossQuandLentiteEstBlessee": [
+      34.9,
+      251.1,
+      10.4
+    ],
+    "unresolved:ThoriumbossQuandLentiteEstBlesseeProcedure.java": [
+      30.9,
+      107.4,
+      -6.3
+    ],
+    "unresolved:ThoriumbossConditionDeLecture": [
+      71.6,
+      274.8,
+      6.7
+    ],
+    "unresolved:ThoriumbossConditionDeLectureProcedure.java": [
+      161.8,
+      -38.7,
+      274.6
+    ],
+    "unresolved:ThoriumbossConditionDeLecture_death": [
+      5.5,
+      227.1,
+      -11.9
+    ],
+    "unresolved:ThoriumbossConditionDeLecture_deathProcedure.java": [
+      202,
+      -49.4,
+      38.2
+    ],
+    "unresolved:AlleffectLorsqueVousCliquezAvecLeBoutonDroitDeLaSourisSurUnBloc": [
+      47.6,
+      292.6,
+      44.7
+    ],
+    "unresolved:AlleffectLorsqueVousCliquezAvecLeBoutonDroitDeLaSourisSurUnBlocProcedure.java": [
+      203.9,
+      -79.2,
+      161.7
+    ],
+    "unresolved:EmptyvialEvenementAuClicDroitDansLair": [
+      110.2,
+      297.8,
+      12.7
+    ],
+    "unresolved:EmptyvialEvenementAuClicDroitDansLairProcedure.java": [
+      140.7,
+      6.5,
+      267.3
+    ],
+    "unresolved:UraniumArmorEvenementDeTick": [
+      -157.1,
+      70.9,
+      198.3
+    ],
+    "unresolved:UraniumArmorEvenementDeTickProcedure.java": [
+      -18.3,
+      -20.8,
+      212.7
+    ],
+    "unresolved:EnricheduraniumarmorArmorEvenementDeTickDuCasque": [
+      -160.1,
+      83,
+      158.2
+    ],
+    "unresolved:EnricheduraniumarmorArmorEvenementDeTickDuCasqueProcedure.java": [
+      211.3,
+      216.5,
+      139.2
+    ],
+    "unresolved:EnricheduraniumarmorArmorEvenementDeTickDuPlastron": [
+      -156.4,
+      116.3,
+      208.1
+    ],
+    "unresolved:EnricheduraniumarmorArmorEvenementDeTickDuPlastronProcedure.java": [
+      268.1,
+      59.1,
+      111.6
+    ],
+    "unresolved:EnricheduraniumarmorArmorEvenementDeTickDesJambieres": [
+      -150.6,
+      92.5,
+      233.6
+    ],
+    "unresolved:EnricheduraniumarmorArmorEvenementDeTickDesJambieresProcedure.java": [
+      94.7,
+      -48.3,
+      40.4
+    ],
+    "unresolved:EnricheduraniumarmorArmorEvenementDeTickDesBottes": [
+      -153,
+      114.7,
+      178.5
+    ],
+    "unresolved:EnricheduraniumarmorArmorEvenementDeTickDesBottesProcedure.java": [
+      239.2,
+      137.8,
+      217.1
+    ],
+    "unresolved:uranium.mcreator": [
+      -154,
+      345.5,
+      -339.8
+    ],
+    "unresolved:build.gradle": [
+      -70.3,
+      307.4,
+      -327
+    ],
+    "unresolved:mcreator.gradle": [
+      -163.4,
+      279.9,
+      -349.5
+    ],
+    "unresolved:settings.gradle": [
+      -173.9,
+      414.3,
+      -273.1
+    ],
+    "unresolved:gradle.properties": [
+      -220.2,
+      340.8,
+      -317.3
+    ],
+    "unresolved:neoforge.mods.toml": [
+      -110.7,
+      429.5,
+      -241.3
+    ],
+    "unresolved:radioactivewasteland.json": [
+      -51.6,
+      351,
+      -298.2
+    ],
+    "unresolved:sulfuricwasteland.json": [
+      -121.9,
+      391.6,
+      -310.6
+    ],
+    "unresolved:crystalstag_biome_modifier.json": [
+      -114,
+      286.8,
+      -348.5
+    ],
+    "unresolved:poissonchatte_biome_modifier.json": [
+      -73.4,
+      398.8,
+      -273.1
+    ],
+    "unresolved:crusher.json": [
+      155.5,
+      -217,
+      -223.8
+    ],
+    "unresolved:centrifugeuse.json": [
+      -39.1,
+      -308.8,
+      -334.2
+    ],
+    "unresolved:separateur.json": [
+      154.4,
+      -229.5,
+      -279.1
+    ],
+    "unresolved:cristalliseur.json": [
+      -4.9,
+      -361.7,
+      -225.6
+    ],
+    "unresolved:Coolingpool": [
+      88.8,
+      -41.3,
+      -321.4
+    ],
+    "unresolved:coolingpool.json": [
+      147.3,
+      -195.1,
+      -311
+    ],
+    "unresolved:Reprocessingplant": [
+      83.9,
+      -43.3,
+      -282.3
+    ],
+    "unresolved:reprocessingplant.json": [
+      117.1,
+      -162,
+      -333.2
+    ],
+    "unresolved:Calcinationfurnace": [
+      114.8,
+      -49.1,
+      -288.9
+    ],
+    "unresolved:calcinationfurnace.json": [
+      43.7,
+      -280.2,
+      -346.7
+    ],
+    "unresolved:pompe_a_eau.json": [
+      -78.5,
+      -214.2,
+      -371.8
+    ],
+    "unresolved:panneau_solaire.json": [
+      -32.9,
+      -212.3,
+      -385.7
+    ],
+    "unresolved:battery.json": [
+      28,
+      -183.8,
+      -399.2
+    ],
+    "unresolved:reacteur_cuve.json": [
+      117.5,
+      -270,
+      -291.8
+    ],
+    "unresolved:uraniumreactor.json": [
+      76.4,
+      -189.2,
+      -382
+    ],
+    "unresolved:electrical_cable.json": [
+      108.8,
+      -213.2,
+      -352.3
+    ],
+    "unresolved:CableE": [
+      -131.6,
+      -268.8,
+      -112
+    ],
+    "unresolved:electrical_cable_e.json": [
+      26.9,
+      -135,
+      -379.2
+    ],
+    "unresolved:CableF": [
+      -107.9,
+      -306.5,
+      -95.6
+    ],
+    "unresolved:electrical_cable_f.json": [
+      -13.3,
+      -167,
+      -400.9
+    ],
+    "unresolved:CableI": [
+      18.3,
+      -214,
+      -96.8
+    ],
+    "unresolved:electrical_cable_i.json": [
+      152,
+      -258.3,
+      -255.6
+    ],
+    "unresolved:CableL": [
+      -113,
+      -266,
+      -158.8
+    ],
+    "unresolved:electrical_cable_l.json": [
+      14,
+      -225.2,
+      -386.2
+    ],
+    "unresolved:CableLC": [
+      -159.6,
+      -262.2,
+      -158.9
+    ],
+    "unresolved:electrical_cable_lc.json": [
+      -118.6,
+      -203.9,
+      -356.2
+    ],
+    "unresolved:CableLCC": [
+      -83.1,
+      -339.2,
+      -140.8
+    ],
+    "unresolved:electrical_cable_lcc.json": [
+      -51.2,
+      -265.4,
+      -369.3
+    ],
+    "unresolved:CableLT": [
+      9.7,
+      -304.3,
+      -121.3
+    ],
+    "unresolved:electrical_cable_lt.json": [
+      150.7,
+      -180.9,
+      -249.3
+    ],
+    "unresolved:CableLTC": [
+      -149.6,
+      -204.1,
+      -129.3
+    ],
+    "unresolved:electrical_cable_ltc.json": [
+      -137.5,
+      -166.6,
+      -320.1
+    ],
+    "unresolved:electrical_cable_n.json": [
+      104,
+      -304.6,
+      -284.6
+    ],
+    "unresolved:CableS": [
+      -8.6,
+      -340,
+      -105
+    ],
+    "unresolved:electrical_cable_s.json": [
+      84.5,
+      -335.8,
+      -207.8
+    ],
+    "unresolved:CableT": [
+      7,
+      -258.8,
+      -74.8
+    ],
+    "unresolved:electrical_cable_t.json": [
+      71.7,
+      -143.2,
+      -362
+    ],
+    "unresolved:CableTC": [
+      30.8,
+      -296.4,
+      -59.1
+    ],
+    "unresolved:electrical_cable_tc.json": [
+      -104.3,
+      -154.5,
+      -357.2
+    ],
+    "unresolved:CableTX": [
+      -30.4,
+      -269.5,
+      -116.9
+    ],
+    "unresolved:electrical_cable_tx.json": [
+      66.1,
+      -320.8,
+      -293.5
+    ],
+    "unresolved:CableTXC": [
+      -153,
+      -298,
+      -138.2
+    ],
+    "unresolved:electrical_cable_txc.json": [
+      100.1,
+      -321.3,
+      -237.2
+    ],
+    "unresolved:CableTXCC": [
+      22.4,
+      -266.4,
+      -113.8
+    ],
+    "unresolved:electrical_cable_txcc.json": [
+      -60,
+      -326.5,
+      -298.6
+    ],
+    "unresolved:CableX": [
+      -7.2,
+      -308.5,
+      -66.4
+    ],
+    "unresolved:electrical_cable_x.json": [
+      -62.8,
+      -130.1,
+      -365
+    ],
+    "unresolved:CableXC": [
+      -49.8,
+      -352.3,
+      -107.4
+    ],
+    "unresolved:electrical_cable_xc.json": [
+      6.8,
+      -341,
+      -273.2
+    ],
+    "unresolved:pipe.json": [
+      -47.1,
+      -347.1,
+      -248.3
+    ],
+    "unresolved:CoolantpipeE": [
+      26.1,
+      -324.2,
+      -90.8
+    ],
+    "unresolved:pipe_e.json": [
+      124.2,
+      -236,
+      -316.1
+    ],
+    "unresolved:CoolantpipeF": [
+      -25.1,
+      -224.2,
+      -102.2
+    ],
+    "unresolved:pipe_f.json": [
+      58.6,
+      -233.9,
+      -369.3
+    ],
+    "unresolved:CoolantpipeI": [
+      -97.3,
+      -306.7,
+      -156.4
+    ],
+    "unresolved:pipe_i.json": [
+      135.2,
+      -154,
+      -288.7
+    ],
+    "unresolved:CoolantpipeL": [
+      -93.1,
+      -247.9,
+      -109.5
+    ],
+    "unresolved:pipe_l.json": [
+      -143.4,
+      -270.6,
+      -279.7
+    ],
+    "unresolved:CoolantpipeLC": [
+      -124.7,
+      -325.3,
+      -127.8
+    ],
+    "unresolved:pipe_lc.json": [
+      -107.6,
+      -298.8,
+      -279.8
+    ],
+    "unresolved:CoolantpipeLCC": [
+      -77.4,
+      -197.2,
+      -120.4
+    ],
+    "unresolved:pipe_lcc.json": [
+      121.3,
+      -293.4,
+      -189.9
+    ],
+    "unresolved:CoolantpipeLT": [
+      -158.7,
+      -248.1,
+      -122.3
+    ],
+    "unresolved:pipe_lt.json": [
+      -157.5,
+      -218.9,
+      -286.2
+    ],
+    "unresolved:CoolantpipeLTC": [
+      -38.8,
+      -339.2,
+      -72.2
+    ],
+    "unresolved:pipe_ltc.json": [
+      86,
+      -270.1,
+      -341.8
+    ],
+    "unresolved:CoolantpipeS": [
+      -68.2,
+      -264.6,
+      -135.6
+    ],
+    "unresolved:pipe_s.json": [
+      49.1,
+      -349,
+      -257.2
+    ],
+    "unresolved:CoolantpipeT": [
+      -37.2,
+      -323.4,
+      -136.7
+    ],
+    "unresolved:pipe_t.json": [
+      -0.5,
+      -287.5,
+      -358.1
+    ],
+    "unresolved:CoolantpipeTC": [
+      -53.2,
+      -302,
+      -84.2
+    ],
+    "unresolved:pipe_tc.json": [
+      -140.1,
+      -236,
+      -323.3
+    ],
+    "unresolved:CoolantpipeTX": [
+      -95,
+      -342.9,
+      -98.7
+    ],
+    "unresolved:pipe_tx.json": [
+      21.3,
+      -321.8,
+      -312.2
+    ],
+    "unresolved:CoolantpipeTXC": [
+      -117.5,
+      -200.1,
+      -133.2
+    ],
+    "unresolved:pipe_txc.json": [
+      40.2,
+      -359.3,
+      -211.6
+    ],
+    "unresolved:CoolantpipeTXCC": [
+      57,
+      -284.1,
+      -88.6
+    ],
+    "unresolved:pipe_txcc.json": [
+      136.8,
+      -290.1,
+      -242.3
+    ],
+    "unresolved:CoolantpipeX": [
+      52.6,
+      -248.5,
+      -88.6
+    ],
+    "unresolved:pipe_x.json": [
+      -56.7,
+      -163.9,
+      -390
+    ],
+    "unresolved:CoolantpipeXC": [
+      -153.3,
+      -222,
+      -157.5
+    ],
+    "unresolved:pipe_xc.json": [
+      -96.9,
+      -270.5,
+      -337.9
+    ],
+    "unresolved:Dildo": [
+      -19.6,
+      85.7,
+      -206.1
+    ],
+    "unresolved:dildo.json": [
+      142,
+      -253.4,
+      -194.8
+    ],
+    "unresolved:plaque_de_plomb_1.obj": [
+      -89.7,
+      -328.9,
+      -254.2
+    ],
+    "unresolved:Uraniumpellet": [
+      -249.9,
+      161.9,
+      -290.5
+    ],
+    "unresolved:Moxfuelrod": [
+      -232.8,
+      233,
+      -296.2
+    ],
+    "unresolved:Spentfuelrod": [
+      -194.6,
+      181.1,
+      -300.8
+    ],
+    "unresolved:Cooledspentfuelrod": [
+      -281.8,
+      211.2,
+      -288.1
+    ],
+    "unresolved:Coolantpiperecipe": [
+      -199.7,
+      -240.8,
+      128.2
+    ],
+    "unresolved:Closedindustrialprocessingunit": [
+      147.7,
+      116.9,
+      -400.6
+    ],
+    "unresolved:Encapsulatingunit": [
+      205,
+      131,
+      -361.8
+    ],
+    "unresolved:Encapsulatingunitgui": [
+      218.8,
+      74.5,
+      -331.5
+    ],
+    "unresolved:XRFanalyser": [
+      181.6,
+      73.8,
+      -370.7
+    ],
+    "unresolved:XRFanalysergui": [
+      237,
+      125.2,
+      -314.9
+    ],
+    "unresolved:Rawradiumore": [
+      -484.1,
+      -47.6,
+      -61.9
+    ],
+    "unresolved:Rawuranium": [
+      -438.8,
+      -65.4,
+      -142
+    ],
+    "unresolved:RawuraniumDeepslate": [
+      -428.7,
+      -81.6,
+      -51.7
+    ],
+    "unresolved:Powderedfertilizedsoil": [
+      -369.5,
+      -77.8,
+      -95.2
+    ],
+    "unresolved:Pitchblendeconcentrate": [
+      -367.3,
+      -72.6,
+      -43.7
+    ],
+    "unresolved:CruchedRawuranium": [
+      -475.5,
+      6.9,
+      -182
+    ],
+    "unresolved:Fluoride": [
+      -499.7,
+      27.9,
+      8.8
+    ],
+    "unresolved:Zicronium": [
+      -389.1,
+      -56.9,
+      1.5
+    ],
+    "unresolved:Silicon": [
+      -476.1,
+      -35.3,
+      -141.1
+    ],
+    "unresolved:Emptycapsule": [
+      -374.4,
+      -63.7,
+      -144.1
+    ],
+    "unresolved:Rdiderouscapsule": [
+      -509.7,
+      -13.6,
+      -99.6
+    ],
+    "unresolved:Radiferouscapsuleanalysed": [
+      -488.1,
+      -23.1,
+      -9.4
+    ],
+    "unresolved:Invalidradiferouscapsule": [
+      -528.4,
+      32.5,
+      -72.6
+    ],
+    "unresolved:IngottoblockLead": [
+      -440,
+      70.2,
+      -215.9
+    ],
+    "unresolved:NuggettoingotLead": [
+      -505.6,
+      55.9,
+      -161.4
+    ],
+    "unresolved:Lingoblock": [
+      -441.3,
+      -24.4,
+      -188
+    ],
+    "unresolved:Blocklingo": [
+      -427.6,
+      18.1,
+      -216.4
+    ],
+    "unresolved:Lingopepite": [
+      -409.6,
+      -25.6,
+      34.7
+    ],
+    "unresolved:Pepitelingo": [
+      -452.7,
+      -3,
+      35.3
+    ],
+    "unresolved:RandomAccesMemory": [
+      -392.7,
+      -39.1,
+      -184
+    ],
+    "unresolved:SterilizedWaterVial": [
+      -444.7,
+      -77.1,
+      -98
+    ],
+    "unresolved:Sulfuricacid": [
+      -444.6,
+      -58.1,
+      -10.2
+    ],
+    "unresolved:Radioactivewasteland": [
+      120.7,
+      426.5,
+      -125.5
+    ],
+    "unresolved:Sulfuricwasteland": [
+      -7.4,
+      488.1,
+      -138.5
+    ],
+    "unresolved:Radiumcreativetab": [
+      74.6,
+      480,
+      -52.1
+    ],
+    "unresolved:Uraniumcreativetab": [
+      54.8,
+      412.7,
+      -202.9
+    ],
+    "unresolved:Polonium": [
+      25.2,
+      494.6,
+      -47.3
+    ],
+    "unresolved:Welcometo": [
+      20.9,
+      457.3,
+      -186.2
+    ],
+    "unresolved:Beginrenewableenergie": [
+      79.5,
+      458.2,
+      -151.6
+    ],
+    "unresolved:Letthesunshine": [
+      96.1,
+      466.6,
+      -98.4
+    ],
+    "unresolved:Letscentrifuge": [
+      50.4,
+      485.7,
+      -118.7
+    ],
+    "unresolved:Weneeareactornow": [
+      98.9,
+      404.9,
+      -178.4
+    ],
+    "unresolved:UraniumPickaxeRecipe": [
+      -331.2,
+      28.9,
+      313.5
+    ],
+    "unresolved:UraniumSwordRecipe": [
+      -375.5,
+      56.1,
+      324.8
+    ],
+    "unresolved:UraniumShovelRecipe": [
+      -385.6,
+      174.3,
+      309.7
+    ],
+    "unresolved:UraniumHoeRecipe": [
+      -421.7,
+      112.2,
+      302.1
+    ],
+    "unresolved:UraniumArmorHelmetRecipe": [
+      -320.1,
+      135.6,
+      339.5
+    ],
+    "unresolved:UraniumArmorChestplateRecipe": [
+      -307.6,
+      76.1,
+      336.6
+    ],
+    "unresolved:UraniumArmorLeggingsRecipe": [
+      -360.7,
+      113.7,
+      338.4
+    ],
+    "unresolved:UraniumArmorBootsRecipe": [
+      -373.5,
+      11.1,
+      292
+    ],
+    "unresolved:Enriched_uranium_armorArmorHelmetRecipe": [
+      -390.9,
+      -9.8,
+      239.2
+    ],
+    "unresolved:Enriched_uranium_armorArmorChestplateRecipe": [
+      -433.5,
+      29.6,
+      238.7
+    ],
+    "unresolved:Enriched_uranium_armorArmorLeggingsRecipe": [
+      -414.9,
+      1.9,
+      203.7
+    ],
+    "unresolved:Enriched_uranium_armorArmorBootsRecipe": [
+      -454.7,
+      86.1,
+      244.9
+    ],
+    "unresolved:Rcencaptick": [
+      134.9,
+      338,
+      419.5
+    ],
+    "unresolved:Rcencapprogress": [
+      7.7,
+      360.4,
+      437.3
+    ],
+    "unresolved:Rcxrftick": [
+      24.9,
+      441,
+      376.6
+    ],
+    "unresolved:Rcxrfprogress": [
+      70.3,
+      327.4,
+      451.2
+    ],
+    "unresolved:Coolingpoolrecipe": [
+      -365.2,
+      -170.6,
+      189.2
+    ],
+    "unresolved:Reprocessingplantrecipe": [
+      -213.5,
+      -210.1,
+      327
+    ],
+    "unresolved:Calcinationfurnacerecipe": [
+      -170.3,
+      -220,
+      298.1
+    ],
+    "unresolved:Leadcraftingtablerecipe": [
+      -280.6,
+      -241.4,
+      263.7
+    ],
+    "unresolved:Yellowcakerecipe": [
+      -274.4,
+      -136.4,
+      362.2
+    ],
+    "unresolved:Fluorrecipe": [
+      -191.4,
+      -247.9,
+      231.2
+    ],
+    "unresolved:UraniumhexafluorideRecipe": [
+      -306.7,
+      -208.9,
+      299.3
+    ],
+    "unresolved:Enricheduraniumrecipe": [
+      -344.6,
+      -208,
+      209.8
+    ],
+    "unresolved:Insulateduraniumrecipe": [
+      -242.5,
+      -261.2,
+      245.9
+    ],
+    "unresolved:UraniumPelletRecipe": [
+      -264.6,
+      -182.2,
+      343.3
+    ],
+    "unresolved:Nitricacidrecipe": [
+      -308.9,
+      -238.6,
+      222.1
+    ],
+    "unresolved:Oxalicacidrecipe": [
+      -237.1,
+      -251.8,
+      198.4
+    ],
+    "unresolved:Tbpsolventrecipe": [
+      -328.6,
+      -203.9,
+      155.4
+    ],
+    "unresolved:Liquifiedradiferousrecipe": [
+      -330.1,
+      -147.5,
+      322.8
+    ],
+    "unresolved:Zicroniumrecipe": [
+      -244.8,
+      -230.8,
+      301.3
+    ],
+    "unresolved:Fuelrodrecipe": [
+      -199.9,
+      -240.2,
+      283.7
+    ],
+    "unresolved:Moxfuelrodrecipe": [
+      -187.2,
+      -179.5,
+      344
+    ],
+    "unresolved:Plutoniumcorerecipe": [
+      -212,
+      -139.5,
+      364
+    ],
+    "unresolved:Reinforcedconcreterecipe": [
+      -350.3,
+      -184.1,
+      270.9
+    ],
+    "unresolved:Waterpumprecipe": [
+      -287.9,
+      -238.9,
+      173.7
     ]
   }
 }
