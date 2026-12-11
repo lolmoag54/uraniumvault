@@ -184,6 +184,10 @@
   },
   "active": "b10bcb044ce7c593",
   "lastOpenFiles": [
+    "Captures/terminal.png",
+    "Captures/storage_drive.png",
+    "Captures/antenne.png",
+    "Journal arbre technologique.md",
     "Arbre technologique.md",
     "Textures/item/resin_clump.png",
     "Textures/item/pale_oak_sign_1.png",
@@ -193,8 +197,6 @@
     "Textures/entities/lien_thorium_uranium.png",
     "Textures/block/pastilleuse.png",
     "Textures/block/analyseur_xrf.png",
-    "Textures/_archives/cerf_cristallin_glowmask_2026-11-25.png",
-    "Textures/_archives/cerf_cristallin_2026-11-25.png",
     "Textures/_archives"
   ]
 }
