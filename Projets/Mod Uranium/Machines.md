@@ -33,6 +33,15 @@ Modèles Blockbench v2 (nuit du 09/12, inspirés de vraies machines : broyeur à
 | Séchoir de précipitation | 0 = solution → 1 = oxyde | 120 ticks | `Precipitationdryer`, `Precipitationdryergui`, `Thdrytick`, `Thdryprogress` (`drying`) |
 | Four métallurgique | 0 = oxyde, 1 = charbon / charbon de bois → 2 = lingot | 200 ticks | `Metallurgicalfurnace` (lumière 3), `Metallurgicalfurnacegui`, `Thsmelttick`, `Thsmeltprogress` (`smelting`) |
 
+## Machines polonium (2026-12-13, ticket UM-7)
+Modèles provisoires = copies des machines thorium sur l'atlas violet `polonium_machines.png` (+ `polonium_drum`, `polonium_liquid`, `polonium_furnace_glow` animées). Procédures générées sur le modèle de `Rcencaptick` : entrées présentes + sorties libres (vide ou même objet, ≤ 63) → +1 sur la propriété à chaque appel, à 100 : consomme, produit, remet à 0 ; sinon remise à 0. Les machines FE retirent leur FE à chaque pas et ont `Crusherblockadded` (câbles) ; barre FE `Rcreppower`.
+| Machine | Slots | FE / tickRate / durée | Éléments |
+|---|---|---|---|
+| Canal d'irradiation (modèle `irradiation_channel`) | 0 cible de bismuth → 1 cible irradiée | aucun (réacteur voisin qui brûle, `rcDepth < 15`, pas de SCRAM) / 12 / ~60 s | `Irradiationchannel`, `Irradiationchannelgui` (fond `rc_m_poirr`, emblème « 84 Po »), `Irradiationchanneltick`, `Irradiationchannelprogress`, propriété `irradiating` |
+| Dissolveur de cibles (`polonium_dissolver`) | 0 cible irradiée + 1 acide nitrique → 2 nitrate Bi/Po | 40 par pas / 2 / ~10 s | `Poloniumdissolver`, `Poloniumdissolvergui` (`rc_m_podiss`), `Poloniumdissolvertick`, `Poloniumdissolverprogress`, propriété `dissolving` |
+| Cellule de dépôt (`deposition_cell`) | 0 nitrate + 1 lingot de cuivre → 2 cuivre plaqué | 30 par pas / 3 / ~15 s | `Depositioncell`, `Depositioncellgui` (`rc_m_podep`), `Depositioncelltick`, `Depositioncellprogress`, propriété `plating` |
+| Four de sublimation sous vide (`sublimation_furnace`) | 0 cuivre plaqué → 1 lingot de polonium + 2 lingot de cuivre | 120 par pas / 2 / ~10 s | `Sublimationfurnace`, `Sublimationfurnacegui` (`rc_m_posubl`), `Sublimationfurnacetick`, `Sublimationfurnaceprogress`, propriété `subliming` |
+
 ## Fonctionnement vérifié dans le code
 ### Concasseur
 - Slot 0 = entrée. Uranium brut (normal ou deepslate) → `CrusherrecipeProcedure` ; pitchblende → `Crucherrecipepitchblende` ; sinon l'état `crushing` retombe à 0.

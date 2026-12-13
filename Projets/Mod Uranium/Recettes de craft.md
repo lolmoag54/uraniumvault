@@ -59,6 +59,19 @@ Source : `data/uranium/recipe/*.json` (37 fichiers) et éléments de type recett
 | Seau d'acide sulfurique | seau d'eau + 2 poudre à canon (sans forme) |
 - Outils et armure en uranium **réparés** : la pioche et les 4 pièces d'armure utilisaient `UraniumIngot` (élément supprimé) ; ils utilisent maintenant l'**uranium isolé**, comme l'épée, la hache, la pelle et la houe.
 
+## Polonium (ajoutés le 2026-12-13, ticket UM-7)
+| Résultat | Recette | Élément |
+|---|---|---|
+| Lingot de bismuth | four : bismuth brut (0,7 XP) | `BismuthingotSmelting` |
+| Cible de bismuth ×2 | acier aux 4 coins et au centre, bismuth sur les 4 bords | `BismuthtargetRecipe` |
+| Bloc de polonium | 9 lingots de polonium ; ↔ 9 lingots (sans forme) | `PoloniumingottoblockRecipe`, `PoloniumblocktoingotRecipe` |
+| Armure polonium | formes vanilla avec lingots de polonium | `PoloniumArmor*Recipe` |
+| Outils polonium | formes vanilla, lingots de polonium + bâtons | `Polonium<Outil>Recipe` |
+| Canal d'irradiation | béton renforcé aux coins, plomb sur les bords, zicronium au centre | `IrradiationchannelRecipe` |
+| Dissolveur de cibles | acier aux coins, verre, chaudron au centre, processeur en bas | `PoloniumdissolverRecipe` |
+| Cellule de dépôt | acier aux coins, cuivre haut/bas, verre gauche/droite, processeur au centre | `DepositioncellRecipe` |
+| Four de sublimation | acier aux coins, plomb, haut fourneau au centre, processeur en bas | `SublimationfurnaceRecipe` |
+
 ## Alambic (brewing, 200 ticks)
 | Résultat | Fiole / base | Ingrédient |
 |---|---|---|

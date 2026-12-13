@@ -108,6 +108,16 @@ Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle p
 - Un modèle Blockbench dont un cube n'a plus aucune face est **refusé** par Minecraft (« Expected between 1 and 6 unique faces, got 0 ») : supprimer le cube.
 - Changer le type d'entité de bloc d'un bloc déjà posé dans un monde : une erreur « Invalid block entity » au chargement, puis l'entité est recréée vide.
 
+## 17. Polonium UM-7 (2026-12-13)
+- **Avant de commencer après plusieurs jours** : récupérer les changements distants dans MCreator (consigne de Frivolus) ; sinon la synchro finale demande une fusion manuelle.
+- Fusion manuelle « Structure du dossier » à la synchronisation : seul l'arbre des dossiers était en conflit ; garder « le mien » quand on vient d'ajouter des dossiers, puis vérifier dans `uranium.mcreator` qu'aucun élément ne pointe vers un dossier absent.
+- Juste après une synchro avec fusion, le build automatique peut échouer (100 erreurs « package … does not exist » dans du code généré) : **Régénérer le code et construire** corrige, puis re-synchroniser.
+- Les fenêtres MCreator / Minecraft (javaw.exe / java.exe) peuvent être sur l'autre écran (LG TV) : changer d'écran avant de conclure qu'elles sont fermées. Le journal `~/.mcreator/logs/mcreator_<date>-N.log` dit si l'espace de travail est ouvert.
+- En jeu, le clic droit envoyé par l'automatisation n'ouvre pas les interfaces (souris capturée) : tester les machines avec `/setblock`, `/item replace block … container.N with …`, `/data merge block … {energyStorage:{energy:20000}}` (clé d'énergie des blocs MCreator) et `/data get block … Items`.
+- Recette de cuisson MCreator : `recipeType: "Smelting"` + `smeltingInputStack` / `smeltingReturnStack` (vérifié dans le JSON généré).
+- Le nom affiché d'un onglet vient du champ `name` de l'élément onglet, pas de `language_map` (MCreator réécrit `item_group.*` à la régénération).
+- Procédure qui teste un réacteur voisin : `blockstate_get_integer_property("burn", blockat(x+dx…)) > 0` (−1 si ce n'est pas un réacteur) + `block_nbt_num_get("rcDepth") < 15` + `!block_nbt_logic_get("rcScram")`.
+
 ## Liste de contrôle avant de rendre la main à Paul
 1. MCreator fermé ? sauvegarde du registre faite ?
 2. Chaque GUI / procédure / objet créé est dans `mod_elements` ?

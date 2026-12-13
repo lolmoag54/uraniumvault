@@ -53,5 +53,19 @@ Inspiré d'Applied Energistics 2, **sans** autocraft, spatial, météorites ni r
 - **Énergie** : le panneau solaire ne se branche que **par-dessous** (drapeau `cablesFCopperDown` seulement) : poser un câble FE sous lui, puis le câble jusqu'au contrôleur.
 - Recettes : voir les fichiers `data/uranium/recipe/storage_*.json` (processeur, RAM, DRAM, carte mère, unité centrale, acier, plomb, thorium). À ajuster librement.
 
+## Polonium (ticket Root UM-7) — fait le 2026-12-13
+Consigne de lolmoag : entre le radium et le plutonium, sert à faire armure, outils, etc., **en respectant la vraie chaîne de fabrication**. Le Po-210 réel se fait en irradiant du bismuth 209 dans un réacteur ; c'est la chaîne suivie.
+- **Monde** : `Bismuthiniteore` (pierre, Y −48 à 40, 6 filons de 7) et `BismuthiniteoreDeepslate` lâchent `Rawbismuth` (pioche en fer). Four → `Bismuthingot`.
+- **Cible** : 4 lingots de bismuth + 5 acier (acier aux coins et au centre) → 2 `Bismuthtarget`.
+- **Canal d'irradiation** (pas de FE) : poser **contre le réacteur** (un des 6 côtés). Il travaille seulement si le réacteur brûle (`burn > 0`), barres pas complètement enfoncées (`rcDepth < 15`) et pas de SCRAM ; ~60 s par cible (tickRate 12) ; si le réacteur s'arrête, la progression attend.
+- **Dissolveur** (FE, 20 000 max) : cible irradiée + acide nitrique → nitrate bismuth-polonium (~10 s, 40 FE par pas ≈ 4 000 FE).
+- **Cellule de dépôt** (FE) : nitrate + lingot de cuivre → cuivre plaqué de polonium (~15 s, ≈ 3 000 FE). Dans la réalité le polonium se dépose tout seul sur l'argent ou le cuivre.
+- **Four de sublimation sous vide** (FE) : cuivre plaqué → **lingot de polonium** + lingot de cuivre rendu (~10 s, 120 FE par pas ≈ 12 000 FE : batterie conseillée).
+- **Équipement** : bloc de polonium (luminosité 4), armure 3/8/6/3 (durabilité 35, robustesse 2,5, recul 0,05 — entre diamant et netherite), 5 outils niveau netherite. Pas d'effet radioactif pour l'instant.
+- Machines branchées aux câbles FE comme l'Encapsulating unit (`Crusherblockadded` à la pose). Les durées se règlent par le **tickRate** du bloc (propriété 0–100, +1 à chaque appel).
+- Visuels **provisoires** (recolorations violettes des machines et objets thorium) : à refaire par lolmoag si besoin, les noms de modèles et textures sont dans [[Machines]].
+- Arbre : 17 nœuds obligatoires + 5 outils bonus ; finir le Polonium ouvre le Plutonium. Voir [[Arbre technologique]].
+- Testé en jeu le 2026-12-13 (les 4 machines produisent, vérifié avec `/data get block`).
+
 ## Voir aussi
 [[Arbre technologique]] · [[Réacteur]] · [[Énergie]] · [[Fluides et tuyaux]] · [[Machines]] · [[Monde et créatures]] · [[Inventaire des éléments]]

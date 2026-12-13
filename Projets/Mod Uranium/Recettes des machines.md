@@ -19,6 +19,10 @@ Données lues dans le code du workspace (`*recipe`, `Rc*tick`, `CentrifugeOnTick
 | Bassin de refroidissement | barre de combustible usagée (0) | barre usagée refroidie (1) | 128 par tick | `rcCool` +1 jusqu'à 600 (propriété `cooling` = rcCool ÷ 6) | 600 ticks, 30 s |
 | Usine de retraitement | barre refroidie (0) + acide nitrique (1) + solvant TBP (2) | nitrate de plutonium ×1 (3) + **uranium appauvri ×2** (4) + déchets de fission ×1 (5) | 128 par tick | `reprocessing` +1 jusqu'à 100 | 100 ticks, 5 s |
 | Four de calcination | nitrate de plutonium (0) + acide oxalique (1) | dioxyde de plutonium ×1 (2) | 128 par tick | `calcining` +1 jusqu'à 100 | 100 ticks, 5 s |
+| Canal d'irradiation (polonium) | cible de bismuth (0) | cible irradiée ×1 (1) | aucun, réacteur voisin en marche | `irradiating` +1 jusqu'à 100, tickRate 12 | ~1 212 ticks, ~60 s |
+| Dissolveur (polonium) | cible irradiée (0) + acide nitrique (1) | nitrate bismuth-polonium ×1 (2) | 40 par pas (~4 040 par cycle) | `dissolving` +1 jusqu'à 100, tickRate 2 | ~202 ticks, ~10 s |
+| Cellule de dépôt (polonium) | nitrate (0) + lingot de cuivre (1) | cuivre plaqué de polonium ×1 (2) | 30 par pas (~3 030 par cycle) | `plating` +1 jusqu'à 100, tickRate 3 | ~303 ticks, ~15 s |
+| Four de sublimation (polonium) | cuivre plaqué (0) | lingot de polonium ×1 (1) + lingot de cuivre ×1 (2) | 120 par pas (~12 120 par cycle) | `subliming` +1 jusqu'à 100, tickRate 2 | ~202 ticks, ~10 s |
 
 Chaque cycle consomme 1 unité de chaque entrée. Une machine ne travaille que si ses sorties sont vides ou du bon objet et sous 64 (62 quand elle ajoute 2).
 

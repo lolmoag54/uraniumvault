@@ -18,6 +18,7 @@ Point d'entrée à lire en premier pour toute question sur le mod. Retour : [[Mo
 | Réacteur : chaleur, vapeur, SCRAM, explosion | [[Réacteur]] |
 | Câbles, solaire, éolienne, batterie, FE | [[Énergie]] |
 | Stockage en réseau (contrôleur, cellules, terminal, bus, sans fil) | [[Systèmes techniques]] § Stockage |
+| Polonium (bismuth, irradiation, dissolveur, dépôt, sublimation) | [[Systèmes techniques]] § Polonium |
 | Tuyaux, eau, refroidissement | [[Fluides et tuyaux]] |
 | Dimension, biome, mobs, minerais | [[Monde et créatures]] |
 | Modèles 3D, style, demandes de textures | [[Modèles Blockbench]] |
@@ -31,6 +32,11 @@ Point d'entrée à lire en premier pour toute question sur le mod. Retour : [[Mo
 | Historique des changements | [[Journal]] |
 | Vue d'ensemble visuelle des chaînes | [[Chaîne nucléaire.canvas]] |
 
+## Consignes de travail (Frivolus)
+- Demande qui arrive après plusieurs jours : **récupérer d'abord les changements distants dans MCreator** (Espace de travail à distance) avant de toucher à quoi que ce soit : l'équipe a pu changer des modèles.
+- MCreator fermé (ou projet fermé) avant d'écrire dans le registre ou les éléments ; après un build réussi : flèche verte (synchronisation).
+- Après chaque mise à jour du vault : dans Obsidian, **Ctrl+P → « GitHub Sync: Sync with Remote »**.
+
 ## Identité
 - Mod ID `uranium`, version 0.0.1, auteur `moddeurs`, NeoForge ≥ 26.1.2.95, Minecraft 26.1.2, GeckoLib et JEI optionnels
 - Workspace : `C:\Users\lolmo\Documents\mcreator` (`uranium.mcreator`) ; vault : `C:\Users\lolmo\Documents\claude`
@@ -38,7 +44,7 @@ Point d'entrée à lire en premier pour toute question sur le mod. Retour : [[Mo
 - **Paul = lolmoag** (même personne, pseudo Discord/Root : lolmoag) ; Frivolus est l'autre membre de l'équipe
 
 ## Chaîne en une ligne
-Ordre de l'arbre technologique (5 systèmes, 104 nœuds obligatoires + 2 bonus = 106) : Metals (acier, plomb) → Thorium (minerai Overworld → broyeur → cuve de lixiviation → séchoir → four métallurgique → lingot / armure, sans énergie) → Uranium → Radium → Plutonium ; craft et machines verrouillés tant que la technologie précédente n'est pas découverte (voir [[Arbre technologique]])
+Ordre de l'arbre technologique (6 systèmes depuis le 2026-12-13) : Metals (acier, plomb) → Thorium (minerai Overworld → broyeur → cuve de lixiviation → séchoir → four métallurgique → lingot / armure, sans énergie) → Uranium → Radium → **Polonium** (bismuthinite → lingot de bismuth → cible → canal d'irradiation contre un réacteur → dissolveur + acide nitrique → cellule de dépôt + cuivre → four de sublimation → lingot / bloc / armure / outils) → Plutonium ; craft et machines verrouillés tant que la technologie précédente n'est pas découverte (voir [[Arbre technologique]])
 Radium (branche annexe) : pitchblende → concasseur → séparateur → CIPU → concentré radiférent → cristalliseur → cristal radiférent → Encapsulating unit (+ capsule vide) → capsule radiférente → analyseur XRF → capsule validée (60 %) ou invalide (40 %)
 minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafluorure → centrifugeuse → U-235 / U-238 → pastille → barre (+ zicronium) → réacteur → barre usagée → bassin → retraitement (PUREX) → nitrate Pu → calcination → PuO2 → MOX / cœur de plutonium
 

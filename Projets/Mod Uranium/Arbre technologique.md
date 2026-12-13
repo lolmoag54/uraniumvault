@@ -31,16 +31,17 @@ Voir aussi : [[Chaîne uranium]] · [[Machines]] · [[Monde et créatures]]
 | `TechTreeScreen` | écran de l'arbre : zoom, filtres, recherche, panneau de détail, animations |
 | `AlmanacScreen` | almanach des mobs (touche M depuis l'arbre) |
 
-## Les 5 systèmes
+## Les 6 systèmes
 | # | Système | Couleur | Icône | Décalage | Nœuds | Contenu |
 |---|---|---|---|---|---|---|
 | 1 | Metals | gris acier `0xFF9AA4B0` | `steel` | 0 | 8 | départ auto, acier, plomb (minerai → lingot → pépite/bloc/table), marteau |
 | 2 | Thorium | bleu `0xFF4DA3FF` | `thoriumboss_spawn_egg` | 5 | 15 + 2 bonus | minerai (Overworld), broyeur, cuve de lixiviation, séchoir, four métallurgique, lingot, bloc, armure ; monazite et boss en bonus |
 | 3 | Uranium | vert vif `0xFF7BE83A` | `enricheduranium` | 15 | 47 | minerais, concasseur, énergie, fioles, centrifugeuse, réacteur, outils et armures |
 | 4 | Radium | vert menthe `0xFF47E5A6` | `radiferouscrystal` | 27 | 22 | pitchblende, séparateur, CIPU, cristalliseur, capsules, XRF, portail |
-| 5 | Plutonium | orange-rouge `0xFFFF6A4D` | `plutoniumdioxide` | 30 | 12 | bassin, retraitement, calcination, MOX |
+| 5 | Polonium (2026-12-13) | violet `0xFFB58CFF` | `poloniumingot` | 42 | 17 + 5 bonus | bismuthinite, cible, canal d'irradiation, acide nitrique, dissolveur, cellule de dépôt, four de sublimation, lingot, bloc, armure ; outils en bonus |
+| 6 | Plutonium | orange-rouge `0xFFFF6A4D` | `plutoniumdioxide` | 43 | 11 | bassin, retraitement, calcination, MOX |
 
-Les colonnes des nœuds sont **locales à chaque système** ; `off()` ajoute le décalage (0 / 5 / 15 / 27 / 30 depuis le 2026-12-09 ; avant : 0 / 5 / 9 / 21 / 24) pour aligner les systèmes de gauche à droite. Les rangées sont globales (0 à 18).
+Les colonnes des nœuds sont **locales à chaque système** ; `off()` ajoute le décalage (0 / 5 / 15 / 27 / 42 / 43 depuis le 2026-12-13 ; 0 / 5 / 15 / 27 / 30 avant l'ajout du Polonium) pour aligner les systèmes de gauche à droite. Les rangées sont globales (0 à 18).
 
 **Chaîne stricte** : un système est terminé quand tous ses nœuds obligatoires sont découverts ; le suivant s'ouvre alors. Les nœuds bonus (`bonusKill`) sont visibles et déblocables mais ne comptent pas. Depuis le 2026-12-09, Thorium a 15 nœuds obligatoires : Metals → Thorium → Uranium. Le boss Thorium et le sable de monazite restent optionnels.
 
@@ -178,8 +179,13 @@ Colonnes locales 0–9 (décalage 5). Aucune machine thorium n'utilise d'énergi
 - `pitch_ore` pointe sur `rawradiumore` (l'ancien `penchblendeore` n'existe plus) ; choix par défaut à confirmer.
 - L'icône de `gate_radium` et celle de l'almanach utilisent `crystalstag_spawn_egg` ; l'ancien id `crystalstagspawnegg` a été supprimé le 2026-12-03.
 
-### Plutonium — 12 nœuds
-- **Racines** (parents `spent` + `gate_radium`) : `cooling_pool`, `nitric`, `tbp`, `oxalic`.
+### Polonium — 17 nœuds + 5 bonus (2026-12-13, ticket UM-7)
+- Ouvert par `gate_radium` (chasse au cerf cristallin, texte « unlock the polonium tier »). Colonnes locales 0–12, rangées 3–7.
+- `po_ore` (bismuth brut) → `po_bismuth` → `po_target` (+ `steel`) → `po_channel` (+ `reactor`) → `po_irradiated` ; `nitric` (déplacé du Plutonium, parent `gate_radium`) ; `po_irradiated` + `nitric` → `po_dissolver` → `po_nitrate` → `po_cell` → `po_plated` → `po_furnace` → `po_ingot` → `po_block`, `pa_helmet/chestplate/leggings/boots` ; outils `pt_*` en bonus.
+- Ponder : `po_channel`, `po_dissolver`, `po_cell`, `po_furnace` (scènes `poChannelScene`…, GUI via `thStd` / `poStd`). Recettes de machines par `process(...)`, minage et four par `addManual`.
+
+### Plutonium — 11 nœuds
+- **Racines** (parents `spent` + `po_ingot` depuis le 2026-12-13, avant `gate_radium`) : `cooling_pool`, `tbp`, `oxalic` ; `nitric` est maintenant dans Polonium.
 - `cooling_pool` → `cooled`.
 - `cooled` + `nitric` + `tbp` → `reprocessing` → `nitrate` + `waste`.
 - `nitrate` + `oxalic` → `calcination` → `dioxide`.

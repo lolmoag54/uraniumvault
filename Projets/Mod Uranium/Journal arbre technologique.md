@@ -37,6 +37,12 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 
 ## Historique (plus récent en haut)
 
+### 2026-12-13 : système Polonium (UM-7)
+- `SYS_POLONIUM` (palier 5, violet) inséré entre Radium et Plutonium (`SYSTEMS` passe à 6, Plutonium palier 6) ; `off()` Polonium 42, Plutonium 43 ; `BG_BLOCKS` + `tuff_bricks` en 5e position.
+- 22 nœuds Polonium (`po_*`, `pa_*`, `pt_*` bonus), `nitric` déplacé dans Polonium, racines Plutonium sur `po_ingot`, texte de `gate_radium` et du Ponder XRF → « polonium tier ».
+- `RecipeIndex.RECIPE_FILES` + 16 recettes ; `process(...)` des 4 machines ; Ponder des 4 machines (`MACHINES`, `sceneFor`, `poStd`).
+- Build réussi, testé en jeu (écran « Tier 5: Polonium »), synchronisé.
+
 ### 2026-12-07
 - Création de ce journal. Reprise de tout l'historique des améliorations de l'arbre (ci-dessous) à partir de [[Arbre technologique]], de [[Journal]] et des comptes rendus de Paul.
 - Constat de synchronisation : `UraniumTechTree.java` ne contient pas les cinq éléments électroniques du 2026-12-06 (voir « À faire »).
