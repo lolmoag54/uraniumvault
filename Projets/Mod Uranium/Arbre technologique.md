@@ -31,17 +31,18 @@ Voir aussi : [[Chaîne uranium]] · [[Machines]] · [[Monde et créatures]]
 | `TechTreeScreen` | écran de l'arbre : zoom, filtres, recherche, panneau de détail, animations |
 | `AlmanacScreen` | almanach des mobs (touche M depuis l'arbre) |
 
-## Les 6 systèmes
+## Les 7 systèmes
 | # | Système | Couleur | Icône | Décalage | Nœuds | Contenu |
 |---|---|---|---|---|---|---|
 | 1 | Metals | gris acier `0xFF9AA4B0` | `steel` | 0 | 8 | départ auto, acier, plomb (minerai → lingot → pépite/bloc/table), marteau |
 | 2 | Thorium | bleu `0xFF4DA3FF` | `thoriumboss_spawn_egg` | 5 | 15 + 2 bonus | minerai (Overworld), broyeur, cuve de lixiviation, séchoir, four métallurgique, lingot, bloc, armure ; monazite et boss en bonus |
 | 3 | Uranium | vert vif `0xFF7BE83A` | `enricheduranium` | 15 | 47 | minerais, concasseur, énergie, fioles, centrifugeuse, réacteur, outils et armures |
-| 4 | Radium | vert menthe `0xFF47E5A6` | `radiferouscrystal` | 27 | 22 | pitchblende, séparateur, CIPU, cristalliseur, capsules, XRF, portail |
-| 5 | Polonium (2026-12-13) | violet `0xFFB58CFF` | `poloniumingot` | 42 | 17 + 5 bonus | bismuthinite, cible, canal d'irradiation, acide nitrique, dissolveur, cellule de dépôt, four de sublimation, lingot, bloc, armure ; outils en bonus |
-| 6 | Plutonium | orange-rouge `0xFFFF6A4D` | `plutoniumdioxide` | 43 | 11 | bassin, retraitement, calcination, MOX |
+| 4 | Plastics (2026-12-14) | ambre `0xFFE8B04A` | `plasticsheet` | 28 | 17 + 2 bonus | sable bitumineux, extracteur, distillation, vapocraqueur, polymérisation, feuille, combinaison, Geiger ; asphalte et bloc de plastique en bonus |
+| 5 | Radium | vert menthe `0xFF47E5A6` | `radiferouscrystal` | 39 | 22 | pitchblende, séparateur, CIPU, cristalliseur, capsules, XRF, portail |
+| 6 | Polonium (2026-12-13) | violet `0xFFB58CFF` | `poloniumingot` | 54 | 17 + 5 bonus | bismuthinite, cible, canal d'irradiation, acide nitrique, dissolveur, cellule de dépôt, four de sublimation, lingot, bloc, armure ; outils en bonus |
+| 7 | Plutonium | orange-rouge `0xFFFF6A4D` | `plutoniumdioxide` | 55 | 11 | bassin, retraitement, calcination, MOX |
 
-Les colonnes des nœuds sont **locales à chaque système** ; `off()` ajoute le décalage (0 / 5 / 15 / 27 / 42 / 43 depuis le 2026-12-13 ; 0 / 5 / 15 / 27 / 30 avant l'ajout du Polonium) pour aligner les systèmes de gauche à droite. Les rangées sont globales (0 à 18).
+Les colonnes des nœuds sont **locales à chaque système** ; `off()` ajoute le décalage (0 / 5 / 15 / 28 / 39 / 54 / 55 depuis le 2026-12-14 ; 0 / 5 / 15 / 27 / 42 / 43 le 2026-12-13 ; 0 / 5 / 15 / 27 / 30 avant le Polonium) pour aligner les systèmes de gauche à droite. Les rangées sont globales (0 à 18).
 
 **Chaîne stricte** : un système est terminé quand tous ses nœuds obligatoires sont découverts ; le suivant s'ouvre alors. Les nœuds bonus (`bonusKill`) sont visibles et déblocables mais ne comptent pas. Depuis le 2026-12-09, Thorium a 15 nœuds obligatoires : Metals → Thorium → Uranium. Le boss Thorium et le sable de monazite restent optionnels.
 
@@ -162,10 +163,14 @@ Colonnes locales 0–9 (décalage 5). Aucune machine thorium n'utilise d'énergi
 - **Enrichissement** : `hexa` + `cable` → `centrifuge` → `enriched` (20 %/cycle) et `depleted` (1/cycle).
 - **Réacteur** : `enriched` + `hammer` → `pellet` ; `pellet` + `zicronium` → `fuelrod` ; `fuelrod` + `concrete` → `reactor` → `spent` → `gate_uranium`.
 - **Équipement** : 5 outils (`u_pickaxe`, `u_axe`, `u_sword`, `u_shovel`, `u_hoe`) et 4 pièces d'armure uranium (`ua_*`), parents `depleted` ; `insulated` (parent `enriched`) → 4 pièces d'armure isolée (`ia_*`).
-- Fin : `gate_uranium` (tuer le poisson-chat muté) ouvre Radium.
+- Fin : `gate_uranium` (tuer le poisson-chat muté) ouvre **Plastics** depuis le 2026-12-14 (avant : Radium).
+
+### Plastics — 17 nœuds + 2 bonus (2026-12-14, ticket UM-8)
+- Colonnes locales 0–10, rangées 8–14. `pl_oilsand` (parent `gate_uranium`) → `pl_extractor` (+ `cable`) → `pl_bitumen` → `pl_column` → `pl_naphtha` et `pl_residue` (→ `pl_asphalt` bonus) ; `pl_naphtha` + `water_vial` → `pl_cracker` → `pl_ethylene` → `pl_catalyst` ; `pl_ethylene` + `pl_catalyst` → `pl_reactor` → `pl_pellets` → `pl_sheet` → `pl_block` (bonus), `hz_helmet/chestplate/leggings/boots`, `pl_geiger` (+ `processor`).
+- Ponder : `pl_extractor`, `pl_column`, `pl_cracker`, `pl_reactor` (scènes `plExtractorScene`…).
 
 ### Radium — 22 nœuds
-1. `gate_uranium` (fin d'Uranium) → `pitch` (`penchblende`, Pitchblende) et `portal` (allumeur du portail Wasteland).
+1. `pl_sheet` (fin de Plastics, avant le 2026-12-14 : `gate_uranium`) → `pitch` (`penchblende`, Pitchblende) et `portal` (allumeur du portail Wasteland).
 2. `pitch` + `crusher` → `powder` (0–1 poudre).
 3. `powder` → `splitter` → `conc` + `rock` (FE + chaleur + eau).
 4. `conc` → `closed` (CIPU) → `radiferous_conc` ; `closed` + sable → `silicon` → `ram`.

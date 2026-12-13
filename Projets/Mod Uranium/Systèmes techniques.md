@@ -67,5 +67,19 @@ Consigne de lolmoag : entre le radium et le plutonium, sert à faire armure, out
 - Arbre : 17 nœuds obligatoires + 5 outils bonus ; finir le Polonium ouvre le Plutonium. Voir [[Arbre technologique]].
 - Testé en jeu le 2026-12-13 (les 4 machines produisent, vérifié avec `/data get block`).
 
+## Plastique et radiation (ticket Root UM-8) — fait le 2026-12-14
+Choix de Frivolus : plastique tiré du **pétrole**, utilisé pour la **combinaison anti-radiation**, plus ce qui est utile et réaliste. Le Minecraft vanilla n'a pas de pétrole : on part des **sables bitumineux** (procédé réel de l'Athabasca).
+- **Monde** : `Oilsand` remplace du sable de Y 45 à 100 (5 filons de 14 par chunk, plages et déserts), tombe comme du sable, pelle.
+- **Chaîne** (tout en FE, 20 000 FE de stockage par machine) : sable bitumineux → **extracteur à eau chaude** (bitume + sable rendu, ~10 s, ≈ 2 000 FE) → **colonne de distillation** (naphta + résidu lourd, ~15 s, ≈ 4 000 FE) → **vapocraqueur** (naphta + fiole d'eau, ~10 s, ≈ 8 000 FE) → bonbonne d'éthylène → **réacteur de polymérisation** (+ catalyseur Ziegler-Natta, ~15 s, ≈ 3 000 FE) → 4 granulés de polyéthylène → **four** → feuille de plastique.
+- **Utilisations** : combinaison anti-radiation (4 pièces, protection 1/3/2/1, durabilité 15, réparable avec des feuilles), compteur Geiger, bloc de plastique (déco), **asphalte** avec le résidu lourd (vitesse ×1,3).
+- **Radiation** (`UraniumRadiation.java`, élément Code personnalisé verrouillé) :
+  - débit par seconde = Σ poids × √(nombre) sur l'inventaire ; poids (rad/s) : uranium brut 0,02 ; concassé, pitchblende, poudre 0,03 ; yellowcake, appauvri, hexafluorure 0,05 ; concentré de pitchblende, capsules 0,1 ; pastille 0,2 ; enrichi, concentrés radiférents, radium brut 0,3 ; nitrate et lingot de polonium, cuivre plaqué 0,5–0,8 ; cristal radiférent 0,8 ; barre neuve, cible irradiée 1 ; MOX, barre refroidie, nitrate de Pu 1,5 ; PuO₂ 2 ; déchets, cœur de Pu 3 ; barre usagée 4 ; bloc de polonium 4,5 ;
+  - + 2 si un réacteur brûle à moins de 4 blocs (± 3 en hauteur), + 1,5 dans la dimension Radioactive Wasteland ;
+  - combinaison : −25 % par pièce ; dose 0–1000, −2/s sans exposition, remise à 0 à la mort ; effets faim 100, faiblesse 250, nausée 450, poison 650, wither 850 (jamais en créatif ni spectateur) ;
+  - compteur Geiger en main (principale ou secondaire) : barre d'action « ☢ x rad/s | dose y/1000 | suit z % » + clics ; clic droit : rapport (débit autour, débit reçu, état).
+  - Pour équilibrer : modifier `SOURCES` et les seuils en haut du fichier, rien d'autre.
+- Visuels provisoires (recolorations) ; arbre : 17 nœuds obligatoires (dont la combinaison et le Geiger) + asphalte et bloc en bonus, voir [[Arbre technologique]].
+- Testé en jeu le 2026-12-14 (machines, Geiger, combinaison).
+
 ## Voir aussi
 [[Arbre technologique]] · [[Réacteur]] · [[Énergie]] · [[Fluides et tuyaux]] · [[Machines]] · [[Monde et créatures]] · [[Inventaire des éléments]]

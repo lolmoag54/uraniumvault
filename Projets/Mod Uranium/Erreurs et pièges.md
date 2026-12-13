@@ -118,6 +118,12 @@ Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle p
 - Le nom affiché d'un onglet vient du champ `name` de l'élément onglet, pas de `language_map` (MCreator réécrit `item_group.*` à la régénération).
 - Procédure qui teste un réacteur voisin : `blockstate_get_integer_property("burn", blockat(x+dx…)) > 0` (−1 si ce n'est pas un réacteur) + `block_nbt_num_get("rcDepth") < 15` + `!block_nbt_logic_get("rcScram")`.
 
+## 18. Plastique UM-8 (2026-12-14)
+- Ajouter un palier **au milieu** de la chaîne (Plastics entre Uranium et Radium) reverrouille les paliers suivants dans les mondes existants tant que le nouveau n'est pas fini : le dire à l'équipe.
+- Code personnalisé qui réagit au joueur : `PlayerTickEvent.Post` (garder un `tickCount % 20`), données du joueur dans un attachment `AttachmentType.<Double>builder(() -> 0.0).serialize(Codec.DOUBLE.fieldOf("dose"))` (non copié à la mort = remis à zéro), message en barre d'action `sendOverlayMessage`. `MobEffects.NAUSEA` (ex-`CONFUSION`) compile en 26.1.
+- Pour tester les effets en jeu il faut le mode **survie** (`/gamemode survival`) ; la protection se teste avec `/item replace entity @s armor.head with …`.
+- Une fenêtre Root ou MCreator peut s'ouvrir sur l'autre écran : `computer_switch_display` avant de conclure qu'elle est fermée ; les clics sur la barre des tâches demandent l'autorisation « File Explorer ».
+
 ## Liste de contrôle avant de rendre la main à Paul
 1. MCreator fermé ? sauvegarde du registre faite ?
 2. Chaque GUI / procédure / objet créé est dans `mod_elements` ?

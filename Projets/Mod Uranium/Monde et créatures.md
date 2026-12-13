@@ -40,6 +40,11 @@ Les trois sont dans l'almanach de l'[[Arbre technologique]] (touche M depuis l'�
 - Fluorite (`FluoriteOre`, `DeepslateFluoriteOre`)
 - Plomb (`Leadore`)
 - Zicron (`ZicronOre`)
+- Thorium (`Thoriumore`, `ThoriumoreDeepslate`, `Monazitesand`), bismuthinite (`Bismuthiniteore`, `BismuthiniteoreDeepslate`, Y −48 à 40, 2026-12-13)
+- **Sable bitumineux** (`Oilsand`, 2026-12-14) : remplace du sable de Y 45 à 100 (5 filons de 14 par chunk), tombe comme du sable, pelle ; source du pétrole (voir [[Systèmes techniques]] § Plastique et radiation)
+
+## Radiation (2026-12-14)
+Objets radioactifs dans l'inventaire, réacteur en marche à moins de 4 blocs et la dimension Radioactive Wasteland donnent une dose (faim, faiblesse, nausée, poison, wither). Combinaison anti-radiation et compteur Geiger : voir [[Systèmes techniques]] § Plastique et radiation.
 
 ## Tags d'items (réparation)
 `uranium_armor_repair_items`, `enriched_uranium_armor_armor_repair_items`, et un tag par outil (pioche, hache, pelle, houe, épée).

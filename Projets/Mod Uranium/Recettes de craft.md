@@ -59,6 +59,20 @@ Source : `data/uranium/recipe/*.json` (37 fichiers) et éléments de type recett
 | Seau d'acide sulfurique | seau d'eau + 2 poudre à canon (sans forme) |
 - Outils et armure en uranium **réparés** : la pioche et les 4 pièces d'armure utilisaient `UraniumIngot` (élément supprimé) ; ils utilisent maintenant l'**uranium isolé**, comme l'épée, la hache, la pelle et la houe.
 
+## Plastique (ajoutés le 2026-12-14, ticket UM-8)
+| Résultat | Recette | Élément |
+|---|---|---|
+| Feuille de plastique | four : granulés de polyéthylène (0,2 XP) | `PlasticsheetSmelting` |
+| Catalyseur Ziegler-Natta ×2 | lingot de fer + redstone + quartz + charbon (sans forme) | `CatalystRecipe` |
+| Asphalte ×8 | 4 résidus lourds + 4 gravier + 1 sable (sans forme) | `AsphaltRecipe` |
+| Bloc de plastique | 4 feuilles en carré ; ↔ 4 feuilles | `PlasticblockRecipe`, `PlasticblocktosheetRecipe` |
+| Compteur Geiger | feuilles autour, vitre en haut, processeur au centre, redstone en bas | `GeigercounterRecipe` |
+| Combinaison | masque : 5 feuilles + vitre (visière) ; combinaison : 7 feuilles + lingot de plomb au centre ; pantalon et bottes : formes vanilla en feuilles | `HazmatSuit*Recipe` |
+| Extracteur à eau chaude | acier aux coins, seau, tuyaux de refroidissement, four au centre, processeur | `HotwaterextractorRecipe` |
+| Colonne de distillation | acier, tuyau en haut, chaudron au centre, processeur | `DistillationcolumnRecipe` |
+| Vapocraqueur | acier, tuyau, briques, haut fourneau au centre, processeur | `SteamcrackerRecipe` |
+| Réacteur de polymérisation | acier, verre, tuyaux, piston au centre, processeur | `PolymerizationreactorRecipe` |
+
 ## Polonium (ajoutés le 2026-12-13, ticket UM-7)
 | Résultat | Recette | Élément |
 |---|---|---|

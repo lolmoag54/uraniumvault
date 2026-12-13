@@ -37,6 +37,12 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 
 ## Historique (plus récent en haut)
 
+### 2026-12-14 : système Plastics (UM-8)
+- `SYS_PLASTICS` (palier 4, ambre) entre Uranium et Radium ; paliers Radium 5, Polonium 6, Plutonium 7 ; `off()` Plastics 28, Radium 39, Polonium 54, Plutonium 55 ; `BG_BLOCKS` + `smooth_basalt` en 4ᵉ position.
+- 19 nœuds (`pl_*`, `hz_*`, asphalte et bloc en bonus), `gate_uranium` ouvre Plastics, racines Radium (`pitch`, `portal`) sur `pl_sheet`.
+- `process(...)` des 4 machines, `addManual` pour la pelle et le four ; 13 recettes dans `RECIPE_FILES` ; Ponder des 4 machines.
+- Build réussi, testé en jeu (« Tier 4: Plastics »), synchronisé.
+
 ### 2026-12-13 : système Polonium (UM-7)
 - `SYS_POLONIUM` (palier 5, violet) inséré entre Radium et Plutonium (`SYSTEMS` passe à 6, Plutonium palier 6) ; `off()` Polonium 42, Plutonium 43 ; `BG_BLOCKS` + `tuff_bricks` en 5e position.
 - 22 nœuds Polonium (`po_*`, `pa_*`, `pt_*` bonus), `nitric` déplacé dans Polonium, racines Plutonium sur `po_ingot`, texte de `gate_radium` et du Ponder XRF → « polonium tier ».

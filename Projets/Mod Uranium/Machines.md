@@ -33,6 +33,15 @@ Modèles Blockbench v2 (nuit du 09/12, inspirés de vraies machines : broyeur à
 | Séchoir de précipitation | 0 = solution → 1 = oxyde | 120 ticks | `Precipitationdryer`, `Precipitationdryergui`, `Thdrytick`, `Thdryprogress` (`drying`) |
 | Four métallurgique | 0 = oxyde, 1 = charbon / charbon de bois → 2 = lingot | 200 ticks | `Metallurgicalfurnace` (lumière 3), `Metallurgicalfurnacegui`, `Thsmelttick`, `Thsmeltprogress` (`smelting`) |
 
+## Machines plastique (2026-12-14, ticket UM-8)
+Même principe que les machines polonium (procédures générées, propriété 0–100, tickRate pour la durée, FE retiré à chaque pas, `Crusherblockadded`, barre `Rcreppower`). Modèles provisoires = machines thorium sur l'atlas ambre `plastic_machines.png` (+ `plastic_drum`, `plastic_liquid`, `plastic_furnace_glow` animées).
+| Machine | Slots | FE / tickRate / durée | Éléments |
+|---|---|---|---|
+| Extracteur à eau chaude (`hot_water_extractor`) | 0 sable bitumineux → 1 bitume + 2 sable | 20 par pas / 2 / ~10 s | `Hotwaterextractor`, `Hotwaterextractorgui` (`rc_m_plextract`), `Hotwaterextractortick`, `Hotwaterextractorprogress`, propriété `extracting` |
+| Colonne de distillation (`distillation_column`) | 0 bitume → 1 naphta + 2 résidu lourd | 40 / 3 / ~15 s | `Distillationcolumn`, `Distillationcolumngui` (`rc_m_pldistill`), `…tick`, `…progress`, propriété `distilling` |
+| Vapocraqueur (`steam_cracker`) | 0 naphta + 1 fiole d'eau → 2 éthylène | 80 / 2 / ~10 s | `Steamcracker`, `Steamcrackergui` (`rc_m_plcrack`), `…tick`, `…progress`, propriété `cracking` |
+| Réacteur de polymérisation (`polymerization_reactor`) | 0 éthylène + 1 catalyseur → 2 granulés ×4 | 30 / 3 / ~15 s | `Polymerizationreactor`, `Polymerizationreactorgui` (`rc_m_plpoly`), `…tick`, `…progress`, propriété `polymerizing` |
+
 ## Machines polonium (2026-12-13, ticket UM-7)
 Modèles provisoires = copies des machines thorium sur l'atlas violet `polonium_machines.png` (+ `polonium_drum`, `polonium_liquid`, `polonium_furnace_glow` animées). Procédures générées sur le modèle de `Rcencaptick` : entrées présentes + sorties libres (vide ou même objet, ≤ 63) → +1 sur la propriété à chaque appel, à 100 : consomme, produit, remet à 0 ; sinon remise à 0. Les machines FE retirent leur FE à chaque pas et ont `Crusherblockadded` (câbles) ; barre FE `Rcreppower`.
 | Machine | Slots | FE / tickRate / durée | Éléments |
