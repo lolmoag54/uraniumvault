@@ -37,6 +37,9 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 
 ## Historique (plus récent en haut)
 
+### 2026-12-17 (15 h 45) : lignes visibles au dézoom
+- Les liens disparaissaient par morceaux en vue dézoomée (trait de 1 unité < 1 pixel). `lw(th) = max(th, ceil(th / zoom))` pour les liens, ombres, talons et cadres de talons ; `arrowHead(..., k)` agrandit la flèche (k ≤ 3). Testé en jeu, synchronisé.
+
 ### 2026-12-17 : espacement et autocraft
 - Demande de Frivolus : lignes qui se touchent presque, nœuds trop proches. Plastics et Polonium remis en page (rangées paires, espacement 2 ; armures/outils en colonnes séparées ; plus de parent et enfant dans la même colonne).
 - Nouveau rendu des liens entre systèmes (`farLink` : système différent et saut de plus de 2 colonnes, retour en arrière ou plus de 4 rangées d'écart) : **talon** court (`drawStub`, 20 px, flèche, mini-icône du parent dans un cadre 14×14, décalé de 13 px s'il y en a plusieurs) au lieu d'une longue ligne qui traverse l'arbre ; la ligne complète revient quand le lien est sur le chemin sélectionné.
