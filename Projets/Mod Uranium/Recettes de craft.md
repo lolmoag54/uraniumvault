@@ -59,6 +59,13 @@ Source : `data/uranium/recipe/*.json` (37 fichiers) et éléments de type recett
 | Seau d'acide sulfurique | seau d'eau + 2 poudre à canon (sans forme) |
 - Outils et armure en uranium **réparés** : la pioche et les 4 pièces d'armure utilisaient `UraniumIngot` (élément supprimé) ; ils utilisent maintenant l'**uranium isolé**, comme l'épée, la hache, la pelle et la houe.
 
+## Autocraft du stockage (ajoutés le 2026-12-17)
+| Résultat | Recette | Élément |
+|---|---|---|
+| Motif vierge ×2 | redstone aux coins, feuilles de plastique sur les côtés, quartz au centre | `BlankPatternRecipe` |
+| Encodeur de motifs | acier aux coins, établi en haut, feuilles de plastique, processeur au centre, câble de stockage en bas | `PatternEncoderRecipe` |
+| Assembleur | acier aux coins, verre en haut, processeurs à gauche/droite, établi au centre, câble de stockage en bas | `CraftingAssemblerRecipe` |
+
 ## Plastique (ajoutés le 2026-12-14, ticket UM-8)
 | Résultat | Recette | Élément |
 |---|---|---|

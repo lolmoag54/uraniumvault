@@ -37,6 +37,12 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 
 ## Historique (plus récent en haut)
 
+### 2026-12-17 : espacement et autocraft
+- Demande de Frivolus : lignes qui se touchent presque, nœuds trop proches. Plastics et Polonium remis en page (rangées paires, espacement 2 ; armures/outils en colonnes séparées ; plus de parent et enfant dans la même colonne).
+- Nouveau rendu des liens entre systèmes (`farLink` : système différent et saut de plus de 2 colonnes, retour en arrière ou plus de 4 rangées d'écart) : **talon** court (`drawStub`, 20 px, flèche, mini-icône du parent dans un cadre 14×14, décalé de 13 px s'il y en a plusieurs) au lieu d'une longue ligne qui traverse l'arbre ; la ligne complète revient quand le lien est sur le chemin sélectionné.
+- Nœuds bonus Radium `st_pattern` (13,6), `st_encoder` (14,6), `st_assembler` (14,7) ; `RECIPE_FILES` + `blank_pattern_recipe`, `pattern_encoder_recipe`, `crafting_assembler_recipe`.
+- Build réussi, vu en jeu (talons OK, Plutonium bien espacé), synchronisé.
+
 ### 2026-12-14 : système Plastics (UM-8)
 - `SYS_PLASTICS` (palier 4, ambre) entre Uranium et Radium ; paliers Radium 5, Polonium 6, Plutonium 7 ; `off()` Plastics 28, Radium 39, Polonium 54, Plutonium 55 ; `BG_BLOCKS` + `smooth_basalt` en 4ᵉ position.
 - 19 nœuds (`pl_*`, `hz_*`, asphalte et bloc en bonus), `gate_uranium` ouvre Plastics, racines Radium (`pitch`, `portal`) sur `pl_sheet`.

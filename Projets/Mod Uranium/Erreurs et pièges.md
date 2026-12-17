@@ -124,6 +124,14 @@ Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle p
 - Pour tester les effets en jeu il faut le mode **survie** (`/gamemode survival`) ; la protection se teste avec `/item replace entity @s armor.head with …`.
 - Une fenêtre Root ou MCreator peut s'ouvrir sur l'autre écran : `computer_switch_display` avant de conclure qu'elle est fermée ; les clics sur la barre des tâches demandent l'autorisation « File Explorer ».
 
+## 19. Autocraft et succès (2026-12-17)
+- Recettes vanilla depuis le code en 26.1 : `level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, CraftingInput.of(3, 3, liste), level)` → `Optional<RecipeHolder<CraftingRecipe>>` ; `recipe.assemble(input)` (plus d'argument registries) ; `getRemainingItems(input)` pour les seaux vides. Un objet « modèle » sérialisable = `ItemStackTemplate` (`fromNonEmptyStack`, `create()`, `CODEC`).
+- `EditBox.setFilter` n'existe plus en 26.1 : filtrer la valeur à la lecture.
+- Un nouveau `DataComponentType` du code perso se donne en commande : `/item replace block x y z container.0 with uranium:encoded_pattern[uranium:crafting_pattern={inputs:[{slot:0,item:{id:"minecraft:oak_log"}}],output:{id:"minecraft:oak_planks",count:4}}]` : pratique pour tester sans GUI.
+- Pour tester un réseau sans GUI : bus de stockage (`[facing=north]` vise le bloc au **sud**) sur un coffre rempli par `/item replace`, énergie par `/data merge block … {energyStorage:{energy:100000}}`.
+- Les succès MCreator s'affichent dans l'ordre de leurs **parents** : quand on ajoute un palier au milieu (Plastique), repointer le premier succès du palier suivant, sinon il pend sur l'ancien parent et la branche paraît dans le désordre.
+- Écran des succès : le 2ᵉ onglet (lingot vert) est « Welcome to radiocraftica ». Écran de l'arbre : touche **K**.
+
 ## Liste de contrôle avant de rendre la main à Paul
 1. MCreator fermé ? sauvegarde du registre faite ?
 2. Chaque GUI / procédure / objet créé est dans `mod_elements` ?

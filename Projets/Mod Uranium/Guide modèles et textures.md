@@ -55,10 +55,10 @@ Les 10 blocs, le câble (14 blocs) et les 12 objets du stockage sont de **vrais 
 **Ce qu'on peut changer librement dans MCreator** : nom affiché, texture, modèle (onglet Ressources → Modèles 3D), dureté, résistance, son, lumière, outil de minage, onglet créatif, taille de pile des objets, butin, capacité/débit d'énergie du contrôleur.
 
 **À ne pas changer** (sinon le code ne retrouve plus le bloc ou casse son comportement) :
-- le **nom de registre** de chaque élément (`storage_controller`, `storage_drive`, `storage_terminal`, `import_bus`, `export_bus`, `storage_bus`, `cell_workbench`, `io_port`, `wireless_access_point`, `storage_cable` + `storage_cable_<forme>`, `item_cell_1k`… `network_tool`) ;
+- le **nom de registre** de chaque élément (`storage_controller`, `storage_drive`, `storage_terminal`, `import_bus`, `export_bus`, `storage_bus`, `cell_workbench`, `io_port`, `wireless_access_point`, `pattern_encoder`, `crafting_assembler`, `storage_cable` + `storage_cable_<forme>`, `item_cell_1k`… `network_tool`, `blank_pattern`, `encoded_pattern`) ;
 - la **rotation** : lecteur et terminal « Y (S/W/N/E) », bus « D/U/N/S/W/E depuis la face du bloc », formes du câble « D/U/N/S/W/E » ;
 - la propriété logique **`active`** du contrôleur (le code l'allume/éteint ; l'état `active=true` utilise le mapping `on` du modèle) ;
-- l'**inventaire** : lecteur 10 cases, établi 1, IO port 2 (case 0 = entrée, 1 = sortie), point d'accès 4 (cartes de portée), contrôleur et bus 1 (cachée) ; pas de GUI MCreator ni de procédure à brancher (les interfaces sont celles du code).
+- l'**inventaire** : lecteur 10 cases, établi 1, IO port 2 (case 0 = entrée, 1 = sortie), encodeur de motifs 2 (case 0 = motif vierge, 1 = motif encodé), assembleur 9 (motifs encodés), point d'accès 4 (cartes de portée), contrôleur et bus 1 (cachée) ; pas de GUI MCreator ni de procédure à brancher (les interfaces sont celles du code).
 
 | Modèle (`models/…json`) | Élément | Clés de texture |
 |---|---|---|
@@ -70,6 +70,10 @@ Les 10 blocs, le câble (14 blocs) et les 12 objets du stockage sont de **vrais 
 | `cell_workbench` | établi de cellules | `0` = côté, `1` = dessus, `2` = `storage_casing` |
 | `io_port` | IO port | `0` = côté, `1` = dessus/dessous |
 | `wireless_access_point` | point d'accès sans fil | `0` = socle, `1` = antenne |
+| `pattern_encoder` (2026-12-17) | encodeur de motifs (copie de `cell_workbench`, provisoire) | `0` = `pattern_encoder` |
+| `crafting_assembler` (2026-12-17) | assembleur (copie de `storage_drive`, provisoire) | `0` = `storage_casing`, `1` = `crafting_assembler` |
+
+Objets `blank_pattern` / `encoded_pattern` : textures 16×16 provisoires (carte de portée recolorée gris / bleu).
 
 **Formes du câble** : lettres = bras du modèle vu avec `facing=north` (n nord, s sud, e est, w ouest, u haut, d bas) : `s`, `ns`, `ed`, `wu`, `ned`, `sew`, `swu`, `sud`, `nseu`, `nswd`, `ewud`, `sewud`, `nsewud`. Avec les 6 orientations, ces 13 formes + le câble seul couvrent les 64 cas de voisins (calcul fait, le câble FE en utilise 17 parce que certaines font doublon). Le code (`updateCable`) choisit la forme et l'orientation à chaque bloc posé/cassé à côté. Garder les bras aux mêmes endroits si on retouche un modèle de forme.
 

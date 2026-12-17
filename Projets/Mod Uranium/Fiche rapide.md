@@ -17,7 +17,7 @@ Point d'entrée à lire en premier pour toute question sur le mod. Retour : [[Mo
 | Recette de craft (grille), alambic, forge | [[Recettes de craft]] |
 | Réacteur : chaleur, vapeur, SCRAM, explosion | [[Réacteur]] |
 | Câbles, solaire, éolienne, batterie, FE | [[Énergie]] |
-| Stockage en réseau (contrôleur, cellules, terminal, bus, sans fil) | [[Systèmes techniques]] § Stockage |
+| Stockage en réseau (contrôleur, cellules, terminal, bus, sans fil, **autocraft**) | [[Systèmes techniques]] § Stockage |
 | Polonium (bismuth, irradiation, dissolveur, dépôt, sublimation) | [[Systèmes techniques]] § Polonium |
 | Plastique (pétrole), radiation, combinaison, compteur Geiger | [[Systèmes techniques]] § Plastique et radiation |
 | Tuyaux, eau, refroidissement | [[Fluides et tuyaux]] |
