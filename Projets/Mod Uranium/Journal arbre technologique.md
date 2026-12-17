@@ -37,6 +37,9 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 
 ## Historique (plus récent en haut)
 
+### 2026-12-17 (soir) : guides du stockage
+- Retour de Paul : « les crafts des nouveaux trucs et comment ils fonctionnent ne sont pas affichés ». Les recettes étaient bien indexées (HOW TO GET visible une fois le nœud débloqué) ; il manquait le **How it works**. Ajout de 11 nœuds `st_*` dans `PonderScreen.MACHINES` et de 7 scènes (`stNetworkScene`, `stTerminalScene`, `stBusScene`, `stWorkbenchScene`, `stWirelessScene`, `stEncoderScene`, `stAssemblerScene`) : blocs en 3D + explications, sans étape GUI (pas de texture). Description de `st_terminal` : mention de la table de craft. Testé (encodeur), synchronisé.
+
 ### 2026-12-17 (15 h 45) : lignes visibles au dézoom
 - Les liens disparaissaient par morceaux en vue dézoomée (trait de 1 unité < 1 pixel). `lw(th) = max(th, ceil(th / zoom))` pour les liens, ombres, talons et cadres de talons ; `arrowHead(..., k)` agrandit la flèche (k ≤ 3). Testé en jeu, synchronisé.
 

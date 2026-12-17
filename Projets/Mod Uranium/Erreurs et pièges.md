@@ -130,6 +130,11 @@ Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle p
 - Un nouveau `DataComponentType` du code perso se donne en commande : `/item replace block x y z container.0 with uranium:encoded_pattern[uranium:crafting_pattern={inputs:[{slot:0,item:{id:"minecraft:oak_log"}}],output:{id:"minecraft:oak_planks",count:4}}]` : pratique pour tester sans GUI.
 - Pour tester un réseau sans GUI : bus de stockage (`[facing=north]` vise le bloc au **sud**) sur un coffre rempli par `/item replace`, énergie par `/data merge block … {energyStorage:{energy:100000}}`.
 - Les succès MCreator s'affichent dans l'ordre de leurs **parents** : quand on ajoute un palier au milieu (Plastique), repointer le premier succès du palier suivant, sinon il pend sur l'ancien parent et la branche paraît dans le désordre.
+- Ne jamais appeler une méthode statique `notify(...)` (ni `wait`) : dans une classe, l'appel résout vers `Object.notify()` → « required: no arguments ». Nom choisi : `tellPlayer`.
+- Un `AbstractContainerScreen` jette l'objet tenu quand on clique **hors de `imageWidth × imageHeight`** : tout bouton ou panneau doit être dans le cadre (l'ancien panneau du terminal dépassait).
+- Recettes d'établi côté serveur en 26.1 : `level.getServer().getRecipeManager().getRecipes()` ; le résultat sans entrée se lit via `recipe.display()` → `SlotDisplay.ItemStackSlotDisplay` / `ItemSlotDisplay` ; disposition : `ShapedRecipe.getWidth/getHeight/getIngredients()`, `ShapelessRecipe` → `placementInfo().ingredients()`. Le client n'a pas les recettes : les envoyer (paquet).
+- Messages au joueur sans chat : `ServerPlayer.sendOverlayMessage(Component)` (barre d'action).
+- Le clic droit automatisé ouvre bien les GUI en jeu (viser le bloc avec `/tp @s x y z yaw pitch`, puis clic droit au centre) : les interfaces peuvent être testées.
 - Traits dessinés dans un `pose` mis à l'échelle (arbre zoomable) : une épaisseur fixe de 1 passe sous le pixel quand on dézoome et le trait disparaît par endroits ; calculer l'épaisseur avec le zoom (`ceil(1 / zoom)`).
 - Écran des succès : le 2ᵉ onglet (lingot vert) est « Welcome to radiocraftica ». Écran de l'arbre : touche **K**.
 

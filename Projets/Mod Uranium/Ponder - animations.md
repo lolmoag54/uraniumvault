@@ -6,6 +6,10 @@ tags: [projet, mod-uranium, ponder, ui, rendu-3d, handoff]
 
 Retour : [[Mod Uranium]] · [[Arbre technologique]] · [[Journal]] · [[Erreurs et pièges]]
 
+## 0ter. Stockage (2026-12-17, Claude, retour de Paul)
+- Les blocs du stockage (`st_controller`, `st_cable`, `st_drive`, `st_cell`, `st_terminal`, `st_bus`, `st_workbench`, `st_wireless`, `st_pattern`, `st_encoder`, `st_assembler`) ont un guide, alors qu'ils n'ont pas de texture de GUI : leurs scènes n'ont que des étapes 3D (`put`, `flow`, `powered`) et du texte, pas d'étape `gui(...)`. Méthodes `st*Scene()` juste avant `crusherScene()`.
+- Les clés de `put`/`flow` peuvent être un id de nœud (`st_drive`) ou un id d'objet (`item_cell_1k`, `minecraft:chest`).
+
 ## 0bis. Version 5 (2026-12-09, Claude, ticket UM-2) — À LIRE EN PREMIER
 Demande de Frivolus : « refais bien les animations, fais attention au placage et aux dimensions en fonction de la taille de la fenêtre ». **Compilé et testé en jeu** (broyeur à thorium).
 - **Mise en page** (`extractRenderState`) : `sideText = width >= 520 || (width >= 330 && width > height × 1,3)`. Colonne de texte à droite (`txtW` = 30 % de la largeur, 150–230) ou bandeau en bas (`capH`). La scène 3D est cadrée dans la zone restante (`areaX0..areaY1`), la bulle ne la recouvre plus.
