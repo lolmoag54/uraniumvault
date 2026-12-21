@@ -22,6 +22,7 @@ Point d'entrée à lire en premier pour toute question sur le mod. Retour : [[Mo
 | Plastique (pétrole), radiation, combinaison, compteur Geiger | [[Systèmes techniques]] § Plastique et radiation |
 | Tuyaux, eau, refroidissement | [[Fluides et tuyaux]] |
 | Dimension, biome, mobs, minerais | [[Monde et créatures]] |
+| **Boss** (Vaelkor, Lien Thorium-Uranium) : attaques, invocation, équilibrage | [[Monde et créatures]] § Boss |
 | Modèles 3D, style, demandes de textures | [[Modèles Blockbench]] |
 | Comment faire un modèle ou une texture (règles de Paul, conventions) | [[Guide modèles et textures]] |
 | Modifier un bloc ou un objet du stockage (propriétés, modèle, ce qu'il ne faut pas toucher) | [[Guide modèles et textures]] § « Stockage (UM-5) » |
@@ -34,7 +35,7 @@ Point d'entrée à lire en premier pour toute question sur le mod. Retour : [[Mo
 | Vue d'ensemble visuelle des chaînes | [[Chaîne nucléaire.canvas]] |
 
 ## Consignes de travail (Frivolus)
-- Demande qui arrive après plusieurs jours : **récupérer d'abord les changements distants dans MCreator** (Espace de travail à distance) avant de toucher à quoi que ce soit : l'équipe a pu changer des modèles.
+- Demande qui arrive après plusieurs jours : **récupérer d'abord les changements distants dans MCreator** (Espace de travail à distance), attendre la fin (30 s ou plus), puis relire les fichiers avant de toucher à quoi que ce soit : l'équipe a pu changer des modèles.
 - MCreator fermé (ou projet fermé) avant d'écrire dans le registre ou les éléments ; après un build réussi : flèche verte (synchronisation).
 - Après chaque mise à jour du vault : dans Obsidian, **Ctrl+P → « GitHub Sync: Sync with Remote »**.
 - Relire le vault dès qu'il faut une information (cahier des charges des blocs, style des modèles et textures : [[Guide modèles et textures]], [[Modèles Blockbench]], [[Textures]]) au lieu de deviner.
@@ -82,7 +83,7 @@ minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafl
 - Recettes des outils et armures en uranium : cassées (ingrédient `deleted_mod_element`)
 - Arbre technologique : le nœud `pitch_ore` pointe par défaut sur `rawradiumore` (l'ancien `penchblendeore` n'existe plus) ; le système Radium ne peut pas être terminé en survie tant que la capsule vide n'est pas obtenable (voir [[Arbre technologique]])
 - Butins des mobs (2026-12-08, compilés, non testés en jeu) : poisson-chat → morue ×1–2 + déchets de fission ×1 (30 %) ; cerf → cristal radiférent ×1–2 (50 %) ; boss → uranium enrichi ×4, lâché 3 s après sa mort (sinon `Thoriumbossmort` l'efface)
-- Boss Thorium (`thoriumboss`) : 10 PV, pas de spawn naturel (œuf créatif seulement), butin différé de 3 s, mort scénarisée (120 ticks puis explosion) ; nœud bonus de l'arbre, non bloquant, crédité au joueur le plus proche dans 40 blocs lors de l'auto-destruction
+- Boss (2026-12-22) : **Vaelkor** (800 PV, sceau `meltdown_sigil`) garde la fin du système Uranium à la place du poisson-chat ; **Lien Thorium-Uranium** (400 PV, balise `fusion_beacon`) reste un bonus. Combat dans `UraniumBosses` ; à équilibrer par l'équipe et à tester en multijoueur
 - Concasseur : 10 000 FE retirés par tick de broyage (probable valeur de test, à confirmer)
 - Valeur exacte de l'évent « fermé » du réacteur : à vérifier
 - Presse hydraulique et générateur à charbon : pas d'élément correspondant dans le workspace

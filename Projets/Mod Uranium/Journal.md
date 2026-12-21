@@ -8,6 +8,14 @@ Retour : [[Mod Uranium]] · [[Fiche rapide]]
 
 Historique des mises à jour du vault, plus récent en haut. Claude ajoute une ligne à chaque demande sur le mod.
 
+## 2026-12-22
+- Demande de Paul via Frivolus : « Un boss avec des attaques stylées, pour la transition de l'uranium par exemple (…) un peu comme un boss d'Elden Ring », puis « améliore le boss Thorium aussi si tu veux ».
+  - **Vaelkor, the Meltdown Knight** : nouveau boss, garde la fin du système Uranium à la place du poisson-chat muté. Modèle, textures, 17 animations, 8 attaques et un pas rapide, 2 phases, posture, mort mise en scène, épée de récompense (clic droit : vague de corium).
+  - **Lien Thorium-Uranium** : 10 → 400 PV, 5 attaques (3 avec les animations de Paul qui ne servaient pas encore), phase 2, balise d'invocation. Modèle et animations de Paul gardés.
+  - 34 éléments ajoutés, 3 succès (« Something Is Answering », « Bad Idea », « Meltdown Contained »), nœuds de l'arbre et almanach. Sauvegarde du registre : `uranium.mcreator.bak_boss`. Détail : [[Monde et créatures]] § Boss.
+  - Construit et testé en jeu en solo ; pas testé en multijoueur.
+- **Réparation** : l'envoi de la Façonneuse avait remis d'anciennes versions du stockage et de l'arbre. La table de craft du terminal, les interfaces corrigées et les guides du stockage (2026-12-17) sont remis, la Façonneuse est gardée. `Thoriumgrindercraft` (registre sans définition) retiré par MCreator. Voir [[Erreurs et pièges]] § Boss et travail à plusieurs.
+
 ## 2026-12-17
 - Demande de Frivolus (sans ticket Root) : **autocraft pour le stockage**, **branche des succès** remise en ordre (« juste une ligne dans le mauvais ordre »), **arbre techno** aéré (« lignes qui se touchent presque, trop proche »). Avant : récupération des changements distants (Teleporteur, TeleporteurSystem, Shaper de l'équipe ; la première extraction refusait à cause du registre et des fichiers init régénérés en local → *Synchronisation des changements locaux*, 0/0).
   - **Autocraft** (façon AE2, recettes d'établi seulement) : 2 blocs + 2 objets en éléments MCreator (dossier `computing/stockage/blocs` et `/objets`, onglet Storage) : **encodeur de motifs** `PatternEncoder` (`pattern_encoder`, inventaire 2 : case 0 motif vierge, 1 motif encodé), **assembleur** `CraftingAssembler` (`crafting_assembler`, 9 cases, seulement des motifs encodés, 1 par case), **motif vierge** `BlankPattern` (pile 64) et **motif encodé** `EncodedPattern` (pile 1, données `uranium:crafting_pattern`). Recettes `BlankPatternRecipe` (×2), `PatternEncoderRecipe`, `CraftingAssemblerRecipe`.

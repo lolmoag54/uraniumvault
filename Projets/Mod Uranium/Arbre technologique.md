@@ -35,7 +35,7 @@ Voir aussi : [[Chaîne uranium]] · [[Machines]] · [[Monde et créatures]]
 | # | Système | Couleur | Icône | Décalage | Nœuds | Contenu |
 |---|---|---|---|---|---|---|
 | 1 | Metals | gris acier `0xFF9AA4B0` | `steel` | 0 | 8 | départ auto, acier, plomb (minerai → lingot → pépite/bloc/table), marteau |
-| 2 | Thorium | bleu `0xFF4DA3FF` | `thoriumboss_spawn_egg` | 5 | 15 + 2 bonus | minerai (Overworld), broyeur, cuve de lixiviation, séchoir, four métallurgique, lingot, bloc, armure ; monazite et boss en bonus |
+| 2 | Thorium | bleu `0xFF4DA3FF` | `thoriumboss_spawn_egg` | 5 | 15 + 3 bonus | minerai (Overworld), broyeur, cuve de lixiviation, séchoir, four métallurgique, lingot, bloc, armure ; monazite et boss en bonus |
 | 3 | Uranium | vert vif `0xFF7BE83A` | `enricheduranium` | 15 | 47 | minerais, concasseur, énergie, fioles, centrifugeuse, réacteur, outils et armures |
 | 4 | Plastics (2026-12-14) | ambre `0xFFE8B04A` | `plasticsheet` | 28 | 17 + 2 bonus | sable bitumineux, extracteur, distillation, vapocraqueur, polymérisation, feuille, combinaison, Geiger ; asphalte et bloc de plastique en bonus |
 | 5 | Radium | vert menthe `0xFF47E5A6` | `radiferouscrystal` | 39 | 22 | pitchblende, séparateur, CIPU, cristalliseur, capsules, XRF, portail |
@@ -64,8 +64,8 @@ Les colonnes des nœuds sont **locales à chaque système** ; `off()` ajoute le 
 | Passage | Nœud-gate | Parents requis | Condition |
 |---|---|---|---|
 | Metals → Uranium | aucun (Thorium sans nœud obligatoire) | `hammer` termine Metals | terminer les 8 nœuds Metals |
-| Thorium (bonus) | `thorium_boss` | aucun | tuer le boss `thoriumboss` (optionnel, ne débloque rien) |
-| Uranium → Radium | `gate_uranium` | `spent` | tuer le poisson-chat muté (`poissonchatte`) |
+| Thorium (bonus) | `thorium_boss` | `fusion_beacon` (bonus) | tuer le boss `thoriumboss` (optionnel, ne débloque rien) |
+| Uranium → Plastics | `gate_uranium` | `meltdown_sigil` (bonus, parent `spent`) | tuer **Vaelkor** (`vaelkor`) ; poisson-chat muté avant le 2026-12-22. Id du nœud inchangé : les joueurs qui l'avaient le gardent |
 | Radium → Plutonium | `gate_radium` | `pitch_ore` | tuer le cerf cristallin (`crystalstag`) |
 | Plutonium → fin | — | — | terminer les 12 nœuds |
 
@@ -149,10 +149,11 @@ Colonnes locales 0–9 (décalage 5). Aucune machine thorium n'utilise d'énergi
 | `th_furnace` | `metallurgicalfurnace` | 7, 4 | `th_oxide` |
 | `th_ingot` | `thoriumingot` | 8, 4 | `th_furnace` |
 | `th_block`, `ta_helmet`, `ta_chestplate`, `ta_leggings`, `ta_boots` | bloc et armure | 9, 3 / 9, 5–8 | `th_ingot` |
-| `thorium_boss` (bonus) | `thoriumboss_spawn_egg` | 8, 1 | `th_ingot` |
+| `fusion_beacon` (bonus) | `fusion_beacon` | 8, 2 | `th_ingot` |
+| `thorium_boss` (bonus) | `thoriumboss_spawn_egg` | 8, 1 | `fusion_beacon` |
 - Helper `bonus(...)` : nœud bonus sans combat (se débloque par l'inventaire, ne compte pas pour finir le système). Étiquette « BONUS » (« BOSS » seulement pour les nœuds de chasse).
 - Tous les nœuds obligatoires de Thorium doivent être découverts pour ouvrir Uranium (`systemDone`).
-- Le boss reste bonus (pas de spawn survie) : la mort scénarisée crédite toujours le joueur le plus proche dans 40 blocs.
+- Le boss reste bonus. Depuis le 2026-12-22, `GameBus.onKill` crédite **tous les joueurs dans 48 blocs** quand un boss (`thoriumboss`, `vaelkor`) meurt.
 
 ### Uranium — 47 nœuds
 **Racines** (parent `hammer`) : `raw`, `raw_deep`, `fluorite`, `fluorite_deep`, `zicron_ore`, `solar`, `sulfuric`, `empty_vial`.
@@ -164,7 +165,8 @@ Colonnes locales 0–9 (décalage 5). Aucune machine thorium n'utilise d'énergi
 - **Enrichissement** : `hexa` + `cable` → `centrifuge` → `enriched` (20 %/cycle) et `depleted` (1/cycle).
 - **Réacteur** : `enriched` + `hammer` → `pellet` ; `pellet` + `zicronium` → `fuelrod` ; `fuelrod` + `concrete` → `reactor` → `spent` → `gate_uranium`.
 - **Équipement** : 5 outils (`u_pickaxe`, `u_axe`, `u_sword`, `u_shovel`, `u_hoe`) et 4 pièces d'armure uranium (`ua_*`), parents `depleted` ; `insulated` (parent `enriched`) → 4 pièces d'armure isolée (`ia_*`).
-- Fin : `gate_uranium` (tuer le poisson-chat muté) ouvre **Plastics** depuis le 2026-12-14 (avant : Radium).
+- Bonus (2026-12-22) : `meltdown_sigil` (11, 13) et `vaelkor_sword` (12, 9).
+- Fin : `gate_uranium` (tuer Vaelkor ; poisson-chat avant le 2026-12-22) ouvre **Plastics** depuis le 2026-12-14 (avant : Radium).
 
 ### Plastics — 17 nœuds + 2 bonus (2026-12-14, ticket UM-8)
 - Colonnes locales 0–10, rangées 8–14. `pl_oilsand` (parent `gate_uranium`) → `pl_extractor` (+ `cable`) → `pl_bitumen` → `pl_column` → `pl_naphtha` et `pl_residue` (→ `pl_asphalt` bonus) ; `pl_naphtha` + `water_vial` → `pl_cracker` → `pl_ethylene` → `pl_catalyst` ; `pl_ethylene` + `pl_catalyst` → `pl_reactor` → `pl_pellets` → `pl_sheet` → `pl_block` (bonus), `hz_helmet/chestplate/leggings/boots`, `pl_geiger` (+ `processor`).
@@ -233,7 +235,7 @@ Détail des slots et des GUI : [[Recettes des machines]] ; recettes de craft : [
 
 ## Almanach des mobs
 - Touche **M** depuis l'arbre (ou clic sur **Mobs** dans l'en-tête).
-- Trois mobs : poisson-chat muté (`poissonchatte`, aquatique), cerf cristallin (`crystalstag`, montable et attiré par le minerai de radium brut) et boss Lien Thorium-Uranium (`thoriumboss`, nœud bonus Thorium).
+- Quatre mobs (Vaelkor ajouté le 2026-12-22, badge BOSS) : poisson-chat muté (`poissonchatte`, aquatique), cerf cristallin (`crystalstag`, montable et attiré par le minerai de radium brut) et boss Lien Thorium-Uranium (`thoriumboss`, nœud bonus Thorium).
 - Fiche détaillée : **portrait 3D holographique** du mob (entité cliente mise en cache, créée via `EntityType.create`, rendue avec `InventoryScreen.renderEntityInInventoryFollowsAngle`), dans une vitrine simple (cadre + sol), avec une rotation douce qui suit la souris. Le boss garde un badge **BOSS** et une couleur or.
 - Affiche nom, id, info et section **DROPS**. Chaque butin a une pastille colorée selon la chance (vert ≥ 100 %, or ≥ 30 %, rouge sinon), une barre de chance et un lien vers l'arbre. Butins renseignés le 2026-12-08 (choix de Frivolus) :
   - Poisson-chat muté : morue ×1–2 (100 %), déchets de fission `fissionwaste` ×1 (30 %)
@@ -274,7 +276,7 @@ Classe `PonderScreen` dans `UraniumTechTree.java` (avant `Draw`). Bouton **How i
 - **Nom** : le nœud `rdiderous_capsule` s'appelle « Radiferous capsule » dans l'arbre ; l'objet s'appelle encore « Rdiderous capsule » en jeu (nom d'affichage de Paul, voir [[Erreurs et pièges]] §7).
 - **`pitch_ore`** : pointé sur `rawradiumore` par défaut ; à confirmer avec Paul si le futur minerai de radium aura un autre nom.
 - **Almanach** : butins renseignés le 2026-12-08 ; garder `drop(...)`, les tables `loot_table/entities/` et `bossLoot` synchronisés. Compilé avec succès, pas encore testé en jeu.
-- **Boss Thorium** : `thoriumboss` a 10 PV, pas de spawn naturel, pas de butin et une mort scénarisée (séquence de 120 ticks puis explosion) ; il reste un nœud bonus tant que le combat n'est pas finalisé.
+- **Boss** : combat, PV et invocation dans [[Monde et créatures]] § Boss (2026-12-22).
 - **Panneau de détail** : la section Plutonium est affichée pour tous les nœuds ; le libellé devient « NEXT IN PLUTONIUM » sur un nœud Plutonium.
 
 ## Lisibilité (2026-12-09, demande de Frivolus : « différence entre visibilité et compréhension »)
@@ -286,6 +288,7 @@ Classe `PonderScreen` dans `UraniumTechTree.java` (avant `Draw`). Bouton **How i
 - **Commande** : `/uranium unlockall <joueurs>` (tout découvert : toutes les machines s'ouvrent, tous les crafts marchent), `/uranium resetall <joueurs>` (remise à zéro). Opérateurs seulement (`Commands.LEVEL_GAMEMASTERS`), dans `TechTreeCommon.GameBus.onCommands`.
 
 ## Historique
+- **2026-12-22** : Vaelkor remplace le poisson-chat en fin d'Uranium, nœuds sceau, épée et balise, almanach à 4 mobs. **Fusion** : l'envoi de la Façonneuse par l'équipe avait été fait à partir d'une ancienne version et avait effacé les guides « How it works » du stockage ; ils sont remis, avec les recettes de la Façonneuse.
 - **2026-12-17 (soir)** : guides **How it works** pour le stockage et l'autocraft (contrôleur/câble/lecteur/cellules, terminal + table de craft, bus, atelier de cellules, sans fil, motifs/encodeur, assembleur). Détail : [[Journal arbre technologique]], [[Ponder - animations]].
 - **2026-12-17** : mise en page aérée de Plastics et Polonium ; liens longs entre systèmes affichés en **talons** (mini-icône du parent devant le nœud, la ligne entière seulement sur le chemin sélectionné) ; 3 nœuds bonus d'autocraft (`st_pattern`, `st_encoder`, `st_assembler`, sous le terminal de stockage). Détail : [[Journal arbre technologique]].
 - **2026-12-09 (nuit)** : passe lisibilité (voir section ci-dessus), commande unlockall/resetall, `RECIPE_FILES` complété avec les 15 recettes `craft_*`.

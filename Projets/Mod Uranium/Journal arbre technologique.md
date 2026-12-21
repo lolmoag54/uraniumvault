@@ -22,7 +22,7 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 | Nœuds | 90 = 89 obligatoires (Metals 8, Uranium 47, Radium 22, Plutonium 12) + boss Thorium bonus |
 | Touches | **K** arbre, **M** almanach (depuis l'arbre), **N** prochaine étape, **P** Ponder, **T** repli 2D du Ponder |
 | Verrouillage | crafts (table + grille 2×2) et clic droit machines tant que le nœud n'est pas découvert |
-| Chasses | `gate_uranium` = poisson-chat muté, `gate_radium` = cerf cristallin (attributions proposées par Claude, à confirmer) |
+| Chasses | `gate_uranium` = Vaelkor depuis le 2026-12-22 (avant : poisson-chat muté), `gate_radium` = cerf cristallin (attributions proposées par Claude, à confirmer) |
 | Compilation | `gradlew compileJava` réussi le 2026-12-05 pour l'écran ; Ponder v3 écrit le 2026-12-06 **non compilé, non testé** |
 | Test en jeu | **jamais fait** (écran, verrouillage, Ponder) |
 
@@ -33,9 +33,14 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 - Recettes introuvables qui bloquent Radium en survie : capsule vide, Encapsulating unit, analyseur XRF ; acier, silicium gravé et outil de gravure sans recette.
 - Almanach : aucun `drop(...)` pour les trois mobs.
 - Confirmer `pitch_ore` (pointe sur `rawradiumore`) et les attributions des chasses.
-- Boss Thorium : pas de spawn naturel ni de butin, reste un nœud bonus.
+- Boss : à tester en multijoueur (nœud crédité à tous les joueurs dans 48 blocs).
 
 ## Historique (plus récent en haut)
+
+### 2026-12-22 : boss Vaelkor et fusion avec la Façonneuse
+- `gate_uranium` = tuer Vaelkor (même id, progression gardée) ; nœuds bonus `meltdown_sigil` (11,13), `vaelkor_sword` (12,9), `fusion_beacon` (Thorium 8,2) ; almanach à 4 mobs ; `RECIPE_FILES` + les 2 recettes d'invocation ; boss crédités à tous les joueurs proches.
+- Le fichier envoyé avec la Façonneuse partait d'une version d'avant les guides du stockage : fusion des deux, rien de perdu (recettes de la Façonneuse et guides).
+- Construit et vu en jeu.
 
 ### 2026-12-17 (soir) : guides du stockage
 - Retour de Paul : « les crafts des nouveaux trucs et comment ils fonctionnent ne sont pas affichés ». Les recettes étaient bien indexées (HOW TO GET visible une fois le nœud débloqué) ; il manquait le **How it works**. Ajout de 11 nœuds `st_*` dans `PonderScreen.MACHINES` et de 7 scènes (`stNetworkScene`, `stTerminalScene`, `stBusScene`, `stWorkbenchScene`, `stWirelessScene`, `stEncoderScene`, `stAssemblerScene`) : blocs en 3D + explications, sans étape GUI (pas de texture). Description de `st_terminal` : mention de la table de craft. Testé (encodeur), synchronisé.

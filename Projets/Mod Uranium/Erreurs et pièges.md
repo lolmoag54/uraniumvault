@@ -153,3 +153,10 @@ Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle p
 - Minecraft patché : `Documents\mcreator\build\moddev\artifacts\minecraft-patched-26.1.2.95-sources.jar` ; NeoForge : `.gradle\caches\modules-2\files-2.1\net.neoforged\neoforge\26.1.2.95\...\neoforge-26.1.2.95-sources.jar`.
 - Avant d'utiliser une méthode du GUI/rendu 26.1, la chercher dans `ref` : l'API a beaucoup changé (`GuiGraphicsExtractor`, `extractRenderState`, `Identifier`, `MouseButtonEvent`, `KeyEvent`).
 - Claude n'a pas de shell dans les sessions Claude.ai : il ne peut pas compiler. Tout code livré sans compilation doit être signalé comme tel, et les risques listés (voir [[Ponder - animations]] §9).
+
+## Boss et travail à plusieurs (2026-12-22)
+- **Une version plus ancienne peut écraser un code verrouillé** : l'envoi de la Façonneuse a remis `UraniumStorage.java` et `UraniumTechTree.java` d'avant le 2026-12-17 (table de craft du terminal et guides du stockage perdus, remis le 2026-12-22). Règle : récupérer les changements **avant** de modifier ces fichiers, et fusionner au lieu de remplacer.
+- La récupération MCreator continue en arrière-plan après le clic (30 s ou plus, fenêtre figée) : attendre « Modifications synchronisées » puis relire les fichiers.
+- `Thoriumgrindercraft` était au registre sans fichier dans `elements/` : MCreator l'a retiré à la régénération. `ShaperLorsDeLaMiseAJourDuTick` l'appelait encore (ancien essai, la vraie logique est dans `ShaperLogic`) ; à supprimer ou refaire par l'équipe.
+- Modèle JSON d'objet : MCreator **retire le bloc `textures`** du fichier ; les textures passent par la table `.json.textures` et sont cherchées dans `textures/block/`.
+- Animation d'entité : la même animation ne repart que si sa condition repasse à faux au moins 2 ticks (`attack` = 0 entre deux attaques).

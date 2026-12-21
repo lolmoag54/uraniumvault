@@ -88,5 +88,8 @@ Choix de Frivolus : plastique tiré du **pétrole**, utilisé pour la **combinai
 - Visuels provisoires (recolorations) ; arbre : 17 nœuds obligatoires (dont la combinaison et le Geiger) + asphalte et bloc en bonus, voir [[Arbre technologique]].
 - Testé en jeu le 2026-12-14 (machines, Geiger, combinaison).
 
+## Boss — fait le 2026-12-22
+Vaelkor (fin du système Uranium) et Lien Thorium-Uranium (bonus Thorium) : moteur `UraniumBosses`, tout est dans [[Monde et créatures]] § Boss. À faire par l'équipe : test en multijoueur et équilibrage.
+
 ## Voir aussi
 [[Arbre technologique]] · [[Réacteur]] · [[Énergie]] · [[Fluides et tuyaux]] · [[Machines]] · [[Monde et créatures]] · [[Inventaire des éléments]]

@@ -93,6 +93,12 @@ Source : `data/uranium/recipe/*.json` (37 fichiers) et éléments de type recett
 | Cellule de dépôt | acier aux coins, cuivre haut/bas, verre gauche/droite, processeur au centre | `DepositioncellRecipe` |
 | Four de sublimation | acier aux coins, plomb, haut fourneau au centre, processeur en bas | `SublimationfurnaceRecipe` |
 
+## Invocation des boss (2026-12-22)
+| Résultat | Grille | Élément |
+|---|---|---|
+| Sceau de fusion (Vaelkor) | acier / barre usagée / acier — appauvri / enrichi / appauvri — acier / barre usagée / acier | `MeltdownSigilRecipe` |
+| Balise de fusion (boss Thorium) | lingot de thorium / bloc de redstone / lingot — diamant / bloc de thorium / diamant — lingot / pierre lumineuse / lingot | `FusionBeaconRecipe` |
+
 ## Alambic (brewing, 200 ticks)
 | Résultat | Fiole / base | Ingrédient |
 |---|---|---|
