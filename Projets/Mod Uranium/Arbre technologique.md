@@ -30,6 +30,8 @@ Voir aussi : [[Chaîne uranium]] · [[Machines]] · [[Monde et créatures]]
 | `TechTreeClient` | client : touche K, bouton d'inventaire, ouverture de l'écran |
 | `TechTreeScreen` | écran de l'arbre : zoom, filtres, recherche, panneau de détail, animations |
 | `AlmanacScreen` | almanach des mobs (touche M depuis l'arbre) |
+| `CraftScreen` | fiche de recette d'un objet : grille, quantités, matières premières, utilisations (touche C) |
+| `PonderScreen` | guides « How it works », voir [[Ponder - animations]] |
 
 ## Les 7 systèmes
 | # | Système | Couleur | Icône | Décalage | Nœuds | Contenu |
@@ -88,15 +90,17 @@ Côté serveur (`TechTreeCommon.GameBus`) :
 - **Animations (2026-12-08)** : à l'ouverture, l'en-tête descend, le pied de page monte, la légende/mini-carte/panneau glissent depuis les bords, l'arbre fait un léger zoom depuis le centre (0,93 → 1) et un balayage lumineux traverse l'écran (0,38 s). À la fermeture (Échap, K, E), tout se replie en 0,22 s avant de rendre la main au jeu ; les clics et touches sont ignorés pendant ce temps. Les icônes sont masquées sous 35 % d'ouverture (elles ne savent pas s'estomper).
 
 ### Commandes
+> **Depuis le 2026-12-22** : **F** recherche (Entrée ou clic = aller au nœud), **O** vue d'ensemble / vue lisible, **C** fiche de recette, **P** guide (ou fiche si le nœud n'a pas de guide), **Retour arrière** nœud précédent, **←/→** palier précédent / suivant. Statut : **Show: all / to do / done**. **Trace** s'appelle maintenant **Path**.
+
 | Action | Commande |
 |---|---|
 | Sélectionner un nœud | clic gauche |
 | Déplacer la vue | clic gauche + glisser |
 | Zoomer | molette (0,2× à 2,5×) ; le cadrage automatique ne descend plus sous 0,40× |
 | Défiler le panneau de détail | molette au-dessus du panneau |
-| Rechercher | clic sur le champ, taper (24 caractères max), Entrée/Échap pour quitter |
+| Rechercher | **F** ou clic sur le champ, taper ; ↑/↓ + Entrée ou clic sur un résultat ; Échap pour quitter |
 | Filtrer par catégorie | **Tab** (cycle), **0** (tout), **1–8** (catégorie) |
-| Filtrer par statut | bouton **All / Avail / Done** |
+| Filtrer par statut | bouton **Show: all / to do / done** |
 | Réinitialiser la vue | **R** |
 | Rejouer l'animation de construction | **B** (le bouton **Build again** a été retiré le 2026-12-08) |
 | Prochaine étape | **N** ou bouton **NEXT** de la mini-carte |
@@ -126,7 +130,8 @@ Côté serveur (`TechTreeCommon.GameBus`) :
 - Suppression des particules, étoiles, poussière, scanlines, balayage radar, halos, anneaux rotatifs et du compteur Geiger.
 
 ## Détail des systèmes
-### Metals — 8 nœuds
+### Metals — 8 nœuds + 1 bonus
+- **Bonus `shaper`** (2026-12-22) : la Façonneuse, parent `steel`. Recette à l'établi : 4 plaques d'acier, 1 engrenage, 2 moteurs, 1 établi, 1 boîtier. Premier courant : charbon à la main.
 - `start` (Welcome, auto, icône uranium enrichi) → `leadore` et `steel`.
 - `leadore` → `lead` → `nugget`, `lead_block`, `lead_table`.
 - `steel` + `lead` → `hammer` (fin du système).

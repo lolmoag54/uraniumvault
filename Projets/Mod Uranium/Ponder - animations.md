@@ -6,11 +6,19 @@ tags: [projet, mod-uranium, ponder, ui, rendu-3d, handoff]
 
 Retour : [[Mod Uranium]] · [[Arbre technologique]] · [[Journal]] · [[Erreurs et pièges]]
 
+## 0quater. Version 6 (2026-12-22, Claude, demande de Frivolus) — À LIRE EN PREMIER
+- **Cadrage par étape** : `ext[k]` = emprise de la scène à l'étape k ; la caméra et la plateforme suivent en douceur. La hauteur est mesurée en haut et en bas selon l'angle, la scène remplit la zone.
+- **Fin de guide** : `Scene.to("machine_suivante", "objet", n)` pose la machine suivante et y envoie l'objet (avant, il partait dans le vide). À utiliser pour toute nouvelle machine.
+- Les objets (`flow`) ne circulent que pendant leur étape. Utiliser `minecraft:barrel` et pas `minecraft:chest` : le coffre n'a pas de modèle de bloc, il est invisible.
+- **Interface** : `GuiSpec.view(x0, y0, x1, y1)` = partie montrée de la texture (réglée toute seule pour les GUI 176×166 avec `over`). Donner la **vraie taille** de la texture : la table de plomb fait 201×166. Titre de la machine écrit dans son bandeau.
+- Petite flèche au-dessus du bloc dont on parle ; un seul compteur d'étapes ; boutons Prev / Pause / Next / Replay / Turn, Recipe, Previous guide / Next guide (**Page préc. / suiv.**). Ancien rendu 2D (touche T) supprimé.
+- Nouveau guide : `shaperScene()`.
+
 ## 0ter. Stockage (2026-12-17, Claude, retour de Paul)
 - Les blocs du stockage (`st_controller`, `st_cable`, `st_drive`, `st_cell`, `st_terminal`, `st_bus`, `st_workbench`, `st_wireless`, `st_pattern`, `st_encoder`, `st_assembler`) ont un guide, alors qu'ils n'ont pas de texture de GUI : leurs scènes n'ont que des étapes 3D (`put`, `flow`, `powered`) et du texte, pas d'étape `gui(...)`. Méthodes `st*Scene()` juste avant `crusherScene()`.
 - Les clés de `put`/`flow` peuvent être un id de nœud (`st_drive`) ou un id d'objet (`item_cell_1k`, `minecraft:chest`).
 
-## 0bis. Version 5 (2026-12-09, Claude, ticket UM-2) — À LIRE EN PREMIER
+## 0bis. Version 5 (2026-12-09, Claude, ticket UM-2)
 Demande de Frivolus : « refais bien les animations, fais attention au placage et aux dimensions en fonction de la taille de la fenêtre ». **Compilé et testé en jeu** (broyeur à thorium).
 - **Mise en page** (`extractRenderState`) : `sideText = width >= 520 || (width >= 330 && width > height × 1,3)`. Colonne de texte à droite (`txtW` = 30 % de la largeur, 150–230) ou bandeau en bas (`capH`). La scène 3D est cadrée dans la zone restante (`areaX0..areaY1`), la bulle ne la recouvre plus.
 - **Cadrage** : hauteur réelle de la scène (`hMax` = plus haut objet / trajet d'objet) au lieu d'une marge fixe de 3 blocs, remplissage 90 %, centre caméra `pcy = hMax / 2`.

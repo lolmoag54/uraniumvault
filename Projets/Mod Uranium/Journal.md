@@ -8,6 +8,16 @@ Retour : [[Mod Uranium]] · [[Fiche rapide]]
 
 Historique des mises à jour du vault, plus récent en haut. Claude ajoute une ligne à chaque demande sur le mod.
 
+## 2026-12-22 (nuit) — arbre, guides, barre de boss
+- Demande de Frivolus : « rendre le tech très meilleur », « encore beaucoup de trucs un peu bizarres quand on utilise la fonction pour voir le craft ou le fonctionnement », et une barre de boss « comme l'ender dragon ou le wither, stylisée, verte, qui change de couleur selon la phase ».
+  - **Arbre** : les 7 paliers tiennent dans les onglets (avant, Plastics à Plutonium étaient hors écran avec une grande échelle d'interface), noms lisibles, icônes plus grandes, vue d'ensemble (**O**), recherche avec liste de résultats (**F**), panneau de détail opaque qui défile proprement, retour arrière, touches justes en AZERTY.
+  - **Fiche de recette** (nouvel écran, **C** ou clic sur un ingrédient) : grille en grand, atelier, « tu as / il faut », quantité, total des matières premières (*From scratch*), utilisations. Marche aussi pour les composants (plaque, engrenage, moteur…).
+  - **Guides « How it works »** : cadrage qui suit chaque étape, interface sans bordure cassée, plus rien qui vole dans le vide, guide précédent / suivant, guide de la Façonneuse.
+  - **Façonneuse** : elle n'avait **aucune recette** et demandait des FE alors que câble, panneau et éolienne ne se font que chez elle : impossible en survie. Ajout de la recette `ShaperRecipe` (établi) et du **démarrage au charbon** (clic droit, 1600 FE par charbon). Choix de Claude, à valider par Paul.
+  - **Barre de boss** en haut, à la place de la barre vanilla. Voir [[Monde et créatures]] § Boss.
+  - Noms des composants corrigés (« SteelGear » → « Steel Gear »). Sauvegarde du registre : `uranium.mcreator.bak_tree2`, 585 éléments.
+  - Construit et vu en jeu en solo. Détail : [[Journal arbre technologique]], [[Ponder - animations]].
+
 ## 2026-12-22
 - Demande de Paul via Frivolus : « Un boss avec des attaques stylées, pour la transition de l'uranium par exemple (…) un peu comme un boss d'Elden Ring », puis « améliore le boss Thorium aussi si tu veux ».
   - **Vaelkor, the Meltdown Knight** : nouveau boss, garde la fin du système Uranium à la place du poisson-chat muté. Modèle, textures, 17 animations, 8 attaques et un pas rapide, 2 phases, posture, mort mise en scène, épée de récompense (clic droit : vague de corium).

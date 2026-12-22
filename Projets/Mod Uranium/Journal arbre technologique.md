@@ -14,17 +14,17 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 3. **Synchroniser** : répercuter dans [[Arbre technologique]], [[Journal]], [[Fiche rapide]], [[Systèmes techniques]] et les notes touchées, puis vérifier le workspace (`C:\Users\lolmo\Documents\mcreator`) contre le vault.
 4. Ne pas modifier le workspace sans le noter ici (et jamais `uranium.mcreator` MCreator ouvert, voir [[Erreurs et pièges]]).
 
-## État actuel (2026-12-07)
+## État actuel (2026-12-22)
 | Point | Valeur |
 |---|---|
-| Fichiers | `UraniumTechTree.java` (~228 Ko, modifié le 2026-12-07), `UraniumPonderPip.java` |
-| Systèmes | Metals → Thorium → Uranium → Radium → Plutonium (chaîne stricte) |
-| Nœuds | 90 = 89 obligatoires (Metals 8, Uranium 47, Radium 22, Plutonium 12) + boss Thorium bonus |
-| Touches | **K** arbre, **M** almanach (depuis l'arbre), **N** prochaine étape, **P** Ponder, **T** repli 2D du Ponder |
+| Fichiers | `UraniumTechTree.java` (~350 Ko, modifié le 2026-12-22), `UraniumPonderPip.java` |
+| Systèmes | Metals → Thorium → Uranium → Plastics → Radium → Polonium → Plutonium (chaîne stricte) |
+| Nœuds | 164 (obligatoires + bonus), compteur en haut de l'arbre |
+| Touches | **K** arbre, **F** recherche, **N** prochaine étape, **O** vue d'ensemble, **C** recette, **P** guide, **M** almanach, **Retour arrière** nœud précédent |
 | Verrouillage | crafts (table + grille 2×2) et clic droit machines tant que le nœud n'est pas découvert |
 | Chasses | `gate_uranium` = Vaelkor depuis le 2026-12-22 (avant : poisson-chat muté), `gate_radium` = cerf cristallin (attributions proposées par Claude, à confirmer) |
-| Compilation | `gradlew compileJava` réussi le 2026-12-05 pour l'écran ; Ponder v3 écrit le 2026-12-06 **non compilé, non testé** |
-| Test en jeu | **jamais fait** (écran, verrouillage, Ponder) |
+| Compilation | construit dans MCreator le 2026-12-22 |
+| Test en jeu | fait en solo le 2026-12-22 (écran, recettes, guides) ; multijoueur non testé |
 
 ## À faire / en attente
 - Lancer le client (`runClient`) : cadrage, taille des cartes, seuil des labels, fluidité du Ponder.
@@ -36,6 +36,17 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 - Boss : à tester en multijoueur (nœud crédité à tous les joueurs dans 48 blocs).
 
 ## Historique (plus récent en haut)
+
+### 2026-12-22 (nuit) : écran revu, fiche de recette, Façonneuse
+- **Onglets** : `tabWidth(i, mode, done)`, 3 largeurs possibles ; les 8 onglets tiennent toujours. Bouton de statut « Show: all / to do / done ».
+- **Cadrage** : `frame()` ne descend plus sous 0,5× (noms lisibles) et se centre sur la prochaine étape ; `snap()` arrondit le zoom au pixel ; `overview` (**O** ou bouton) montre tout le palier. `MIN_ZOOM` 0,1.
+- **Recherche** : `searchResults()` / `drawSearch()` (8 résultats, ↑/↓, Entrée, clic). Toutes les touches sont avalées pendant la saisie (avant, R, N, E… lançaient les raccourcis).
+- **Panneau** : découpe (`enableScissor`), défilement doux, cases claires (`Draw.slot`), ingrédients cliquables, historique (**Retour arrière**), croix de fermeture. « NEXT TO PLUTONIUM » retiré. Carte « What to do next » repliable, absente quand il n'y a rien à faire.
+- **`CraftScreen`** (nouveau) : fiche de recette d'un objet, avec ou sans nœud. `RecipeIndex.BY_ITEM`, `TechTree.recipesFor / makes / nameOf`.
+- **Touches selon le clavier** : `Draw.letter(e)` (M, Q et A étaient faux en AZERTY).
+- `RECIPE_FILES` : 12 `comp_*`, `shaper_recipe`, `bismuth_ingot_smelting`, `plastic_sheet_smelting`. Réacteur : la recette 4×4 de la table de plomb (procédure `Reactorcraftingrecipe`) est affichée en plus de celle de la Façonneuse.
+- Nœud bonus `shaper` (Metals 2,4, parent `steel`) : bonus pour ne bloquer aucune partie en cours. 164 nœuds en tout.
+- Construit, vu en jeu.
 
 ### 2026-12-22 : boss Vaelkor et fusion avec la Façonneuse
 - `gate_uranium` = tuer Vaelkor (même id, progression gardée) ; nœuds bonus `meltdown_sigil` (11,13), `vaelkor_sword` (12,9), `fusion_beacon` (Thorium 8,2) ; almanach à 4 mobs ; `RECIPE_FILES` + les 2 recettes d'invocation ; boss crédités à tous les joueurs proches.

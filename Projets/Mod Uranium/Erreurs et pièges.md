@@ -158,5 +158,9 @@ Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle p
 - **Une version plus ancienne peut écraser un code verrouillé** : l'envoi de la Façonneuse a remis `UraniumStorage.java` et `UraniumTechTree.java` d'avant le 2026-12-17 (table de craft du terminal et guides du stockage perdus, remis le 2026-12-22). Règle : récupérer les changements **avant** de modifier ces fichiers, et fusionner au lieu de remplacer.
 - La récupération MCreator continue en arrière-plan après le clic (30 s ou plus, fenêtre figée) : attendre « Modifications synchronisées » puis relire les fichiers.
 - `Thoriumgrindercraft` était au registre sans fichier dans `elements/` : MCreator l'a retiré à la régénération. `ShaperLorsDeLaMiseAJourDuTick` l'appelait encore (ancien essai, la vraie logique est dans `ShaperLogic`) ; à supprimer ou refaire par l'équipe.
+- **Touches** : `KeyEvent.key()` donne la position QWERTY. Sur un clavier AZERTY, M, Q, A, W et Z sont fausses : passer par `Draw.letter(e)`.
+- **Texte sur un objet** dans un écran : les objets sont dessinés après le reste de la couche ; appeler `g.nextStratum()` avant d'écrire un nombre dessus.
+- **Bloc qui ne se fabrique que dans une machine électrique** : vérifier que la première source d'énergie n'en dépend pas elle-même (cas de la Façonneuse).
+- Tester en survie de nuit sur la plateforme de test : passer d'abord en paisible, sinon les zombies tuent le joueur pendant l'essai.
 - Modèle JSON d'objet : MCreator **retire le bloc `textures`** du fichier ; les textures passent par la table `.json.textures` et sont cherchées dans `textures/block/`.
 - Animation d'entité : la même animation ne repart que si sa condition repasse à faux au moins 2 ticks (`attack` = 0 entre deux attaques).

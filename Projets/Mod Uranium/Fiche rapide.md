@@ -64,7 +64,8 @@ minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafl
 - Machines thermiques (`Rcmachinethermal`) : chaleur 0–100, gain 0,5 en marche, refroidissement 0,04 + 0,003 × chaleur, +0,6 avec eau au-dessus de 40 (eau −1 par tick), surchauffe à 95 (retour à 60), eau max 4000
 - Barres de GUI : FE 0–20 (pas 1000) ou 0–7 (pas 2500), chaleur = rcHeat ÷ 5, eau = rcWater ÷ 200, progression 0–8
 - Éolienne : 32 FE (pluie/orage + ciel), 16 FE (clair + ciel ou pluie sans ciel), 8 FE (clair sans ciel), ciel testé au-dessus ; × bonus de hauteur `y/100` (0,25–1, plein à y = 100) ; puissance partagée entre les câbles branchés ; rendu custom `UraniumWindTurbineRenderer` (hélice 60/180/360 °/s avec accélération progressive, ne disparaît plus en levant la tête)
-- Ponder (**How it works**, touche P) : uniquement les 12 machines à interface, avec leur vraie interface animée ; les autres nœuds montrent juste leurs crafts
+- Guides (**How it works**, touche P) : machines à interface, stockage et Façonneuse ; **fiche de recette** (touche C) pour tous les objets, avec le total des matières premières
+- **Façonneuse** (`shaper`) : établi 5×5 qui fabrique toutes les machines. 20 000 FE ; premier courant : clic droit avec du charbon (1600 FE pièce, accroupi = toute la pile)
 - Panneau solaire : 48 FE/tick (clair + ciel), 24 FE/tick (pluie ou orage + ciel), 12 FE/tick (pluie + orage + ciel)
 - ForgeFlow : compte à rebours de 300 ticks ; câble actif = `forgeFlow` 1024
 

@@ -33,7 +33,7 @@ Retour : [[Mod Uranium]]
 - **Plusieurs joueurs** : +50 % de PV par joueur en plus (dans 48 blocs, à l'invocation), une épée par joueur, et tous les joueurs proches ont le nœud de l'arbre.
 - Les coups irradient un peu (la combinaison protège). **Aucun bloc n'est cassé** : rochers et pics sont des décors temporaires.
 - Les grosses attaques sont annoncées au sol (cercle ou ligne qui se remplit : plein = impact). Les anneaux au ras du sol se **sautent**.
-- Barre de vie façon Elden Ring en bas de l'écran (la barre vanilla du haut est cachée), titres, tremblements et flashs (suivent l'option vanilla « effets d'écran »).
+- **Barre de vie en haut** (2026-12-22), à la place exacte de la barre de l'Ender Dragon ou du Wither (événement `BossEventProgress`), dessinée comme une barre de combustible : **verte** en phase 1, puis **orange** (Vaelkor) ou **bleue** (Lien Thorium) en phase 2, **dorée** quand le boss est étourdi. Les dégâts récents restent en clair, avec leur total à droite ; posture juste dessous. Texture `textures/screens/uranium_boss_bar.png` (256×64, une bande par couleur), code `onVanillaBar` / `bar` dans `UraniumBosses`. Titres, tremblements et flashs suivent l'option vanilla « effets d'écran ».
 
 **Vaelkor** : 800 PV, 4 blocs de haut, invoqué avec le **sceau de fusion** (`meltdown_sigil`). Phase 2 à 50 % (« MELTDOWN », vert → orange).
 | N° | Attaque | Réponse |

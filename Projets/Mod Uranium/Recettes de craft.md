@@ -106,6 +106,14 @@ Source : `data/uranium/recipe/*.json` (37 fichiers) et éléments de type recett
 | Hexafluorure d'uranium | yellowcake | fluor |
 | Concentré radiférent liquéfié | fiole d'eau | concentré radiférent |
 
+## Façonneuse et composants (2026-12-22)
+| Objet | Où | Recette |
+|---|---|---|
+| Façonneuse (`ShaperRecipe`) | établi | plaque d'acier, engrenage, plaque / moteur, établi, moteur / plaque, boîtier, plaque |
+| Composants (`comp_*`, 12 recettes) | établi | visibles dans l'arbre : clic sur l'ingrédient |
+| Machines, câbles, tuyaux, panneau, éolienne, batterie | **Façonneuse** | motifs dans `ShaperLogic.buildRecipes` |
+| Réacteur | Façonneuse **ou** table de plomb | la table de plomb (4×4, procédure `Reactorcraftingrecipe`) revient beaucoup moins cher : à trancher par l'équipe |
+
 ## Machines
 | Résultat | Recette |
 |---|---|
