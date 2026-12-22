@@ -23,6 +23,7 @@ Point d'entrée à lire en premier pour toute question sur le mod. Retour : [[Mo
 | Tuyaux, eau, refroidissement | [[Fluides et tuyaux]] |
 | Dimension, biome, mobs, minerais | [[Monde et créatures]] |
 | **Boss** (Vaelkor, Lien Thorium-Uranium) : attaques, invocation, équilibrage | [[Monde et créatures]] § Boss |
+| **Boss final** (Rufus, the Demon Core), dimension Ground Zero | [[Monde et créatures]] § Boss final |
 | Modèles 3D, style, demandes de textures | [[Modèles Blockbench]] |
 | Comment faire un modèle ou une texture (règles de Paul, conventions) | [[Guide modèles et textures]] |
 | Modifier un bloc ou un objet du stockage (propriétés, modèle, ce qu'il ne faut pas toucher) | [[Guide modèles et textures]] § « Stockage (UM-5) » |
@@ -86,6 +87,7 @@ minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafl
 - Arbre technologique : le nœud `pitch_ore` pointe par défaut sur `rawradiumore` (l'ancien `penchblendeore` n'existe plus) ; le système Radium ne peut pas être terminé en survie tant que la capsule vide n'est pas obtenable (voir [[Arbre technologique]])
 - Butins des mobs (2026-12-08, compilés, non testés en jeu) : poisson-chat → morue ×1–2 + déchets de fission ×1 (30 %) ; cerf → cristal radiférent ×1–2 (50 %) ; boss → uranium enrichi ×4, lâché 3 s après sa mort (sinon `Thoriumbossmort` l'efface)
 - Boss (2026-12-22) : **Vaelkor** (800 PV, sceau `meltdown_sigil`) garde la fin du système Uranium à la place du poisson-chat ; **Lien Thorium-Uranium** (400 PV, balise `fusion_beacon`) reste un bonus. Combat dans `UraniumBosses` ; à équilibrer par l'équipe et à tester en multijoueur
+- Boss final (2026-12-22) : **Rufus, the Demon Core** (1024 PV, 3 phases) dans la dimension **Ground Zero**, atteinte avec l'assemblage critique (`critical_assembly`) + un cœur de plutonium. À équilibrer avec un équipement de survie et à tester en multijoueur
 - Concasseur : 10 000 FE retirés par tick de broyage (probable valeur de test, à confirmer)
 - Valeur exacte de l'évent « fermé » du réacteur : à vérifier
 - Presse hydraulique et générateur à charbon : pas d'élément correspondant dans le workspace

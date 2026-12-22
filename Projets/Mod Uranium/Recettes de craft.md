@@ -97,6 +97,7 @@ Source : `data/uranium/recipe/*.json` (37 fichiers) et éléments de type recett
 | Résultat | Grille | Élément |
 |---|---|---|
 | Sceau de fusion (Vaelkor) | acier / barre usagée / acier — appauvri / enrichi / appauvri — acier / barre usagée / acier | `MeltdownSigilRecipe` |
+| Assemblage critique (Rufus) | acier / bloc de plomb / acier — appauvri / cœur de plutonium / appauvri — acier / bloc de plomb / acier | `CriticalAssemblyRecipe` |
 | Balise de fusion (boss Thorium) | lingot de thorium / bloc de redstone / lingot — diamant / bloc de thorium / diamant — lingot / pierre lumineuse / lingot | `FusionBeaconRecipe` |
 
 ## Alambic (brewing, 200 ticks)
@@ -112,7 +113,7 @@ Source : `data/uranium/recipe/*.json` (37 fichiers) et éléments de type recett
 | Façonneuse (`ShaperRecipe`) | établi | plaque d'acier, engrenage, plaque / moteur, établi, moteur / plaque, boîtier, plaque |
 | Composants (`comp_*`, 12 recettes) | établi | visibles dans l'arbre : clic sur l'ingrédient |
 | Machines, câbles, tuyaux, panneau, éolienne, batterie | **Façonneuse** | motifs dans `ShaperLogic.buildRecipes` |
-| Réacteur | Façonneuse **ou** table de plomb | la table de plomb (4×4, procédure `Reactorcraftingrecipe`) revient beaucoup moins cher : à trancher par l'équipe |
+| Réacteur | Façonneuse | la table de plomb a été supprimée par l'équipe le 2026-12-22 |
 
 ## Machines
 | Résultat | Recette |
@@ -122,7 +123,7 @@ Source : `data/uranium/recipe/*.json` (37 fichiers) et éléments de type recett
 | Usine de retraitement | 4 acier (coins) + 2 béton armé (haut et bas du centre) + 2 zicronium (côtés) + 1 centrifugeuse (centre) |
 | Pompe à eau | 8 acier autour de 1 tuyau de refroidissement |
 | Tuyau de refroidissement ×6 | 6 acier (rangées du haut et du bas, milieu vide) |
-| Table de craft en plomb | forge : modèle = lingot de plomb, base = table de craft, ajout = lingot de plomb |
+| ~~Table de craft en plomb~~ (supprimée le 2026-12-22) | forge : modèle = lingot de plomb, base = table de craft, ajout = lingot de plomb |
 
 ## Outils et armures
 - **(Corrigé le 2026-12-09, voir plus haut)** Recettes cassées : les recettes de la pioche et du casque en uranium utilisaient l'ingrédient `uranium:deleted_mod_element`, un élément supprimé du mod. Elles ne peuvent pas être craftées tant qu'on ne les corrige pas (vérifié sur ces deux recettes ; les autres outils et armures en uranium suivent probablement le même schéma).

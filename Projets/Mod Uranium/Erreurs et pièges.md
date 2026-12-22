@@ -165,5 +165,15 @@ Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle p
 - **Texte sur un objet** dans un écran : les objets sont dessinés après le reste de la couche ; appeler `g.nextStratum()` avant d'écrire un nombre dessus.
 - **Bloc qui ne se fabrique que dans une machine électrique** : vérifier que la première source d'énergie n'en dépend pas elle-même (cas de la Façonneuse).
 - Tester en survie de nuit sur la plateforme de test : passer d'abord en paisible, sinon les zombies tuent le joueur pendant l'essai.
+- **Avant un envoi MCreator**, extraire les changements et attendre « Modifications synchronisées » : les menus ne répondent pas pendant ce temps, les clics sont perdus.
 - Modèle JSON d'objet : MCreator **retire le bloc `textures`** du fichier ; les textures passent par la table `.json.textures` et sont cherchées dans `textures/block/`.
 - Animation d'entité : la même animation ne repart que si sa condition repasse à faux au moins 2 ticks (`attack` = 0 entre deux attaques).
+
+## Boss final et dimension (2026-12-22)
+- **Pas de type de monde « Void » dans MCreator 2026.2** (seulement Normal, Nether, End) : pour un monde vide, garder « Normal world gen » et mettre **l'air** comme bloc de remplissage et comme fluide.
+- **Objet au modèle JSON magenta et noir** : sa texture doit être aussi dans `textures/block/` (MCreator la cherche là, même pour un objet). Cas du tournevis de Slotin.
+- **Effet lointain invisible** : `RenderTypes.dragonRays()` passe par le brouillard, donc tout s'efface vers 200 blocs. Le ciel de Ground Zero a son propre rendu (`SKY_PIPELINE`, enregistré par `RegisterRenderPipelinesEvent`).
+- **Falaises creuses** : un relief dessiné par le code doit descendre jusqu'au niveau de la colonne voisine la plus basse, sinon on voit le vide dessous.
+- **Animation de marche** : elle s'ajoute à l'animation d'attaque en cours. Celle de Rufus ne joue que pendant la garde (`DemonCoreIdle`), sinon les jambes sautent.
+- **Classe d'animation trop grosse** : une méthode Java est limitée à 64 Ko ; les animations de Rufus sont réparties sur 14 classes.
+- Casser un bloc : l'événement s'appelle `net.neoforged.neoforge.event.level.block.BreakBlockEvent` (l'ancien `BlockEvent.BreakEvent` n'existe plus).

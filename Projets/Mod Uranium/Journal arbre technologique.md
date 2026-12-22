@@ -19,7 +19,7 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 |---|---|
 | Fichiers | `UraniumTechTree.java` (~350 Ko, modifié le 2026-12-22), `UraniumPonderPip.java` |
 | Systèmes | Metals → Thorium → Uranium → Plastics → Radium → Polonium → Plutonium (chaîne stricte) |
-| Nœuds | 164 (obligatoires + bonus), compteur en haut de l'arbre |
+| Nœuds | 167 (obligatoires + bonus), compteur en haut de l'arbre |
 | Touches | **K** arbre, **F** recherche, **N** prochaine étape, **O** vue d'ensemble, **C** recette, **P** guide, **M** almanach, **Retour arrière** nœud précédent |
 | Verrouillage | crafts (table + grille 2×2) et clic droit machines tant que le nœud n'est pas découvert |
 | Chasses | `gate_uranium` = Vaelkor depuis le 2026-12-22 (avant : poisson-chat muté), `gate_radium` = cerf cristallin (attributions proposées par Claude, à confirmer) |
@@ -33,9 +33,15 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 - Recettes introuvables qui bloquent Radium en survie : capsule vide, Encapsulating unit, analyseur XRF ; acier, silicium gravé et outil de gravure sans recette.
 - Almanach : aucun `drop(...)` pour les trois mobs.
 - Confirmer `pitch_ore` (pointe sur `rawradiumore`) et les attributions des chasses.
+- Rufus : le texte « Defeat this creature to unlock the next tier » s'affiche sur son nœud alors qu'il n'y a pas de palier après lui (commun à tous les nœuds à tuer).
 - Boss : à tester en multijoueur (nœud crédité à tous les joueurs dans 48 blocs).
 
 ## Historique (plus récent en haut)
+
+### 2026-12-22 (après-midi) : boss final Rufus
+- 4 nœuds bonus Plutonium : `critical_assembly` (19,10, parent `core`), `rufus` (20,10, à tuer), `slotin_screwdriver` (21,9) et `sleeping_core` (21,11). Almanach à 5 mobs. `RECIPE_FILES` + `critical_assembly_recipe`.
+- Table de craft en plomb supprimée par l'équipe : nœud, recette 4×4 du réacteur et recette de la Façonneuse retirés. 167 nœuds en tout.
+- Construit et vu en jeu : les 4 nœuds se débloquent dans l'ordre, la mort de Rufus est bien créditée.
 
 ### 2026-12-22 (nuit) : écran revu, fiche de recette, Façonneuse
 - **Onglets** : `tabWidth(i, mode, done)`, 3 largeurs possibles ; les 8 onglets tiennent toujours. Bouton de statut « Show: all / to do / done ».

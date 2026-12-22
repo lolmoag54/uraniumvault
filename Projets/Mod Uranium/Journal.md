@@ -8,6 +8,17 @@ Retour : [[Mod Uranium]] · [[Fiche rapide]]
 
 Historique des mises à jour du vault, plus récent en haut. Claude ajoute une ligne à chaque demande sur le mod.
 
+## 2026-12-22 (après-midi) — boss final : Rufus, the Demon Core
+- Demande de Frivolus : « on va d'abord faire le boss final, j'aimerais vraiment qu'on mette le paquet sur lui ». Ses choix : le **Demon Core**, sa propre dimension sombre et désolée, les quatre familles d'attaques (corps à corps, rayons et explosions, terrain qui change, invocations et clones), musique chœur et orchestre avec un thème qui grandit.
+  - **Rufus, the Demon Core** : 1024 PV, 8 blocs de haut, 3 phases (bleu, violet, rouge), 16 attaques, 37 animations. « Rufus » est le vrai surnom du noyau de 1945 ; le tournevis planté dans sa poitrine est celui de Louis Slotin.
+  - **Ground Zero** : nouvelle dimension (biome **Ashen Plain**) avec éclipse, aurores, ruines, tours de refroidissement et arène ronde dont le sol s'effondre. Entrée par l'**assemblage critique** (`critical_assembly`) + un cœur de plutonium.
+  - **5 morceaux** : `ground_zero`, `rufus_phase1`, `rufus_phase2`, `rufus_phase3`, `rufus_requiem`.
+  - **Récompenses** : tournevis de Slotin et noyau endormi (un de chaque par joueur), 4 cœurs de plutonium, 24 uranium enrichi, 3000 XP. 4 nœuds dans l'arbre, 2 succès (« Tickling the Dragon's Tail », « The Core Sleeps »).
+  - Retour de Frivolus sur les animations (« il ne tend pas assez le poing ») : combo refait avec les bras tendus, mains qui bougent en arc, plus de saut de coude ni de poignet.
+  - Détail : [[Monde et créatures]] § Boss final, [[Modèles Blockbench]] § Rufus, [[Erreurs et pièges]] § Boss final.
+- **Équipe** : la table de craft en plomb a été supprimée ; son nœud et ses recettes sont retirés de l'arbre et de la Façonneuse. La touche de l'arbre vient maintenant de `UraniumModKeyMappings.TECHTREEKEY`.
+- Registre sauvegardé dans `uranium.mcreator.bak_rufus`, 631 éléments. Construction réussie, synchronisé (0/0). Vu en jeu en solo, **pas testé en multijoueur** ni avec un équipement de survie.
+
 ## 2026-12-22 (matin) — musiques de boss
 - Demande de Frivolus : des musiques épiques pour les boss, tranquille en phase 1 et « vraie musique épique » en phase 2.
   - **4 morceaux originaux** composés par Claude, en boucle : `vaelkor_phase1` (90 s), `vaelkor_phase2` (100 s), `thorium_phase1` (80 s), `thorium_phase2` (90 s). Éléments **Sons** dans MCreator (Ressources → Sons), catégorie *music*. Détail : [[Monde et créatures]] § Boss.

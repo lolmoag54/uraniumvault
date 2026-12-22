@@ -11,6 +11,12 @@ Retour : [[Mod Uranium]]
 - Fichiers de données : `dimension/radioactivewasteland.json`, `dimension_type/radioactivewasteland.json`, `timeline/radioactivewasteland_effects.json`.
 - Code : `world/teleporter` (téléportation entre dimensions), `world/inventory` (menus).
 
+## Dimension : Ground Zero (2026-12-22)
+- Éléments `GroundZero` (dimension) et `AshenPlain` (biome). Pas de portail : on y va avec l'assemblage critique, voir § Boss final.
+- Plaine de cendres sous une éclipse : failles violettes, arbres morts, pylônes tordus, tours de refroidissement en ruine, arène de Rufus au centre. Aucun mob n'y apparaît.
+- Le relief est dessiné par le code (`UraniumGroundZero.Terrain`) et 3 fichiers JSON hors MCreator (`ground_zero_terrain`), le ciel par `UraniumGroundZero.Client.sky`. Dans l'élément, les blocs de remplissage et de fluide sont **de l'air exprès** : ne pas les changer.
+- **Un monde déjà visité garde l'ancien relief** : pour voir un changement, prendre un monde neuf.
+
 ## Biome : Sulfuric Wasteland
 - `worldgen/biome/sulfuricwasteland.json` + arbre `sulfuricwasteland_tree` (configured et placed feature).
 - Élément `Sulfuricwasteland`.
@@ -22,6 +28,7 @@ Retour : [[Mod Uranium]]
 | Cerf cristallin (`Crystalstag`) | `Crystalstag`, `CrystalstagConditionDeLecture_run` | Modded Entity (plus GeckoLib) ; 4 blocs de haut, 50 PV, armure 6, vitesse 0,4, attaque 3, knockback 6, résistance au knockback 3 ; montable au clic droit ; attiré par `Rawradiumore` ; apparition dans le Sulfuric Wasteland (ambient, 2–4) ; œuf `crystalstag_spawn_egg` ; immunisé feu, cactus, foudre, enclume, wither, souffle de dragon et potions |
 | Boss **Vaelkor, the Meltdown Knight** (`Vaelkor`) | `Vaelkor`, 16 procédures `Vaelkor*`, `MeltdownSigil`, `VaelkorGreatsword`, code `UraniumBosses` | Boss de fin du système Uranium (2026-12-22) ; détail dans § Boss |
 | Boss « Lien Thorium-Uranium » (`Thoriumboss`) | `Thoriumboss`, `Thoriumbossmort`, `ThoriumbossChaqueMiseAJourDeTickDeLentite`, `ThoriumbossQuandLentiteEstBlessee`, `ThoriumbossConditionDeLecture` (+ `_death`), 8 procédures `Thoriumboss*` d'attaque, `FusionBeacon` | Boss bonus du Thorium, vrai combat depuis le 2026-12-22 (avant : 10 PV, aucune attaque) ; détail dans § Boss |
+| Boss final **Rufus, the Demon Core** (`DemonCore`) | `DemonCore`, 38 procédures `DemonCore*`, `CriticalAssembly`, `SlotinScrewdriver`, `SleepingCore`, code `UraniumRufus` et `UraniumGroundZero` | Dans Ground Zero, après le Plutonium (2026-12-22) ; détail dans § Boss final |
 
 ### Boss (2026-12-22, demande de Paul : « des attaques stylées, un peu comme un boss d'Elden Ring »)
 **Principe** : les deux boss sont de vrais éléments MCreator (modèle, texture, PV, vitesse, animations, calques lumineux modifiables dans MCreator). Leur combat est dans un seul code personnalisé verrouillé, `UraniumBosses` (`~/mob`, `UraniumBosses.java`). L'IA de l'élément est donc **vide exprès** : ne pas y ajouter de tâches.
@@ -65,18 +72,54 @@ Retour : [[Mod Uranium]]
 **Équilibrage** : constantes `DMG_*`, `SOFT_CAP`, `POISE_*` en haut des classes ; PV et vitesse dans l'élément MCreator. **Si une animation d'épée de Vaelkor change, la table `Blade` de `UraniumBosses` doit être régénérée** (les coups touchent là où passe la lame).
 **Testé en jeu** (solo, 2026-12-22) : invocation, entrée, phase 2, posture, mort, butin, nœuds, départ du boss, et les attaques sauf l'estoc, le pas rapide, le coup de queue et l'étourdissement de la charge contre un mur (pas vus pendant le test). **Pas testé** : multijoueur, difficulté réelle avec une armure de survie.
 
+### Boss final : Rufus, the Demon Core (2026-12-22, demande de Frivolus)
+**1024 PV, 8 blocs de haut**, élément `DemonCore`. Combat dans un code verrouillé : `UraniumRufus` (attaques), `UraniumGroundZero` (dimension, arène, récompenses, ciel), `UraniumBosses` (effets, barre, musique). Même principe que les autres boss : IA vide exprès, une animation MCreator par numéro d'attaque.
+- **Idée** : le « demon core » est un vrai noyau de plutonium (1945) qui a tué deux personnes, dont Louis Slotin quand son tournevis a glissé. Rufus dort à genoux au centre de l'arène, le tournevis dans la poitrine.
+- **Y aller** : poser l'**assemblage critique**, clic droit avec un **cœur de plutonium** pour l'armer (le cœur est consommé), puis clic droit pour partir (tout le monde à 6 blocs part aussi). Tant que Rufus est vivant, on peut revenir **gratuitement**. Sortie : la faille lumineuse au bout de la route, fermée pendant le combat.
+- **Mourir** : les objets tombent à l'entrée de Ground Zero, sans disparaître. Rufus se rendort et l'arène se répare quand il n'y a plus personne.
+- **Phases** : bleu, puis violet à 66 % (il arrache le tournevis et s'en sert de lance), puis rouge à 33 % (les barres de contrôle s'ouvrent en couronne). L'éclipse, la brume, la barre et la musique suivent la phase.
+
+| N° | Attaque | Réponse |
+|---|---|---|
+| 1 | Combo : direct droit, direct gauche, marteau + onde | esquiver sur le côté, sauter l'onde |
+| 2 | Coup de pied au sol | reculer |
+| 3 | Grand saut (3 de suite en phase 3) | sortir du cercle |
+| 4 | Garde | **arrêter de taper**, sinon contre (5) |
+| 6 | Rayon Tcherenkov qui balaie (2 rayons en phase 3) | sauter ou passer derrière un monolithe |
+| 7 | Météores | bouger |
+| 8 | Briques de tungstène lancées | bouger |
+| 9 | Lance : 2 balayages puis estoc (phase 2) | reculer, puis pas de côté |
+| 10 | Lance plantée : murs de feu qui tournent | tourner avec eux |
+| 11 | **Effondrement** : 3 ou 4 quartiers de sol tombent 13 s | rester au centre ou sur les quartiers intacts |
+| 12 | **« Weightless »** : gravité inversée | se mettre dans un **cercle bleu** |
+| 13 | Ombres : ses propres clones, ou les fantômes de Vaelkor et du boss Thorium, font chacun une attaque | esquiver, ils disparaissent |
+| 14 | **« Tickling the Dragon »** (phase 3) : nova mortelle | se cacher **derrière un monolithe de plomb** ; après, il est épuisé et prend ×1,7 |
+| 15 | Croix de rayons tournante (phase 3) | tourner avec elle |
+| 16 | Téléportation dans le dos + coup de lance | se retourner |
+
+17 et 18 changements de phase · 19 étourdi · 20 réveil · 21 mort · 22 sommeil.
+- **Tester** : `/execute in uranium:ground_zero run tp @s 0.5 64 57.5 180 0`, puis `/data merge entity @e[type=uranium:demon_core,limit=1] {Dataattack:14}` (numéro ci-dessus) ou `{Dataphase:3}`. En créatif il ne se réveille pas tout seul : `{Dataphase:1,Dataattack:20}`.
+- **Arène** (centre 0 64 0, rayon 34) : 6 monolithes de plomb (abri), bassin de réacteur sous le sol (il renvoie en haut avec des dégâts), centre toujours solide (9,5 blocs). On ne peut ni casser ni poser de blocs à moins de 76 blocs, sauf en créatif. Rufus casse les monolithes ; ils reviennent avant chaque nova.
+- **Plusieurs joueurs** : ses dégâts reçus sont divisés par 1 + 0,5 par joueur en plus (l'équivalent de +50 % de PV) ; tournevis et noyau pour chacun.
+- **Récompenses** : **tournevis de Slotin** (`slotin_screwdriver`, 38 dégâts ; clic droit : rayon, recharge 4 s ; accroupi + clic droit : téléportation courte), **noyau endormi** (`sleeping_core` : immunité aux radiations tant qu'on le porte), 4 cœurs de plutonium, 24 uranium enrichi, 3000 XP.
+- **Équilibrage** : constantes `DMG_*` et `CD_*` en haut de `UraniumRufus` ; PV dans l'élément MCreator. **Si une animation de poing ou de lance change, la table `Tab` de `UraniumRufus` doit être régénérée** (les coups touchent là où passent les mains et la pointe).
+- **Musique** : thème bâti sur le *Dies irae* du XIIIᵉ siècle, qui grandit : phase 1 lente avec chœur d'hommes (80 bpm), phase 2 (140 bpm), phase 3 à 164 bpm qui monte de ton, puis requiem à sa mort. Silence voulu au réveil et avant chaque explosion. Les changements de morceau ont été vérifiés dans le journal du jeu.
+  - Droits : composition originale. Chœur : échantillons **Sonatina Symphonic Orchestra** (Mattias Westlund), licence *Creative Commons Sampling Plus 1.0* : **à créditer sur la page du mod**, et pas d'usage dans une publicité. Autres instruments : comme les musiques des autres boss.
+- **Testé en jeu** (solo) : réveil, 3 phases, combo, saut, rayon, météores, lance, murs de feu, effondrement, gravité, ombres, nova à l'abri d'un monolithe, croix, téléportation, mort, butin, retour, nouvel essai gratuit, arbre et succès. **Pas vus de près** : coup de pied, garde et contre, briques. **Pas testé** : multijoueur, combat complet avec un équipement de survie.
+
 ### Butins (2026-12-08, choix de Frivolus, compilés, non testés en jeu)
 | Mob | Butin | Source |
 |---|---|---|
 | Poisson-chat muté | morue ×1–2 (100 %) ; déchets de fission ×1 (30 %) | `loot_table/entities/poissonchatte.json` |
 | Cerf cristallin | cristal radiférent ×1–2 (50 %) | `loot_table/entities/crystalstag.json` |
 | Vaelkor | épée de Vaelkor ×1 par joueur, uranium enrichi ×8, barre de combustible ×2, XP | `UraniumBosses` (`Vaelkor.finish`) |
+| Rufus | tournevis de Slotin et noyau endormi (×1 par joueur), cœur de plutonium ×4, uranium enrichi ×24, 3000 XP | `UraniumRufus` (`death`) |
 | Boss Thorium | uranium enrichi ×4 (100 %) + XP | `GameBus.bossLoot` dans `UraniumTechTree.java` |
 
 - Les tables sont des fichiers JSON ajoutés à la main dans `src/main/resources/data/uranium/loot_table/entities/` (le champ « drop » de MCreator ne gère qu'un objet sans chance) ; le champ `mobDrop` des mobs reste vide.
 - Boss : la mort scénarisée (`Thoriumbossmort`) supprime tous les objets au sol dans 40 blocs pendant quelques ticks, donc le butin tombe **3 s (60 ticks) après la mort**, à l'endroit du boss, via `GameBus.bossLoot` dans `UraniumTechTree.java` (`UraniumMod.queueServerWork`) ; pas de table de butin pour le boss, sinon il serait effacé ou donné deux fois.
 
-Les quatre sont dans l'almanach de l'[[Arbre technologique]] (touche M depuis l'écran de l'arbre) ; le boss y apparaît aussi comme nœud bonus du système Thorium.
+Les cinq sont dans l'almanach de l'[[Arbre technologique]] (touche M depuis l'écran de l'arbre) ; le boss y apparaît aussi comme nœud bonus du système Thorium.
 
 ## Minerais et blocs naturels
 - Radium : objet `Rawradiumore` (« Raw radium ore », texture provisoire). L'ancien bloc `Penchblendeore` n'existe plus dans `elements/` ; aucun bloc de minerai de radium ni loot table associé pour l'instant (la pitchblende reste l'objet `Penchblende`, broyé par le concasseur)
