@@ -34,6 +34,10 @@ Retour : [[Mod Uranium]]
 - Les coups irradient un peu (la combinaison protège). **Aucun bloc n'est cassé** : rochers et pics sont des décors temporaires.
 - Les grosses attaques sont annoncées au sol (cercle ou ligne qui se remplit : plein = impact). Les anneaux au ras du sol se **sautent**.
 - **Barre de vie en haut** (2026-12-22), à la place exacte de la barre de l'Ender Dragon ou du Wither (événement `BossEventProgress`), dessinée comme une barre de combustible : **verte** en phase 1, puis **orange** (Vaelkor) ou **bleue** (Lien Thorium) en phase 2, **dorée** quand le boss est étourdi. Les dégâts récents restent en clair, avec leur total à droite ; posture juste dessous. Texture `textures/screens/uranium_boss_bar.png` (256×64, une bande par couleur), code `onVanillaBar` / `bar` dans `UraniumBosses`. Titres, tremblements et flashs suivent l'option vanilla « effets d'écran ».
+- **Musiques** (2026-12-22) : une par boss et par phase, code `Theme` / `wanted` / `music` dans `UraniumBosses.Client`. Le boss vivant le plus proche (64 blocs) choisit le morceau ; la musique d'ambiance se tait. Vaelkor : silence pendant l'implosion, puis la phase 2 part pile sur l'explosion. Mort ou éloignement : fondu de 3,5 s. Volume : curseur **Musique** du jeu.
+  - Vaelkor : ré mineur, chœur, cors et cordes (96 puis 144 bpm). Reactodon : do mineur, enclumes, synthé, guitares et orgue (108 puis 160 bpm).
+  - **Remplacer un morceau** : garder le même nom de son et changer le fichier `.ogg` dans Ressources → Sons (Ogg Vorbis, catégorie *music*).
+  - Droits : composition originale ; instruments VSCO 2 CE (domaine public), GeneralUser GS et FluidR3 (libres d'utilisation).
 
 **Vaelkor** : 800 PV, 4 blocs de haut, invoqué avec le **sceau de fusion** (`meltdown_sigil`). Phase 2 à 50 % (« MELTDOWN », vert → orange).
 | N° | Attaque | Réponse |

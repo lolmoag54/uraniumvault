@@ -158,6 +158,9 @@ Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle p
 - **Une version plus ancienne peut écraser un code verrouillé** : l'envoi de la Façonneuse a remis `UraniumStorage.java` et `UraniumTechTree.java` d'avant le 2026-12-17 (table de craft du terminal et guides du stockage perdus, remis le 2026-12-22). Règle : récupérer les changements **avant** de modifier ces fichiers, et fusionner au lieu de remplacer.
 - La récupération MCreator continue en arrière-plan après le clic (30 s ou plus, fenêtre figée) : attendre « Modifications synchronisées » puis relire les fichiers.
 - `Thoriumgrindercraft` était au registre sans fichier dans `elements/` : MCreator l'a retiré à la régénération. `ShaperLorsDeLaMiseAJourDuTick` l'appelait encore (ancien essai, la vraie logique est dans `ShaperLogic`) ; à supprimer ou refaire par l'équipe.
+- **Fusion MCreator** (2026-12-22) : quand deux personnes envoient en même temps, la table des textes peut perdre les noms ajoutés par l'une d'elles, sans avertissement. Après une fusion, vérifier `language_map` dans `uranium.mcreator`, puis *Régénérer le code et construire*.
+- **« cannot find symbol » partout dans une entité** : fichier généré sans ses `import` (envoyé avant la fin d'une régénération). Régénérer suffit. Règle : n'envoyer qu'après « BUILD SUCCESSFUL ».
+- **Pas de musique en jeu** : regarder d'abord le curseur Musique (à zéro, le journal affiche `STARTED_SILENTLY`).
 - **Touches** : `KeyEvent.key()` donne la position QWERTY. Sur un clavier AZERTY, M, Q, A, W et Z sont fausses : passer par `Draw.letter(e)`.
 - **Texte sur un objet** dans un écran : les objets sont dessinés après le reste de la couche ; appeler `g.nextStratum()` avant d'écrire un nombre dessus.
 - **Bloc qui ne se fabrique que dans une machine électrique** : vérifier que la première source d'énergie n'en dépend pas elle-même (cas de la Façonneuse).

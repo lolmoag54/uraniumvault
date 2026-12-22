@@ -66,6 +66,7 @@ minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafl
 - Éolienne : 32 FE (pluie/orage + ciel), 16 FE (clair + ciel ou pluie sans ciel), 8 FE (clair sans ciel), ciel testé au-dessus ; × bonus de hauteur `y/100` (0,25–1, plein à y = 100) ; puissance partagée entre les câbles branchés ; rendu custom `UraniumWindTurbineRenderer` (hélice 60/180/360 °/s avec accélération progressive, ne disparaît plus en levant la tête)
 - Guides (**How it works**, touche P) : machines à interface, stockage et Façonneuse ; **fiche de recette** (touche C) pour tous les objets, avec le total des matières premières
 - **Façonneuse** (`shaper`) : établi 5×5 qui fabrique toutes les machines. 20 000 FE ; premier courant : clic droit avec du charbon (1600 FE pièce, accroupi = toute la pile)
+- **Musiques de boss** : `vaelkor_phase1/2`, `thorium_phase1/2` (Ressources → Sons), voir [[Monde et créatures]] § Boss
 - Panneau solaire : 48 FE/tick (clair + ciel), 24 FE/tick (pluie ou orage + ciel), 12 FE/tick (pluie + orage + ciel)
 - ForgeFlow : compte à rebours de 300 ticks ; câble actif = `forgeFlow` 1024
 

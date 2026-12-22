@@ -8,6 +8,13 @@ Retour : [[Mod Uranium]] · [[Fiche rapide]]
 
 Historique des mises à jour du vault, plus récent en haut. Claude ajoute une ligne à chaque demande sur le mod.
 
+## 2026-12-22 (matin) — musiques de boss
+- Demande de Frivolus : des musiques épiques pour les boss, tranquille en phase 1 et « vraie musique épique » en phase 2.
+  - **4 morceaux originaux** composés par Claude, en boucle : `vaelkor_phase1` (90 s), `vaelkor_phase2` (100 s), `thorium_phase1` (80 s), `thorium_phase2` (90 s). Éléments **Sons** dans MCreator (Ressources → Sons), catégorie *music*. Détail : [[Monde et créatures]] § Boss.
+  - Vérifié en jeu : phase 1, bascule en phase 2, fondu à la mort. Sauvegarde du registre : `uranium.mcreator.bak_musique`.
+- **Fusion** : un envoi fait depuis un autre PC est arrivé en même temps. Il avait effacé 26 textes (Vaelkor, sceau, balise, composants) et contenait des fichiers générés sans leurs `import` (100 erreurs de compilation). Textes remis, code régénéré, construction réussie, synchronisé. Voir [[Erreurs et pièges]] § Boss et travail à plusieurs.
+- Le Lien Thorium-Uranium s'appelle maintenant **Reactodon** (changement de l'équipe, gardé).
+
 ## 2026-12-22 (nuit) — arbre, guides, barre de boss
 - Demande de Frivolus : « rendre le tech très meilleur », « encore beaucoup de trucs un peu bizarres quand on utilise la fonction pour voir le craft ou le fonctionnement », et une barre de boss « comme l'ender dragon ou le wither, stylisée, verte, qui change de couleur selon la phase ».
   - **Arbre** : les 7 paliers tiennent dans les onglets (avant, Plastics à Plutonium étaient hors écran avec une grande échelle d'interface), noms lisibles, icônes plus grandes, vue d'ensemble (**O**), recherche avec liste de résultats (**F**), panneau de détail opaque qui défile proprement, retour arrière, touches justes en AZERTY.
