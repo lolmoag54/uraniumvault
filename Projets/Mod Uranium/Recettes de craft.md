@@ -6,7 +6,7 @@ tags: [projet, mod-uranium, logique]
 
 Retour : [[Mod Uranium]] · [[Fiche rapide]] · Contexte : [[Recettes des machines]], [[Chaîne uranium]]
 
-Source : `data/uranium/recipe/*.json` (37 fichiers) et éléments de type recette (alambic). Les machines (concasseur, centrifugeuse…) sont dans [[Recettes des machines]].
+Source : `data/radiocraft/recipe/*.json` (37 fichiers) et éléments de type recette (alambic). Les machines (concasseur, centrifugeuse…) sont dans [[Recettes des machines]].
 
 ## Matières
 | Résultat | Recette |
@@ -77,8 +77,11 @@ Source : `data/uranium/recipe/*.json` (37 fichiers) et éléments de type recett
 | Table de craft en plomb | forge : modèle = lingot de plomb, base = table de craft, ajout = lingot de plomb |
 
 ## Outils et armures
-- **(Corrigé le 2026-12-09, voir plus haut)** Recettes cassées : les recettes de la pioche et du casque en uranium utilisaient l'ingrédient `uranium:deleted_mod_element`, un élément supprimé du mod. Elles ne peuvent pas être craftées tant qu'on ne les corrige pas (vérifié sur ces deux recettes ; les autres outils et armures en uranium suivent probablement le même schéma).
+- **(Corrigé le 2026-12-09, voir plus haut)** Recettes cassées : les recettes de la pioche et du casque en uranium utilisaient l'ingrédient `radiocraft:deleted_mod_element`, un élément supprimé du mod. Elles ne peuvent pas être craftées tant qu'on ne les corrige pas (vérifié sur ces deux recettes ; les autres outils et armures en uranium suivent probablement le même schéma).
 - Armure isolée : forge sans modèle, base = pièce d'armure en uranium, ajout = uranium isolé (vérifié sur le casque).
 
+## Façonneuse (Shaper) (livrée le 2026-12-18)
+La Façonneuse (`Shaper`, GUI 5×5, FE) fabrique désormais toutes les machines et utilitaires avec 41 recettes à motif exact 5×5 (cases vides imposées), 20 à 128 FE/tick, 1 à 5 s (400 à 12 800 FE par cycle). Table complète des motifs dans [[Recettes des machines]] § Façonneuse. Les recettes de table `Craft*` existantes n'ont pas été supprimées (aucun outil de suppression côté Claude) et restent actives tant que Paul ne les retire pas dans MCreator.
+
 ## Recettes introuvables (à confirmer)
-Aucune recette dans `data/uranium/recipe` ni dans les éléments pour : **acier (Steel)**, marteau en acier, concasseur, centrifugeuse, séparateur, CIPU, cristalliseur, réacteur (peut-être géré par la procédure `Reactorcraftingrecipe`), panneau solaire, éolienne, grosse batterie, câbles, seau d'acide sulfurique. L'acier est ingrédient de nombreuses recettes : si aucune recette ne le produit, la progression est bloquée en survie. À vérifier avec Paul (autre source, créatif, loot, ou recettes à écrire).
+Aucune recette dans `data/radiocraft/recipe` ni dans les éléments pour : **acier (Steel)**, marteau en acier, concasseur, centrifugeuse, séparateur, CIPU, cristalliseur, réacteur (peut-être géré par la procédure `Reactorcraftingrecipe`), panneau solaire, éolienne, grosse batterie, câbles, seau d'acide sulfurique. L'acier est ingrédient de nombreuses recettes : si aucune recette ne le produit, la progression est bloquée en survie. À vérifier avec Paul (autre source, créatif, loot, ou recettes à écrire).

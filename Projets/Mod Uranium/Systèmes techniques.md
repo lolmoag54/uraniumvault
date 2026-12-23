@@ -18,7 +18,7 @@ Retour : [[Mod Uranium]]
 - Le zip Forge Energy sert de base pour refaire le système de tuyaux
 
 ## Tech tree
-- Écran d'arbre technologique dédié (touche **K**), en complément des advancements vanilla qui existent toujours ; rendu sobre et optimisé (cartes plates, liens fins, LOD, brouillard limité à la frontière)
+- Écran d'arbre technologique dédié (touche configurable **Techtree key** dans MCreator/Contrôles, **K** par défaut), en complément des advancements vanilla qui existent toujours ; rendu sobre et optimisé (cartes plates, liens fins, LOD, brouillard limité à la frontière)
 - **106 nœuds** depuis le 2026-12-09 (Thorium rempli : 15 obligatoires + 2 bonus, monazite et boss) ; voir [[Arbre technologique]]
 - Jar fourni pour récupérer des éléments : `nuclearsq-0_99_4-beta_1` (mod SQ-Nuclear)
 
@@ -37,8 +37,18 @@ Consignes de lolmoag : minerai dans l'**Overworld**, **machines dédiées** pour
 - Détail des éléments, GUI et procédures : [[Machines]] ; arbre : [[Arbre technologique]] (Thorium = 15 nœuds obligatoires + monazite et boss en bonus, il faut tout découvrir pour ouvrir Uranium).
 - Testé en jeu le 2026-12-09 : les 4 machines produisent (vérifié avec `/data get block`), interfaces et modèles OK.
 
+## Équipement — échelle de puissance (2026-12-23)
+La puissance des armures et des outils suit l'ordre de l'arbre technologique (Thorium < Uranium < Vaelkor < Polonium < Slotin ; Hazmat utilitaire) ; depuis le 2026-12-23, tous les outils sont au minimum à 2× la netherite (dégâts, efficacité, durabilité, enchantement) :
+- **Thorium** (palier 2) : armure 2/7/6/2 = 17 défense, durabilité 25, robustesse 1,0, sans effet radioactif (inchangée).
+- **Uranium** (palier 3) : armure 3/8/6/3 = 20 défense, durabilité 35, robustesse 2,5 ; armure isolée identique avec protection radiation ; outils : efficacité 18, durabilité 4200, enchantement 30, dégâts épée/pioche/hache/pelle/houe 16/12/20/13/2, vitesses vanilla, tier NETHERITE (minimum 2× netherite : dégâts 8/6/10/6,5/1, eff. 9, dur. 2031, ench. 15).
+- **Vaelkor** (arme unique, nœud bonus `gate_uranium`, entre Uranium et Polonium dans l'arbre) : 20 dégâts, vitesse 1,3, efficacité 20, durabilité 5000, enchantement 35, tier NETHERITE ; vague de corium inchangée.
+- **Polonium** (palier 6, onglet Polonium) : armure 4/9/7/4 = 24 défense, durabilité 45, robustesse 4,0, KB 0,1 ; outils : efficacité 24, durabilité 6000, enchantement 40, dégâts 24/18/30/19,5/3, vitesses vanilla, tier NETHERITE.
+- **Slotin** (outil de boss final, après Rufus) : 40 dégâts, vitesse 1,5, efficacité 36, durabilité 8192, enchantement 84, tier NETHERITE ; rayon Cherenkov et blink inchangés.
+- **Hazmat** : 1/3/2/1 = 7 défense, utilitaire radiation (inchangée).
+Le marteau en acier (outil de fabrication pour les pastilles, pas une arme/outil de minage) reste inchangé.
+
 ## Stockage en réseau (ticket Root UM-5) — fait le 2026-12-09
-Inspiré d'Applied Energistics 2, **sans** autocraft, spatial, météorites ni recettes d'AE2. Depuis le 2026-12-10 : blocs, câble (14 formes) et objets = **éléments MCreator** (dossier `computing/stockage`, onglet `Uraniumstorage`), logique = élément **Code personnalisé `UraniumStorage`** (verrouillé) branché par événements (clic droit, mise à jour des voisins, tick du niveau) ; données en plus de l'inventaire (priorité, filtres, mode) dans un *attachment* `uranium:storage_part`. Ce qu'on peut modifier dans MCreator et ce qu'il ne faut pas toucher : [[Guide modèles et textures]] § « Stockage (UM-5) ».
+Inspiré d'Applied Energistics 2, **sans** autocraft, spatial, météorites ni recettes d'AE2. Depuis le 2026-12-10 : blocs, câble (14 formes) et objets = **éléments MCreator** (dossier `computing/stockage`, onglet `Uraniumstorage`), logique = élément **Code personnalisé `UraniumStorage`** (verrouillé) branché par événements (clic droit, mise à jour des voisins, tick du niveau) ; données en plus de l'inventaire (priorité, filtres, mode) dans un *attachment* `radiocraft:storage_part`. Ce qu'on peut modifier dans MCreator et ce qu'il ne faut pas toucher : [[Guide modèles et textures]] § « Stockage (UM-5) ».
 - **Réseau** : tous les blocs de stockage qui se touchent (câble de stockage, lecteur, terminal, bus, établi, IO port, point d'accès). Le graphe est mis en cache et recalculé seulement quand un de ces blocs est posé/cassé ou qu'un chunk change. Un bus ne se branche que par son dos.
 - **Contrôleur** : obligatoire, reçoit des FE par les câbles en cuivre du mod (tampon 200 000 FE). Coût : 2 FE/t + 2 par lecteur + 1 par bus, terminal, établi, IO port, point d'accès. Sans énergie : réseau hors ligne (texture éteinte, terminal « Offline »). Un seul contrôleur compte (le premier).
 - **Cellules** (dans le lecteur, 10 par lecteur) : objets 1k/4k/16k/64k octets, **63 types** max ; fluides 1k/4k/16k, **5 types** max (8 000 mB par octet). Chaque type coûte octets/128 ; 8 objets par octet. Les objets avec contenu (shulker plein, bundle plein, cellule pleine) sont refusés (protection NBT).
@@ -51,7 +61,7 @@ Inspiré d'Applied Energistics 2, **sans** autocraft, spatial, météorites ni r
 - **Outil réseau** : clic droit = diagnostic (état, blocs, FE/t, énergie, octets, types).
 - Arbre : nœuds bonus du système Radium (sous la RAM) ; les blocs de stockage sont **verrouillés** tant que leur nœud n'est pas débloqué (normal, `/uranium unlockall` pour tester).
 - **Énergie** : le panneau solaire ne se branche que **par-dessous** (drapeau `cablesFCopperDown` seulement) : poser un câble FE sous lui, puis le câble jusqu'au contrôleur.
-- Recettes : voir les fichiers `data/uranium/recipe/storage_*.json` (processeur, RAM, DRAM, carte mère, unité centrale, acier, plomb, thorium). À ajuster librement.
+- Recettes : voir les fichiers `data/radiocraft/recipe/storage_*.json` (processeur, RAM, DRAM, carte mère, unité centrale, acier, plomb, thorium). À ajuster librement.
 
 ## Voir aussi
 [[Arbre technologique]] · [[Réacteur]] · [[Énergie]] · [[Fluides et tuyaux]] · [[Machines]] · [[Monde et créatures]] · [[Inventaire des éléments]]

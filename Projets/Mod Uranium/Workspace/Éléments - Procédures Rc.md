@@ -32,6 +32,9 @@ Procédures préfixées `Rc` (reactor control). Chemin : `elements/<Nom>.mod.jso
 ## Encapsulating unit et analyseur XRF
 [[Rcencaptick]], [[Rcencapprogress]], [[Rcxrftick]], [[Rcxrfprogress]]
 
+## Façonneuse
+[[Rcshaperprogress]]
+
 ## Bassin de refroidissement
 [[Rcpooltick]], [[Rcpoolprogress]], [[Rcpoolwater]]
 

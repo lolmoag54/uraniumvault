@@ -28,6 +28,7 @@ Retour : [[Mod Uranium]] · Détail des nœuds : [[Arbre technologique]]
 ## Utilités de l'uranium appauvri / enrichi
 - Outils en uranium (pioche, hache, épée, pelle, houe) et armure en uranium : déblocage via l'uranium appauvri
 - Armure « isolée » (insulated) : via l'uranium isolé, dérivé de l'uranium enrichi
+- Équilibrage 2026-12-22 : uranium = palier intermédiaire (armure 20 déf. 3/8/6/3, 35 durabilité, robustesse 2,5 ; outils eff. 9, 2000 durabilité, enchant 15, dégâts 8/6/10/6,5/1) ; l'armure isolée a les mêmes stats ; le polonium (palier 5) est au-dessus (24 déf. 4/9/7/4, 45 durabilité, robustesse 4,0 ; outils eff. 12, 3000 durabilité, enchant 18, dégâts 11/8/12/8/1,5).
 - Utilités voulues à l'origine : barres de combustible, munitions perforantes ou blindage lourd (appauvri)
 
 ## Branche Radium (capsules)

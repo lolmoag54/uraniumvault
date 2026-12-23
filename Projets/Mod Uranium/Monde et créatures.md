@@ -29,8 +29,8 @@ Retour : [[Mod Uranium]]
 | Cerf cristallin | cristal radiférent ×1–2 (50 %) | `loot_table/entities/crystalstag.json` |
 | Boss Thorium | uranium enrichi ×4 (100 %) | `GameBus.bossLoot` dans `UraniumTechTree.java` |
 
-- Les tables sont des fichiers JSON ajoutés à la main dans `src/main/resources/data/uranium/loot_table/entities/` (le champ « drop » de MCreator ne gère qu'un objet sans chance) ; le champ `mobDrop` des mobs reste vide.
-- Boss : la mort scénarisée (`Thoriumbossmort`) supprime tous les objets au sol dans 40 blocs pendant quelques ticks, donc le butin tombe **3 s (60 ticks) après la mort**, à l'endroit du boss, via `GameBus.bossLoot` dans `UraniumTechTree.java` (`UraniumMod.queueServerWork`) ; pas de table de butin pour le boss, sinon il serait effacé ou donné deux fois.
+- Les tables sont des fichiers JSON ajoutés à la main dans `src/main/resources/data/radiocraft/loot_table/entities/` (le champ « drop » de MCreator ne gère qu'un objet sans chance) ; le champ `mobDrop` des mobs reste vide.
+- Boss : la mort scénarisée (`Thoriumbossmort`) supprime tous les objets au sol dans 40 blocs pendant quelques ticks, donc le butin tombe **3 s (60 ticks) après la mort**, à l'endroit du boss, via `GameBus.bossLoot` dans `UraniumTechTree.java` (`RadiocraftMod.queueServerWork`) ; pas de table de butin pour le boss, sinon il serait effacé ou donné deux fois.
 
 Les trois sont dans l'almanach de l'[[Arbre technologique]] (touche M depuis l'écran de l'arbre) ; le boss y apparaît aussi comme nœud bonus du système Thorium.
 

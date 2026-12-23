@@ -37,6 +37,7 @@ Objectif : Claude applique ces règles sans que Paul ait à les réexpliquer. Ch
 - **[convention]** Blocs fixes : format Blockbench « Java Block/Item » (JSON). Un bloc fait 16 unités ; les éléments doivent rester entre −16 et 32 sur chaque axe.
 - **[convention]** Blocs et mobs animés : **GeckoLib** (éolienne = GeckoLib Block) ou **Modded Entity** avec modèle/animations Java (cerf cristallin, boss Thorium), animations nommées et reliées aux procédures (`WindturbineConditionDeLecture` Slow / Medium / Fast).
 - **[convention]** Textures en puissances de 2 (16, 32, 64, 128…), densité de pixels cohérente sur un même modèle, dépliage UV propre, pas de faces inutiles cachées.
+- **[convention] Textures opaques sans trous** : dessiner les usures, rayures et piqûres translucides sur un calque séparé, puis composer avec `alpha_composite` et forcer l'alpha à 255 sur toutes les tuiles opaques. Ne jamais écrire un fill RGBA semi-transparent directement sur la tuile : il remplace l'alpha du pixel et perfore la texture (défaut « troué » des machines thorium v3). Seuls les pixels de verre restent transparents.
 - **[Paul]** **Éviter le z-fighting** (bug de texture où deux faces au même endroit se battent pour s'afficher et scintillent ; constaté sur la pastilleuse) :
   - ne jamais laisser deux faces dans le même plan qui se chevauchent (cubes superposés avec un dessus, un dessous ou un côté au même niveau) ;
   - pas de pièces rondes faites de carrés tournés superposés à la même hauteur : utiliser des tranches côte à côte, sans chevauchement (disque en paliers) ;
@@ -45,7 +46,7 @@ Objectif : Claude applique ces règles sans que Paul ait à les réexpliquer. Ch
   - avant de livrer, vérifier par script qu'aucune paire de cubes n'a de faces coplanaires qui se chevauchent, puis regarder le modèle de près dans Blockbench.
 - **[convention]** Émissif GeckoLib : fichier à part au nom `<texture>_glowmask.png` (exemples : `eolienne_glowmask`, `cerf_cristallin_glowmask`).
 - **Noms de fichiers (observés dans le workspace)** : minuscules avec `_`, accents évités. Suffixes : `_off` / `_eteinte` éteint, `_allumee` allumé, `_usee` / `_use` / `_worn` usé, `_glowmask` émissif, `_0` à `_5` niveaux de charge.
-- **Emplacements** : modèles dans `models/<nom>.json` (+ `.json.textures`, fichier de correspondance des textures créé par MCreator) ; textures dans `src/main/resources/assets/uranium/textures/` (`block/`, `item/`, `entities/`, `screens/`, `models/armor/`).
+- **Emplacements** : modèles dans `models/<nom>.json` (+ `.json.textures`, fichier de correspondance des textures créé par MCreator) ; textures dans `src/main/resources/assets/radiocraft/textures/` (`block/`, `item/`, `entities/`, `screens/`, `models/armor/`).
 - **Câbles et tuyaux** : une forme par combinaison de voisins : `E F I L LC LCC LT LTC S T TC TX TXC TXCC X XC` (+ `N` côté câbles). Chaque forme a son modèle (`electrical_cable_<forme>.json`, `pipe_<forme>.json`) et son élément (`Cable<Forme>`, `Coolantpipe<Forme>`). Voir [[Énergie]] et [[Fluides et tuyaux]].
 - **Armures** : deux couches de modèle porté (`*_layer_1.png`, `*_layer_2.png`) + quatre icônes d'objet par armure.
 
@@ -65,16 +66,31 @@ Les 10 blocs, le câble (14 blocs) et les 12 objets du stockage sont de **vrais 
 | `storage_controller` | `StorageController` (éteint = `default`, allumé = `on`) | `0` = `storage_controller` / `storage_controller_on` |
 | `storage_cable` | `StorageCable` (câble seul + objet) | `0` = `storage_cable` |
 | `storage_cable_<forme>` (13) | `StorageCable<FORME>` (posées par le code) | `0` = `storage_cable` |
-| `storage_drive`, `storage_terminal` | lecteur, terminal (face avant au nord) | `0` = `storage_casing`, `1` = face avant |
-| `import_bus`, `export_bus`, `storage_bus` | bus (**plaque au sud**, bout de câble vers le nord) | `0` = face, `1` = `storage_casing`, `2` = `storage_cable` |
-| `cell_workbench` | établi de cellules | `0` = côté, `1` = dessus, `2` = `storage_casing` |
+| `storage_drive`, `storage_terminal` | lecteur, terminal (face avant au nord) | `1` = texture unique (`storage_drive` / `terminal`) |
+| `import_bus`, `export_bus`, `storage_bus` | bus (**plaque au sud**, bout de câble vers le nord) | `0` = face, `1` = `bus_casing` (dos + tranches), `2` = `storage_cable` |
+| `cell_workbench` | établi de cellules | `0` = `cell_workbench` |
 | `io_port` | IO port | `0` = côté, `1` = dessus/dessous |
 | `wireless_access_point` | point d'accès sans fil | `0` = socle, `1` = antenne |
 
 **Formes du câble** : lettres = bras du modèle vu avec `facing=north` (n nord, s sud, e est, w ouest, u haut, d bas) : `s`, `ns`, `ed`, `wu`, `ned`, `sew`, `swu`, `sud`, `nseu`, `nswd`, `ewud`, `sewud`, `nsewud`. Avec les 6 orientations, ces 13 formes + le câble seul couvrent les 64 cas de voisins (calcul fait, le câble FE en utilise 17 parce que certaines font doublon). Le code (`updateCable`) choisit la forme et l'orientation à chaque bloc posé/cassé à côté. Garder les bras aux mêmes endroits si on retouche un modèle de forme.
 
+**Résolution des textures de stockage** (depuis le 2026-12-12) : les **15 textures de bloc** du stockage sont en haute résolution, UV des modèles toujours 0–16. `storage_cable.png` est la seule redessinée finement (128×128, 8 px par unité ; lignes droites, croix de jonction). Les 10 autres textures statiques sont en **128×128**, agrandies en **nearest-neighbor ×8 exact** depuis les 16×16 d'origine : dessin et palette identiques. Les **3 faces avant des bus** ont ensuite été redessinées (voir ci-dessous). `storage_controller_on` est l'animée 4 frames en **128×512** (frames de 128×128, `.mcmeta` inchangé). Pour retoucher une texture de stockage, travailler directement en 128 (8 px = 1 unité d'UV) et garder les UV 0–16. Depuis le 2026-12-13, `bus_casing.png` (128×128, dessinée directement) s'ajoute pour le dos et les tranches des trois bus ; `storage_casing.png` reste dans les fichiers mais n'est plus référencée par les modèles actuels.
+
+**Faces avant des bus** (depuis le 2026-12-12) : `bus_import`, `bus_export` et `bus_storage` sont **redessinées directement en 128×128**, elles ne sont plus des agrandissements. La zone utile est l'UV `[2,2,14,14]` (96 px centraux, 8 px = 1 unité) ; les 16 px de bord ne sont pas vus et servent de réserve pour les mipmaps. Dessin commun : cadre métal biseauté, panneau noir brossé, écran encastré avec scanlines, vis aux coins, `UM-5`, voyants, plaque de libellé. Couleurs d'accent : import bleu `(61,142,240)`, export orange `(240,138,42)`, stockage violet `(138,90,208)`. Le texte se lit normalement sur la face sud (pas en miroir). Sauvegardes de l'ancienne version : `_backup_stockage_2026-12-12/avant_bus_redessines/`.
+
+**Dos et tranches des bus** (depuis le 2026-12-13) : `bus_casing.png` (128×128) remplace `storage_casing` sur la clé `1` des trois bus — dos, est, ouest, haut et bas. Panneau de service sombre : cadre biseauté, grilles d'aération, bride de connecteur autour du passage du câble, quatre vis, voyants verts, `UM-5` et `UM-5 BUS`. Le centre du dos (6×6) est masqué par l'embout `cable_stub`, donc les détails restent sur le pourtour. Les UV des tranches réutilisent les 2 unités extérieures du dos (`est [0,2,4,14]`, `ouest [12,2,16,14]`, `haut [2,12,14,16]`, `bas [2,0,14,4]`) : garder les détails dans cette bande si la texture est retouchée, sinon ils se répètent sur les côtés. Sauvegarde et aperçu : `_backup_stockage_2026-12-12/avant_bus_casing/`.
+
+**Texture et embout des bus** : `storage_cable.png` fait **128×128** (8 px par unité, UV 0–16 inchangées), métal sombre + lignes vertes du `storage_casing` (même vert `(23,128,58)`). Le cœur central (`[5,5,11,11]`) porte une **croix verte + un nœud compact** pour les jonctions ; les faces qui croisent deux axes gardent cette UV.
+
+**UV des cœurs droits** : les faces visibles qui ne croisent qu'un axe réutilisent les bandes des bras, pour garder exactement la même largeur de ligne et de rainure :
+- ligne le long de `v` (dessus/dessous d'un câble N-S, côté d'un câble vertical) → bande haut `[5,0,11,5]` ;
+- ligne le long de `u` (côté d'un câble N-S, dessus/dessous d'un câble E-O) → bande droite `[11,5,16,11]`.
+Modèles concernés : `storage_cable_ns`, `_s`, `_ed`, `_sew`, `_sud`, `_wu`. Ne pas remettre de bordure noire sur le pourtour de la texture : elle couperait les lignes vertes aux bords des blocs.
+
+L'embout `cable_stub` des trois bus va jusqu'au bord du bloc (`z=0`) et reprend les UV latérales des bras du câble : le laisser affleurant pour éviter un trou face à un câble voisin.
+
 **Modifier un modèle** :
-1. Ouvrir `models/<nom>.json` dans Blockbench (textures dans `src/main/resources/assets/uranium/textures/block/`).
+1. Ouvrir `models/<nom>.json` dans Blockbench (textures dans `src/main/resources/assets/radiocraft/textures/block/`).
 2. Garder le **même nom de fichier** et les **mêmes clés de texture** (`0`, `1`, `2`). Pour une nouvelle texture : l'ajouter aussi dans le mapping du modèle (Ressources → Modèles 3D → *Modifier le mappage de textures*).
 3. Exporter en « Java Block/Item » par-dessus `models/<nom>.json` (ou *Importer un modèle JSON 3D* avec le même nom), UV entre 0 et 16, face avant au nord (bus : plaque au sud).
 4. Si la forme change, mettre à jour la **boîte de collision** dans l'élément (onglet Bounding box).

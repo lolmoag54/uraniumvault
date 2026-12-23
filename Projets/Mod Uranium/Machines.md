@@ -23,6 +23,7 @@ Chaque machine a un élément bloc, un GUI, une procédure « OnTickUpdate » et
 | Réacteur | Fission, voir [[Réacteur]] | `Reactor`, `Reactorcontrolgui`, … |
 | Encapsulating unit | Capsule vide + cristal radiférent → capsule radiférente (`Rdiderouscapsule`), FE | `Encapsulatingunit` (bloc), `Encapsulatingunitgui`, `Rcencapprogress`, `Rcencaptick` ; 30 FE/tick, 5 s, 20 000 FE max, propriété `encapsulating` |
 | Analyseur XRF | Capsule radiférente → capsule valide (`Radiferouscapsuleanalysed`) ou invalide + rapport valide/invalide, FE | `XRFanalyser` (bloc, dureté 4 depuis le 2026-12-03), `XRFanalysergui`, `Rcxrfprogress`, `Rcxrftick` ; 40 FE/tick, 5 s, 20 000 FE max, propriété `analysing`, 60 % valide (`Radiferouscapsuleanalysed` en sortie 1), 40 % invalide (`Invalidradiferouscapsule` en sortie 2), sans rapports dans la version actuelle de Paul (`random(1,10) ≤ 6`) ; test des sorties corrigé par Paul (slots 1 et 2, vérifié dans `RcxrftickProcedure.java` le 2026-11-30), la machine démarre sorties vides |
+| Façonneuse (Shaper) | Craft de toutes les machines et utilitaires en grille 5×5, avec FE | `Shaper` (bloc), `Shapergui`, `ShaperLogic` (code verrouillé), `Rcshaperprogress` ; 41 recettes, 20–128 FE/tick, propriété `shaping` 0–100 |
 
 ## Machines thorium (2026-12-09, sans énergie)
 Modèles Blockbench v2 (nuit du 09/12, inspirés de vraies machines : broyeur à boulets, cuve de lixiviation agitée, étuve à plateaux, four à arc électrique ; 26 à 34 cubes) `thorium_grinder`, `leaching_vat`, `precipitation_dryer`, `metallurgical_furnace` (atlas `thorium_machines.png` 256×256 + textures animées `thorium_drum`, `thorium_liquid`, `thorium_furnace_glow` ; `thorium_rollers` n'est plus utilisée), rotation horizontale, transparence CUTOUT. Procédures sur le modèle de `Siliciumcraft` sans énergie : produit 1 par cycle, propriété entière remise à 0 quand l'entrée manque.
@@ -33,7 +34,22 @@ Modèles Blockbench v2 (nuit du 09/12, inspirés de vraies machines : broyeur à
 | Séchoir de précipitation | 0 = solution → 1 = oxyde | 120 ticks | `Precipitationdryer`, `Precipitationdryergui`, `Thdrytick`, `Thdryprogress` (`drying`) |
 | Four métallurgique | 0 = oxyde, 1 = charbon / charbon de bois → 2 = lingot | 200 ticks | `Metallurgicalfurnace` (lumière 3), `Metallurgicalfurnacegui`, `Thsmelttick`, `Thsmeltprogress` (`smelting`) |
 
+## Façonneuse (Shaper) (livrée le 2026-12-18)
+Bloc `Shaper` (modèle `faconneuse`, voir [[Modèles Blockbench]]) : assemble toutes les autres machines en grille **5×5** avec de l'énergie.
+
+- **Bloc `Shaper`** : inventaire **26 slots** (25 entrées `0–24` + 1 sortie `25`), pile 64, inventaire lâché et comparateur activés, énergie **20 000 FE** (200 FE/tick max en réception et en extraction), propriété entière `shaping` (0–100), ouvre `Shapergui` au clic droit ; aucun `onTickUpdate` (toute la logique est dans `ShaperLogic`).
+- **GUI `Shapergui`** (280×240, texture `shapergui.png`) : 25 cases d'entrée **sans restriction** (IDs 0–24), 1 case de sortie (ID 25), flèche de progression `rc_arrow.png` (9 images, procédure `Rcshaperprogress`), barre FE `rc_bar_energy.png` (21 images, procédure `Rcreppower`), labels `SHAPER` et `FE` (clés `gui.uranium.shapergui.label_title` / `label_fe`), inventaire joueur avec `inventoryOffsetX: 0`, `inventoryOffsetY: 39`.
+- **Procédure `Rcshaperprogress`** : clone de `Rcxrfprogress` lisant la propriété `shaping`.
+- **Code verrouillé `ShaperLogic`** (`src/main/java/net/mcreator/radiocraft/ShaperLogic.java`) : table des 41 recettes, consommation FE et progression ; ne dépend pas des classes générées (`Container`, énergie par `Capabilities.Energy.BLOCK` via `ILevelExtension.getCapability`, propriété et bloc retrouvés par nom de registre `radiocraft:shaper` / `shaping`). Les Façonneuses sont suivies par `ChunkEvent.Load`, `BlockEvent.NeighborNotifyEvent` et `LevelTickEvent.Post`.
+
 ## Fonctionnement vérifié dans le code
+### Façonneuse
+- À chaque tick serveur, `ShaperLogic` cherche une recette dont le **motif 5×5 exact** correspond aux 25 slots (même objet dans chaque case requise, cases `-` vides ; la quantité au-delà de 1 dans une entrée est ignorée) et dont la sortie est vide ou déjà du même objet avec la place nécessaire (limite 64).
+- Si la recette est valide, la sortie compatible et l'énergie ≥ `energyPerTick` : retire le coût en FE du stockage du bloc, augmente `shaping` de `progressPerTick` ; à 100, consomme **1 objet par case requise**, ajoute la sortie (×1 à ×8) et remet `shaping` à 0.
+- Sinon (aucune recette, sortie incompatible ou pleine, énergie insuffisante) : `shaping` retombe immédiatement à 0.
+- Durées : +5 par tick → 20 ticks (1 s) ; +2 → 50 ticks (2,5 s) ; +1 → 100 ticks (5 s). Coût par cycle : 400 à 12 800 FE.
+- 41 recettes : 29 machines et utilitaires (dont câbles, tuyaux et batterie), 10 éléments de stockage, `Teleporteur` et `Leadcraftingtable`. Détail des motifs, coûts et durées dans [[Recettes des machines]].
+
 ### Concasseur
 - Slot 0 = entrée. Uranium brut (normal ou deepslate) → `CrusherrecipeProcedure` ; pitchblende → `Crucherrecipepitchblende` ; sinon l'état `crushing` retombe à 0.
 - Appelle `RcthermalcrusherProcedure` (chaleur de la machine) à chaque tick.

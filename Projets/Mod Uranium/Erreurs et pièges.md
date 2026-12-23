@@ -7,18 +7,18 @@ statut: à relire avant toute écriture dans le workspace
 
 Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle pour ne pas les refaire. Source : la mise en place des GUI et de la logique de l'Encapsulating unit et de l'analyseur XRF (2026-11-29). Voir aussi [[Journal]], [[Machines]], [[Guide modèles et textures]].
 
-## 1. MCreator ouvert écrase `uranium.mcreator`
-- **Symptôme** : les entrées ajoutées à la main dans `uranium.mcreator` (GUI, procédures, objets) disparaissent. Arrivé deux fois, au build puis à une sauvegarde, tant que MCreator restait ouvert.
+## 1. MCreator ouvert écrase `radiocraft.mcreator` (ex-`uranium.mcreator`)
+- **Symptôme** : les entrées ajoutées à la main dans `radiocraft.mcreator` (GUI, procédures, objets) disparaissent. Arrivé deux fois, au build puis à une sauvegarde, tant que MCreator restait ouvert.
 - **Conséquence** : les blocs pointent vers des éléments que MCreator ne connaît plus → la compilation Java échoue avec `cannot find symbol class <Nom>guiMenu` (ex. `EncapsulatingunitguiMenu`, `XRFanalyserguiMenu`).
 - **Règle** :
   1. Demander à Paul de **fermer MCreator complètement, sans sauvegarder**, et attendre sa confirmation.
-  2. Copier `uranium.mcreator` en `uranium.mcreator.bak_<sujet>` (les sauvegardes se numérotent : `bak_gui_xrf_encap`, `2`, `3`).
+  2. Copier `radiocraft.mcreator` en `radiocraft.mcreator.bak_<sujet>` (les sauvegardes se numérotent : `bak_gui_xrf_encap`, `2`, `3` ; les anciennes sauvegardes du workspace s'appellent encore `uranium.mcreator.bak_*`).
   3. Éditer le registre.
   4. Dire à Paul de rouvrir le workspace puis de lancer **Build & Gradle → Regenerate Code** avant de recompiler.
-- Ne jamais éditer `uranium.mcreator` ni les blocs pendant que MCreator tourne.
+- Ne jamais éditer `radiocraft.mcreator` ni les blocs pendant que MCreator tourne.
 
 ## 2. Un `.mod.json` sans entrée dans le registre est ignoré
-- Créer `elements/<Nom>.mod.json` ne suffit pas : il faut aussi une entrée dans `mod_elements` de `uranium.mcreator`.
+- Créer `elements/<Nom>.mod.json` ne suffit pas : il faut aussi une entrée dans `mod_elements` de `radiocraft.mcreator`.
 - Entrée minimale, à insérer juste après `"mod_elements": [` : `name`, `type` (`gui`, `procedure`, `item`, `block`…), `compiles: false`, `locked_code: false`, `registry_name`, `metadata: {files: []}`, `path` (ex. `~/machines`). MCreator remplit le reste.
 - `registry_name` : `XRFanalyser` → `xr_fanalyser`, donc `XRFanalysergui` → `xr_fanalysergui` (la fonte de casse insère un `_`). Les classes générées gardent le nom de l'élément : `XRFanalyserguiMenu`.
 - Une entrée écrite à la main reste `compiles: false` tant que **Regenerate Code** n'a pas été lancé : le code Java n'existe pas avant.
@@ -68,13 +68,13 @@ Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle p
 ## 11. Remplacer un rendu généré par MCreator sans verrouiller l'élément (2026-12-08)
 - Un `BlockEntityRenderer` enregistré dans un fichier custom avec `@SubscribeEvent(priority = EventPriority.LOWEST)` sur `EntityRenderersEvent.RegisterRenderers` passe **après** celui de MCreator et le remplace (exemple : `UraniumWindTurbineRenderer`). Pas besoin de verrouiller le code de l'élément, MCreator peut continuer à régénérer.
 - Un bloc animé plus grand qu'un bloc disparaît quand son pied sort de l'écran : surcharger `getRenderBoundingBox(be)` (et `shouldRenderOffScreen()`) dans le renderer.
-- Pour tester en jeu depuis MCreator : bouton ▶ (Lancer le client), monde créatif, `/give @s uranium:<id>` pour débloquer les nœuds de l'arbre. Arrêter le client avec le carré rouge de MCreator avant de rebuild.
+- Pour tester en jeu depuis MCreator : bouton ▶ (Lancer le client), monde créatif, `/give @s radiocraft:<id>` pour débloquer les nœuds de l'arbre (les commandes d'administration restent `/uranium unlockall <joueur>`). Arrêter le client avec le carré rouge de MCreator avant de rebuild.
 - Les classes du jar Minecraft sont en Java 25 : impossible de compiler hors MCreator avec un JDK 21.
 
 ## 12. Objets vanilla dans les `.mod.json` : noms « legacy » de MCreator (2026-12-09)
 - MCreator 2026.2 garde des noms d'avant 1.13 pour certains objets ; un nom inconnu devient **`minecraft:air`** sans erreur (recette cassée, test de slot toujours faux).
 - Vérifiés : `Items.COAL#0` (charbon), `Items.COAL#1` (charbon de bois), `Items.DYE#15` (poudre d'os), `Blocks.BRICK_BLOCK` (briques), `Blocks.SAND#0`. Fonctionnent tels quels : `Items.IRON_INGOT`, `Items.FLINT`, `Items.GUNPOWDER`, `Items.GLASS_BOTTLE`, `Items.COPPER_INGOT`, `Items.LAVA_BUCKET`, `Items.STICK`, `Blocks.PISTON`, `Blocks.STONECUTTER`, `Blocks.GLASS`, `Blocks.CAULDRON`, `Blocks.FURNACE`, `Blocks.BLAST_FURNACE`.
-- Toujours relire les JSON générés dans `data/uranium/recipe/` (chercher `minecraft:air`) et le Java des procédures après un build.
+- Toujours relire les JSON générés dans `data/radiocraft/recipe/` (chercher `minecraft:air`) et le Java des procédures après un build.
 - Après « Régénérer », MCreator réécrit les `.mod.json` (même contenu) : relire le fichier avant de l'écraser.
 - Nouvelle recette JSON = l'ajouter aussi à `RecipeIndex.RECIPE_FILES` dans `UraniumTechTree.java`, sinon l'arbre affiche « No crafting recipe yet ».
 - Dans un modèle JSON custom, ne mettre dans `textures` que les clés présentes dans le `.json.textures` (pas de `particle` en plus).
@@ -88,12 +88,12 @@ Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle p
 - Un nouveau nœud de l'arbre de catégorie MACHINE **bloque le clic droit** sur son bloc tant qu'il n'est pas débloqué (`lockMachines`) : en test, faire `/uranium unlockall <joueur>` avant de croire à un bug.
 - Un bloc qui ouvre une interface « mange » le clic droit des objets qui doivent agir sur lui (outil, terminal sans fil) : renvoyer `InteractionResult.PASS` dans `useItemOn` pour ces objets.
 - Recette de forge (Smithing) MCreator : si le champ « modèle » (template) est vide, le JSON contient `"template": []` et la recette est refusée au chargement.
-- Une recette dont l'objet de déblocage (`unlockingItems`) a été supprimé génère un progrès `uranium:deleted_mod_element` qui ne se charge pas : vérifier ce champ aussi.
+- Une recette dont l'objet de déblocage (`unlockingItems`) a été supprimé génère un progrès `radiocraft:deleted_mod_element` qui ne se charge pas : vérifier ce champ aussi.
 - Données dans un composant d'objet (26.1) : utiliser `ItemStackTemplate` (immuable, avec `equals`) et pas `ItemStack`.
 - Le journal du jeu (`run/logs/latest.log`) liste les textures manquantes et les fichiers de données refusés : c'est le meilleur audit après un build.
 
 ## 15. Modèles de blocs écrits en Java (2026-12-09, remplacé le 2026-12-10 par le §16 pour le stockage)
-- À « Régénérer », MCreator recopie **tous** les `models/*.json` du workspace dans `assets/uranium/models/custom/` (même sans élément qui les utilise) en **retirant la section `textures`**. Un bloc écrit à la main peut donc utiliser un modèle MCreator : `models/block/<bloc>.json` = `{"parent": "uranium:custom/<modèle>", "textures": {"0": "uranium:block/…", "particle": …}}`.
+- À « Régénérer », MCreator recopie **tous** les `models/*.json` du workspace dans `assets/radiocraft/models/custom/` (même sans élément qui les utilise) en **retirant la section `textures`**. Un bloc écrit à la main peut donc utiliser un modèle MCreator : `models/block/<bloc>.json` = `{"parent": "radiocraft:custom/<modèle>", "textures": {"0": "radiocraft:block/…", "particle": …}}`.
 - Les fichiers de `models/block/` et les blockstates qui n'appartiennent à aucun élément ne sont pas écrasés par la régénération.
 - Ne pas renommer ni supprimer un de ces modèles dans MCreator : le bloc pointe dessus par son nom (sinon damier violet).
 - Un modèle sans parent n'a pas de réglages d'affichage : mettre la section `display` dans le modèle Blockbench, sinon l'objet s'affiche mal en main et dans l'inventaire.

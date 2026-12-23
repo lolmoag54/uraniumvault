@@ -8,15 +8,16 @@ statut: en cours
 Mod Minecraft développé avec MCreator, centré sur l'uranium, le plutonium et la chaîne nucléaire complète (minerai → enrichissement → réacteur → retraitement).
 
 ## Identité du mod
-- Mod ID : `uranium` — nom affiché : « uranium » — version `0.0.1` — auteur : `moddeurs`
-- Plateforme : NeoForge `[26.1.2.95,)`, Minecraft `26.1.2`
-- Dépendances optionnelles : GeckoLib, JEI
-- Package Java : `net.mcreator.uranium`
+- Mod ID : `radiocraft` — nom affiché : `radiocraft` — version `0.0.2` — auteur : `Radioteam` — licence : Creative Commons Attribution-NonCommercial 3.0
+- Description : RadioCraft, mod centré sur l'industrie nucléaire et les matériaux radioactifs (chaîne complète minerai → enrichissement → réacteur → retraitement)
+- Plateforme : NeoForge `[26.1.2.95,)`, Minecraft `26.1.2` (dépendances déclarées : NeoForge + Minecraft uniquement)
+- Package Java : `net.mcreator.radiocraft`
+- Ancien nom avant le renommage du 2026-12-18 : mod ID `uranium`, nom « uranium », version `0.0.1`, auteur `moddeurs`. Compatibilité conservée : commandes `/uranium`, fichier `uranium_teleporteurs.dat`, id interne `"uranium"` (`SYS_URANIUM`)
 
 ## Emplacement
-- Workspace actuel : `C:\Users\lolmo\Documents\mcreator` (fichier `uranium.mcreator`)
+- Workspace actuel : `C:\Users\lolmo\Documents\mcreator_true` (fichier `radiocraft.mcreator`) ; l'ancien dossier `C:\Users\lolmo\Documents\mcreator` ne contient plus que `.git`
 - Ancien chemin mentionné : `F:\mcreator\uranium` (git, générateur neoforge-26.1.2)
-- Dossiers clés : `elements/` (≈ 300 éléments `.mod.json`), `models/` (modèles Blockbench/JSON), `src/main/java/net/mcreator/uranium/` (code généré + code perso), `src/main/resources/` (assets + data)
+- Dossiers clés : `elements/` (536 entrées enregistrées), `models/` (modèles Blockbench/JSON), `src/main/java/net/mcreator/radiocraft/` (code généré + code perso), `src/main/resources/` (assets + data sous le namespace `radiocraft`)
 
 ## Répartition du travail
 - Paul : les textures

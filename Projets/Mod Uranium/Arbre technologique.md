@@ -14,20 +14,20 @@ Voir aussi : [[Chaîne uranium]] · [[Machines]] · [[Monde et créatures]]
 ## En bref
 | Élément | Valeur |
 |---|---|
-| Ouverture | touche **K** (par défaut) ou bouton **☢** dans l'inventaire |
+| Ouverture | touche configurable dans MCreator (élément `Techtreekey`, « Techtree key », catégorie Inventaire, **K** par défaut) ou bouton **☢** dans l'inventaire |
 | Almanach | touche **M** depuis l'arbre |
 | Progression | 5 systèmes en chaîne stricte, **104 nœuds obligatoires + 2 bonus = 106** (depuis le 2026-12-09) |
 | Déblocage | objet dans l'inventaire (scan 1×/s, si le système est ouvert et les parents découverts) ou mob tué pour les nœuds de chasse |
 | Verrouillage | crafts et machines bloqués tant que le nœud n'est pas découvert |
-| Fichier | `src/main/java/net/mcreator/uranium/UraniumTechTree.java` |
+| Fichier | `src/main/java/net/mcreator/uranium/UraniumTechTree.java` (workspace `mcreator_true`, mod id `uranium`) |
 
 ## Architecture du fichier
 | Classe / bloc | Rôle |
 |---|---|
 | `TechTree` | systèmes, catégories, nœuds (`add`, `auto`, `kill`, `bonusKill`), recettes manuelles (`process`, `addManual`, `station`), almanach (`mob`) |
-| `RecipeIndex` + `Json` | indexe les recettes JSON de `data/uranium/recipe/` et les tables de butin des minerais pour relier recettes et drops aux nœuds |
-| `TechTreeCommon` | serveur : attachment `uranium:tech_unlocked`, scan d'inventaire, event de mort, verrouillage, paquet `tech_sync` |
-| `TechTreeClient` | client : touche K, bouton d'inventaire, ouverture de l'écran |
+| `RecipeIndex` + `Json` | indexe les recettes JSON de `data/uranium/recipe/` et les tables de butin des minerais pour relier recettes et drops aux nœuds ; depuis le 2026-12-20, ajoute aussi les motifs 5×5 de la Façonneuse (`ShaperLogic.shapes()`, méthode `addShaper`) et ignore les recettes JSON des objets « Façonneuse uniquement » (voir [[Façonneuse (Shaper)]]) |
+| `TechTreeCommon` | serveur : attachment `radiocraft:tech_unlocked`, scan d'inventaire, event de mort, verrouillage, paquet `tech_sync` |
+| `TechTreeClient` | client : touche configurable MCreator (`UraniumModKeyMappings.TECHTREEKEY`), bouton d'inventaire, ouverture de l'écran |
 | `TechTreeScreen` | écran de l'arbre : zoom, filtres, recherche, panneau de détail, animations |
 | `AlmanacScreen` | almanach des mobs (touche M depuis l'arbre) |
 
@@ -51,7 +51,7 @@ Les colonnes des nœuds sont **locales à chaque système** ; `off()` ajoute le 
 - `kill(...)` : se débloque quand le joueur tue l'entité ciblée (`LivingDeathEvent`), à condition que les parents soient déjà découverts (`canUse`).
 - `bonusKill(...)` : comme `kill`, mais le nœud est bonus : il ne compte pas pour terminer son système.
 - Chaque déblocage affiche « Tech unlocked: … » et est synchronisé.
-- Sauvegarde : attachment `uranium:tech_unlocked` (`copyOnDeath`) ; le client reçoit la liste complète à la connexion, au respawn et à chaque changement.
+- Sauvegarde : attachment `radiocraft:tech_unlocked` (`copyOnDeath`) ; le client reçoit la liste complète à la connexion, au respawn et à chaque changement.
 - Un nœud dont l'`item` n'existe pas dans le registre ne se débloque jamais (et bloque ses enfants et son système). Les nœuds de chasse n'utilisent pas d'objet, seulement une icône (œuf de spawn).
 - L'écran affiche les nœuds découverts, les **prochaines étapes directes** (parents découverts + système ouvert) et, en **brouillard de guerre**, les silhouettes `???` de la **frontière directe** (nœuds dont un parent est déjà révélé) ainsi que le nœud bonus Thorium. Le reste de l'arbre demeure caché. Ces silhouettes ne débloquent rien et ne montrent ni titre, ni description, ni recette : le survol affiche seulement « Undiscovered technology » et un clic rappelle le bandeau « follow the gold next steps » (ou **N** pour être guidé). Le cadrage initial n'utilise que les nœuds révélés ; la mini-carte donne l'étendue complète de l'arbre.
 
@@ -80,10 +80,10 @@ Côté serveur (`TechTreeCommon.GameBus`) :
 
 ## Écran et commandes
 ### Ouverture
-- **K** en jeu (KeyMapping catégorie MISC, rebindable dans les options).
+- **Techtree key** en jeu : élément MCreator `Techtreekey` (`key.uranium.techtreekey`, catégorie Inventaire, **K** par défaut, modifiable dans Options → Contrôles). `TechTreeClient.KEY` pointe sur `UraniumModKeyMappings.TECHTREEKEY` (depuis le 2026-12-22 ; l'ancien KeyMapping `key.uranium.tech_tree` en catégorie MISC n'est plus enregistré).
 - Bouton **☢** ajouté à côté de la grille de craft dans l'inventaire (survie et créatif) ; il clignote quand un nouveau nœud a été débloqué.
-- Depuis l'écran, **K** ou **E** referme.
-- **Animations (2026-12-08)** : à l'ouverture, l'en-tête descend, le pied de page monte, la légende/mini-carte/panneau glissent depuis les bords, l'arbre fait un léger zoom depuis le centre (0,93 → 1) et un balayage lumineux traverse l'écran (0,38 s). À la fermeture (Échap, K, E), tout se replie en 0,22 s avant de rendre la main au jeu ; les clics et touches sont ignorés pendant ce temps. Les icônes sont masquées sous 35 % d'ouverture (elles ne savent pas s'estomper).
+- Depuis l'écran, la touche configurée (Techtree key) ou **E** referme (l'almanach, la fiche de craft et le Ponder ferment aussi avec la touche configurée, en plus de M/P/C et Échap).
+- **Animations (2026-12-08)** : à l'ouverture, l'en-tête descend, le pied de page monte, la légende/mini-carte/panneau glissent depuis les bords, l'arbre fait un léger zoom depuis le centre (0,93 → 1) et un balayage lumineux traverse l'écran (0,38 s). À la fermeture (Échap, touche configurée, E), tout se replie en 0,22 s avant de rendre la main au jeu ; les clics et touches sont ignorés pendant ce temps. Les icônes sont masquées sous 35 % d'ouverture (elles ne savent pas s'estomper).
 
 ### Commandes
 | Action | Commande |
@@ -101,7 +101,7 @@ Côté serveur (`TechTreeCommon.GameBus`) :
 | Mini-carte tactique | clic pour recentrer la vue ; le cadre blanc montre la zone visible |
 | Tracer le chemin d'un nœud | bouton **Trace** du panneau de détail |
 | Almanach des mobs | **M**, bouton **Mobs** de l'en-tête ou bouton **Almanac** du panneau |
-| Fermer | **Échap** (panneau puis écran), **K** ou **E** |
+| Fermer | **Échap** (panneau puis écran), touche configurée (Techtree key) ou **E** |
 | Changer de système | onglets ou pastilles de secteur en bas (la barre **< Back / Next >** a été retirée le 2026-12-08, doublon des onglets) |
 | Navigation almanach | **↑/↓** pour changer de mob, clic sur un butin pour le retrouver dans l'arbre |
 
@@ -186,6 +186,18 @@ Colonnes locales 0–9 (décalage 5). Aucune machine thorium n'utilise d'énergi
 - `dioxide` → `mox` (aussi parent `fuelrod`) et `core`.
 - Fin de chaîne : pas de nœud de chasse.
 
+### Équipement — échelle de puissance (2026-12-23)
+La puissance des armures et des outils suit l'ordre de l'arbre (Thorium < Uranium < Vaelkor < Polonium < Slotin) ; les outils sont au minimum à 2× la netherite :
+| Palier | Armure (casque/plastron/jambières/bottes) | Durabilité | Robustesse | KB | Outils (eff. / durabilité / enchant / dégâts épée-pioche-hache-pelle-houe) |
+|---|---|---|---|---|---|
+| Thorium (2) | 2/7/6/2 = 17 | 25 | 1,0 | 0 | — (pas d'outils) |
+| Uranium (3) | 3/8/6/3 = 20 | 35 | 2,5 | 0 | 18 / 4200 / 30 / 16-12-20-13-2 |
+| Uranium isolé (3) | 3/8/6/3 = 20 | 35 | 2,5 | 0 | — |
+| Polonium (6) | 4/9/7/4 = 24 | 45 | 4,0 | 0,1 | 24 / 6000 / 40 / 24-18-30-19,5-3 |
+| Hazmat | 1/3/2/1 = 7 | 15 | 0 | 0 | — (utilitaire radiation) |
+
+Vaelkor's Greatsword (arme unique, entre Uranium et Polonium dans l'arbre) : 20 dégâts, vitesse 1,3, eff. 20, durabilité 5000, enchant 35, tier NETHERITE ; vague de corium inchangée. Slotin's Screwdriver (boss final Rufus, sommet) : 40 dégâts, vitesse 1,5, eff. 36, durabilité 8192, enchant 84, tier NETHERITE ; rayon Cherenkov et blink inchangés. Détail des changements : [[Journal arbre technologique]].
+
 ## Catégories
 | ID | Label | Couleur | Exemples |
 |---|---|---|---|
@@ -227,7 +239,7 @@ Détail des slots et des GUI : [[Recettes des machines]] ; recettes de craft : [
   - Poisson-chat muté : morue ×1–2 (100 %), déchets de fission `fissionwaste` ×1 (30 %)
   - Cerf cristallin : cristal radiférent `radiferouscrystal` ×1–2 (50 %)
   - Boss Thorium : uranium enrichi `enricheduranium` ×4 (100 %), lâché 3 s après sa mort (voir [[Monde et créatures]])
-- Les vrais drops en jeu viennent des tables de butin `data/uranium/loot_table/entities/<mob>.json` (fichiers ajoutés à la main, hors MCreator) et, pour le boss, de `GameBus.bossLoot` ; les `drop(...)` de l'almanach ne font que les afficher : **modifier les deux ensemble**.
+- Les vrais drops en jeu viennent des tables de butin `data/radiocraft/loot_table/entities/<mob>.json` (fichiers ajoutés à la main, hors MCreator) et, pour le boss, de `GameBus.bossLoot` ; les `drop(...)` de l'almanach ne font que les afficher : **modifier les deux ensemble**.
 - Clic sur un mob = le sélectionner ; clic sur un butin = retour à l'arbre sur le nœud correspondant s'il est révélé ; **↑/↓** change de mob ; **M/K/E/Échap** ferme.
 
 ## Ponder : scènes animées façon Create (2026-12-06, refait le 2026-12-08)

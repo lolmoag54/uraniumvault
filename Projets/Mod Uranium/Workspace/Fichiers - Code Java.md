@@ -6,11 +6,13 @@ tags: [projet, mod-uranium, workspace, logique]
 
 Retour : [[Workspace]] · [[Mod Uranium]] · Contexte : [[Réacteur]], [[Énergie]], [[Fluides et tuyaux]], [[Arbre technologique]]
 
-Dossier : `src/main/java/net/mcreator/uranium/`. Chaque procédure MCreator (élément) génère un fichier `<Nom>Procedure.java` dans `procedures/`.
+Dossier : `src/main/java/net/mcreator/radiocraft/`. Chaque procédure MCreator (élément) génère un fichier `<Nom>Procedure.java` dans `procedures/`.
 
 ## Classes principales
-- [[UraniumMod.java]] : point d'entrée du mod
+- [[RadiocraftMod.java]] : point d'entrée du mod (ex-`UraniumMod.java`)
 - [[UraniumTechTree.java]] : arbre technologique et almanach (voir [[Arbre technologique]])
+- [[UraniumWaystone.java]] : système de waystones (bloc, objet, écran, téléportation), écrit à la main le 2026-12-14, non compilé (fichier absent du workspace lors de la vérification du 2026-12-18, voir [[Waystones]])
+- [[ShaperLogic.java]] : logique verrouillée de la Façonneuse (41 recettes 5×5, FE, propriété `shaping`, suivi des blocs), écrite à la main
 - [[SulfuricacidFluid.java]] : fluide acide sulfurique (`fluid/`)
 
 ## Autres dossiers
@@ -130,6 +132,9 @@ Dossier : `src/main/java/net/mcreator/uranium/`. Chaque procédure MCreator (él
 - [[WindturbineConditionDeLectureSlow]] → [[WindturbineConditionDeLectureSlowProcedure.java]]
 - [[WindturbineLorsDeLaMiseAJourDuTick]] → [[WindturbineLorsDeLaMiseAJourDuTickProcedure.java]]
 - [[WindturbineQuandLeBlocEstAjoute]] → [[WindturbineQuandLeBlocEstAjouteProcedure.java]]
+
+### Façonneuse
+- [[Rcshaperprogress]] → [[RcshaperprogressProcedure.java]]
 
 ### Mobs, armures, événements
 - [[PoissonchatteOnEntityTickUpdate]] → [[PoissonchatteOnEntityTickUpdateProcedure.java]]

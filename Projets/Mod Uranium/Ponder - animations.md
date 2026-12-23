@@ -59,8 +59,8 @@ Toutes suivent le même plan : 1) poser la machine (3D) ; 2) énergie : panneau 
 ## 2. Fichiers concernés
 | Fichier | Rôle |
 |---|---|
-| `src/main/java/net/mcreator/uranium/UraniumPonderPip.java` (**nouveau**) | PiP 3D : enregistrement, `State`, `Box`, `Renderer`, `cameraRotation()` |
-| `src/main/java/net/mcreator/uranium/UraniumTechTree.java` | classe imbriquée `PonderScreen` (écran, DSL de scènes, UI, overlays, repli 2D) + bouton/touche dans le panneau de l'arbre |
+| `src/main/java/net/mcreator/radiocraft/UraniumPonderPip.java` (**nouveau**) | PiP 3D : enregistrement, `State`, `Box`, `Renderer`, `cameraRotation()` |
+| `src/main/java/net/mcreator/radiocraft/UraniumTechTree.java` | classe imbriquée `PonderScreen` (écran, DSL de scènes, UI, overlays, repli 2D) + bouton/touche dans le panneau de l'arbre |
 | `mcreator\ref\...` | **sources lues** de Minecraft 26.1.2.95 (jar `minecraft-patched-26.1.2.95-sources.jar` du workspace) et NeoForge 26.1.2.95 ; `ref\_sources.txt` liste le jar d'origine de chaque fichier |
 
 Ces deux fichiers sont du **code custom** (pas régénéré par MCreator, contrairement à `init/*.java` qui porte « REGENERATED on each build »).
@@ -101,7 +101,7 @@ $log | Set-Content "$out\_sources.txt"
 
 ### 4.1 Principe : picture-in-picture (PiP)
 Dans MC 26.1 le GUI ne dessine plus de 3D directement. Un **PiP** = une sous-scène 3D rendue dans une **texture hors écran** puis collée dans le GUI (c'est ainsi que l'entité du joueur est affichée dans l'inventaire : `GuiEntityRenderer`). NeoForge permet d'enregistrer ses propres PiP.
-- Enregistrement : `RegisterPictureInPictureRenderersEvent` (bus du mod, client) → `event.register(Class<T> stateClass, Function<MultiBufferSource.BufferSource, PictureInPictureRenderer<T>> factory)`. (Source : `ref\net\neoforged\neoforge\client\event\RegisterPictureInPictureRenderersEvent.java`.) Chez nous : `@EventBusSubscriber(Dist.CLIENT)` + `@SubscribeEvent` comme `UraniumModEntityRenderers`.
+- Enregistrement : `RegisterPictureInPictureRenderersEvent` (bus du mod, client) → `event.register(Class<T> stateClass, Function<MultiBufferSource.BufferSource, PictureInPictureRenderer<T>> factory)`. (Source : `ref\net\neoforged\neoforge\client\event\RegisterPictureInPictureRenderersEvent.java`.) Chez nous : `@EventBusSubscriber(Dist.CLIENT)` + `@SubscribeEvent` comme `RadiocraftModEntityRenderers`.
 - Envoi par l'écran : `GuiGraphicsExtractor#submitPictureInPictureRenderState(PictureInPictureRenderState)` (une fois par image).
 - NeoForge **pool** les renderers par état (`PictureInPictureRendererPool`) : on peut soumettre plusieurs états/frame sans conflit.
 - `PictureInPictureRenderer<T>` : à implémenter `getRenderStateClass()`, `renderToTexture(T, PoseStack)`, `getTextureLabel()`, optionnel `getTranslateY(height, guiScale)` (on renvoie `height/2` pour centrer comme `GuiEntityRenderer`). Le PoseStack reçu est déjà translaté au centre et mis à l'échelle `guiScale * state.scale()` avec `scale(s, s, -s)` ; **1 unité monde = `state.scale()` pixels GUI**.
@@ -192,7 +192,7 @@ Dans `UraniumTechTree.java` (classe imbriquée, avant `Draw`). Accès à `TechTr
 | `BlockDisplayContext`/`BlockModelResolver` introuvables | package différent | `ref\_sources.txt` |
 | `getLighting`/`getFeatureRenderDispatcher` | accesseurs de `GameRenderer` | `ref\...\renderer\GameRenderer.java` (vus : `getFeatureRenderDispatcher()`, champ public `gameRenderer`) |
 | `State does not implement ... ScreenArea` | méthode manquante | `ref\...\state\gui\ScreenArea.java` (non extrait) |
-| `@EventBusSubscriber` ne reçoit pas l'événement | mauvais bus | doit être `Dist.CLIENT` seul (événement `IModBusEvent`) comme `UraniumModEntityRenderers` |
+| `@EventBusSubscriber` ne reçoit pas l'événement | mauvais bus | doit être `Dist.CLIENT` seul (événement `IModBusEvent`) comme `RadiocraftModEntityRenderers` |
 Les erreurs de compilation sont visibles via `gradlew compileJava` ou la console MCreator ; coller le message à l'IA avec le numéro de ligne.
 
 ## 10. Références (sources lues dans `ref`)

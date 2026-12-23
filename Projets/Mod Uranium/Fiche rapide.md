@@ -28,12 +28,14 @@ Point d'entrée à lire en premier pour toute question sur le mod. Retour : [[Mo
 | Un élément ou fichier précis | [[Inventaire des éléments]], [[Workspace]] |
 | Écrire ou modifier dans le workspace (registre, GUI, procédures, blocs), erreurs de compilation | [[Erreurs et pièges]] (règle n°1 : MCreator fermé) |
 | Chantiers en cours, à faire | [[Systèmes techniques]] |
+| Waystones (téléportation entre blocs découverts, coût en XP, écran, modèle de Paul) | [[Waystones]] |
 | Historique des changements | [[Journal]] |
 | Vue d'ensemble visuelle des chaînes | [[Chaîne nucléaire.canvas]] |
 
 ## Identité
-- Mod ID `uranium`, version 0.0.1, auteur `moddeurs`, NeoForge ≥ 26.1.2.95, Minecraft 26.1.2, GeckoLib et JEI optionnels
-- Workspace : `C:\Users\lolmo\Documents\mcreator` (`uranium.mcreator`) ; vault : `C:\Users\lolmo\Documents\claude`
+- Mod ID `radiocraft`, nom affiché `radiocraft`, version 0.0.2, auteur `Radioteam`, licence CC BY-NC 3.0, NeoForge ≥ 26.1.2.95, Minecraft 26.1.2 ; dépendances déclarées : NeoForge + Minecraft (GeckoLib/JEI retirés)
+- Package `net.mcreator.radiocraft`, ressources `radiocraft:*` (assets et data dans `assets/radiocraft/` et `data/radiocraft/`) ; ancien nom `uranium` / `net.mcreator.uranium` avant le renommage du 2026-12-18. Compatibilité conservée : commandes `/uranium`, fichier `uranium_teleporteurs.dat`, id interne `"uranium"`.
+- Workspace : `C:\Users\lolmo\Documents\mcreator_true` (`radiocraft.mcreator`) ; vault : `C:\Users\lolmo\Documents\claude`
 - Paul fait les textures ; Claude fait la logique et les modèles
 - **Paul = lolmoag** (même personne, pseudo Discord/Root : lolmoag) ; Frivolus est l'autre membre de l'équipe
 
@@ -43,6 +45,7 @@ Radium (branche annexe) : pitchblende → concasseur → séparateur → CIPU �
 minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafluorure → centrifugeuse → U-235 / U-238 → pastille → barre (+ zicronium) → réacteur → barre usagée → bassin → retraitement (PUREX) → nitrate Pu → calcination → PuO2 → MOX / cœur de plutonium
 
 ## Chiffres clés
+- Façonneuse (Shaper) : GUI 5×5 (25 entrées + 1 sortie), 41 recettes à motif exact, 20–128 FE/tick, progression 5/2/1 par tick (1 / 2,5 / 5 s), 20 000 FE max (200 FE/tick max), propriété `shaping` ; sortie ×1–8 ; 400 à 12 800 FE par cycle (détail dans [[Machines]] et [[Recettes des machines]])
 - Centrifugeuse : ≥ 1000 FE requis ; 20 % d'enrichi par cycle de 2 s ; 1 appauvri par cycle ; retire 10 000 FE à l'état 400
 - Concasseur : 20 ticks (1 s) par item, uranium brut → ×2 concassé ; pitchblende → 0 ou 1 poudre
 - Durées : centrifugeuse 2 s, séparateur 5 s, cristalliseur 6 s, retraitement 5 s, calcination 5 s, bassin 30 s (128 FE/tick et 12 d'eau par barre) ; détails dans [[Recettes des machines]]
@@ -58,9 +61,10 @@ minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafl
 - Ponder (**How it works**, touche P) : uniquement les 12 machines à interface, avec leur vraie interface animée ; les autres nœuds montrent juste leurs crafts
 - Panneau solaire : 48 FE/tick (clair + ciel), 24 FE/tick (pluie ou orage + ciel), 12 FE/tick (pluie + orage + ciel)
 - ForgeFlow : compte à rebours de 300 ticks ; câble actif = `forgeFlow` 1024
+- Équipement (2026-12-23) : échelle de puissance dans l'ordre de l'arbre — Thorium 17 déf. (25 dur., robustesse 1,0) → Uranium 20 déf. (3/8/6/3, 35 dur., robustesse 2,5 ; outils eff. 18, durabilité 4200, dégâts 16/12/20/13/2, enchant 30, tier NETHERITE) → Vaelkor 20 dégâts, 1,3 vitesse, eff. 20, dur. 5000, enchant 35 → Polonium 24 déf. (4/9/7/4, 45 dur., robustesse 4,0, KB 0,1 ; outils eff. 24, durabilité 6000, dégâts 24/18/30/19,5/3, enchant 40, tier NETHERITE) → Slotin 40 dégâts, 1,5 vitesse, eff. 36, dur. 8192, enchant 84 ; tous les outils ≥ 2× netherite ; Hazmat 7 déf. (utilitaire)
 
 ## Commandes utiles
-- `/uranium unlockall <joueur>` : tout l'arbre découvert, toutes les machines et crafts utilisables ; `/uranium resetall <joueur>` : remise à zéro (opérateur)
+- `/uranium unlockall <joueur>` : tout l'arbre découvert, toutes les machines et crafts utilisables ; `/uranium resetall <joueur>` : remise à zéro (opérateur) — les commandes restent sous `/uranium` malgré le mod ID `radiocraft`
 
 ## Pièges de nommage
 - Préfixe `Rc` = procédures « reactor control » (réacteur, mais aussi séparateur, CIPU, bassin, etc.)

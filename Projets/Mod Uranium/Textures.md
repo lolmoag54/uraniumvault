@@ -6,9 +6,9 @@ tags: [projet, mod-uranium, modeles, textures]
 
 Retour : [[Mod Uranium]] · [[Fiche rapide]] · Contexte : [[Modèles Blockbench]]
 
-- Source : `C:\Users\lolmo\Documents\mcreator\src\main\resources\assets\uranium\textures\`
+- Source : `C:\Users\lolmo\Documents\mcreator_true\src\main\resources\assets\uranium\textures\`
 - Copie dans le vault : `Projets/Mod Uranium/Textures/` (même sous-dossiers : `block/`, `entities/`, `item/`, `mob_effect/`, `models/armor/`, `screens/`)
-- Les textures sont faites par Paul. Style des machines nucléaires : sombre et usé.
+- Les textures sont faites par Paul. Style des machines nucléaires : sombre et usé. Exception : les textures d'objets électroniques et du stockage (2026-12-13) ont été dessinées par Claude à la demande de Paul, en style réaliste et sobre.
 
 ## Notes de textures (reliées au graphe)
 [[Textures - Blocs]] · [[Textures - Objets]] · [[Textures - Entités et armures]] · [[Textures - Interfaces]]
@@ -33,7 +33,9 @@ Chaque image y est liée et reliée à l'élément qu'elle habille quand l'assoc
 - Plutonium : `plutonium_core`, `plutonium_dioxide`, `plutonium_fission_waste`, `plutonium_nitrate`, `plutonium_nitric_acid`, `plutonium_oxalic_acid`, `plutonium_tbp_solvent`
 - Radium et pitchblende : `penchblende`, `pechblende_broyer`, `concentrer_de_penchblende`, `fertilised_rock_powder`, `radiferous_concentrate`, `liquified_radiferous_cencentrate`, `radiferous_cristal`, `crystalizer_base`, `roche_steril`
 - Plomb, acier, zicron, fluor : `lingo_de_plomb`, `pepite_de_plomb`, `plaque_de_plomb_`, `steel_ingot`, `hammer`, `zicron`, `fluor`, `fluorite`
-- Fioles et électronique : `empty_vial`, `water_vial`, `processor`
+- Fioles et électronique : `empty_vial`, `water_vial`, `processor`, `silicium`, `engraved_silicon`, `dram`, `random_access_memory`, `motherboard`, `central_unit`, `engraving_tool` (textures réalistes 16×16 du 2026-12-13)
+- Stockage (UM-5) : `item_cell_1k`, `_4k`, `_16k`, `_64k`, `fluid_cell_1k`, `_4k`, `_16k`, `equal_distribution_card`, `overflow_card`, `range_card`, `wireless_terminal`, `network_tool` (réalistes, 2026-12-13)
+- Thorium et capsules : `raw_thorium`, `thorium_ingot`, `thorium_oxide`, `thorium_concentrate`, `thorium_solution`, `leaching_reagent`, `thorium_helmet`, `thorium_chestplate`, `thorium_leggings`, `thorium_boots`, `validated_capsul`, `unvalidated_capsul`
 - Outils : `uranium_pickaxe`, `uranium_axe`, `uranium_shovel`, `uranium_hoe`, `uranium_sword`
 - Armures (icônes) : `uranium_head`, `uranium_body`, `uranium_leggings`, `uranium_boots`, `enriched_uranium_armor_head`, `_body`, `_leggings`, `_boots`
 - Œufs de spawn : `crystalstag_spawn_egg_generated`, `poissonchatte_spawn_egg_generated`, `thoriumboss_spawn_egg_generated`, `oeuf_cristallin_aux_bois_emeraude`

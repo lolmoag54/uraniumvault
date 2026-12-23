@@ -6,7 +6,7 @@ tags: [projet, mod-uranium, workspace]
 
 Retour : [[Mod Uranium]]
 
-Chaque fichier du workspace `C:\Users\lolmo\Documents\mcreator` est relié ici à sa catégorie. Les fichiers eux-mêmes ne sont pas copiés dans le vault : chaque lien `[[Nom]]` représente un fichier du workspace et apparaît comme un point du graphe.
+Chaque fichier du workspace `C:\Users\lolmo\Documents\mcreator_true` est relié ici à sa catégorie. Les fichiers eux-mêmes ne sont pas copiés dans le vault : chaque lien `[[Nom]]` représente un fichier du workspace et apparaît comme un point du graphe.
 
 ## Éléments MCreator (`elements/<Nom>.mod.json`)
 - [[Éléments - Matériaux et minerais]]
@@ -20,7 +20,7 @@ Chaque fichier du workspace `C:\Users\lolmo\Documents\mcreator` est relié ici �
 
 ## Autres fichiers
 - [[Fichiers - Modèles]] : dossier `models/`
-- [[Fichiers - Code Java]] : dossier `src/main/java/net/mcreator/uranium/`
+- [[Fichiers - Code Java]] : dossier `src/main/java/net/mcreator/radiocraft/`
 - [[Fichiers - Données et config]] : `src/main/resources/`, gradle, `.mcreator/`
 
 ## Notes de documentation associées

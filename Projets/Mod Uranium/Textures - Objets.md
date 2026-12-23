@@ -51,6 +51,31 @@ Dossier : `Textures/item/`. Les associations « ↔ » sont déduites des noms.
 ## Fioles et électronique
 [[empty_vial.png]] ↔ [[Emptyvial]], [[water_vial.png]] ↔ [[Watervial]], [[processor.png]] ↔ [[Prossesor]]
 
+### Électronique : textures réalistes 16×16 (v2), dessinées par Claude le 2026-12-13, importées dans le workspace par Paul
+| Fichier | Élément | Dessin |
+|---|---|---|
+| `silicium.png` | `Silicon` | lingot gris-bleu métallique, facettes |
+| `engraved_silicon.png` | `Engravedsilicon` | wafer rond à matrice de puces irisées |
+| `dram.png` | `DRAM` | boîtier noir mat, pattes étain, marquage |
+| `random_access_memory.png` | `RandomAccesMemory` | barrette vert foncé, 3 puces noires, contacts dorés |
+| `motherboard.png` | `Motherboard` | carte verte, socket CPU à points de contact, 2 slots RAM, chipset, slot PCIe |
+| `central_unit.png` | `Centralunit` | tour en vue 3/4, 2 baies, aération, voyants |
+| `engraving_tool.png` | `Engravingtool` | stylet laser en diagonale, poignée striée, lentille rouge |
+
+### Stockage (UM-5) : objets, textures réalistes 16×16 du 2026-12-13
+| Fichier | Élément | Dessin |
+|---|---|---|
+| `item_cell_1k/4k/16k/64k.png` | `ItemCell1k` à `ItemCell64k` | cartouche graphite, voyant et bandeau par palier (vert, jaune, cyan, violet), contacts dorés |
+| `fluid_cell_1k/4k/16k.png` | `FluidCell1k` à `FluidCell16k` | coque bleu acier, tube de fluide, bandeau et voyant par palier |
+| `equal_distribution_card.png` | `EqualDistributionCard` | carte verte, symbole « = », voyant vert |
+| `overflow_card.png` | `OverflowCard` | carte verte, flèche, voyant ambre |
+| `range_card.png` | `RangeCard` | carte verte, antenne, voyant cyan |
+| `wireless_terminal.png` | `WirelessTerminal` | terminal portable, écran vert, antenne |
+| `network_tool.png` | `NetworkTool` | outil orange et noir, tige acier, voyant cyan |
+
+### Thorium et capsules (ajoutés au vault le 2026-12-13, textures de Paul)
+[[raw_thorium.png]], [[thorium_ingot.png]], [[thorium_oxide.png]], [[thorium_concentrate.png]], [[thorium_solution.png]], [[leaching_reagent.png]], [[thorium_helmet.png]], [[thorium_chestplate.png]], [[thorium_leggings.png]], [[thorium_boots.png]], [[validated_capsul.png]], [[unvalidated_capsul.png]]
+
 ## Outils
 [[uranium_pickaxe.png]] ↔ [[UraniumPickaxe]], [[uranium_axe.png]] ↔ [[UraniumAxe]], [[uranium_shovel.png]] ↔ [[UraniumShovel]], [[uranium_hoe.png]] ↔ [[UraniumHoe]], [[uranium_sword.png]] ↔ [[UraniumSword]]
 

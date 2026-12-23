@@ -21,6 +21,7 @@ Dossier : `Textures/screens/`.
 - [[reprocessingplantgui.png]] ↔ [[Reprocessingplantgui]]
 - [[calcinationfurnacegui.png]] ↔ [[Calcinationfurnacegui]]
 - [[leadcraftingtable_gui.png]] ↔ [[LeadcraftingtableGui]]
+- [[shapergui.png]] ↔ [[Shapergui]]
 - [[reactorgui.png]], [[reactorcontrolgui.png]] ↔ [[Reactorcontrolgui]]
 
 ## Planches d'animation

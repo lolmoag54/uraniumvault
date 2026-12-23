@@ -29,5 +29,8 @@ Chemin : `elements/<Nom>.mod.json`
 ## Production et stockage d'énergie
 [[Solarpanel]], [[SolarpanelBlockAdded]], [[SolarpanelOnTickUpdate]], [[Windturbine]], [[Windpower]], [[WindturbineConditionDeLectureFast]], [[WindturbineConditionDeLectureMedium]], [[WindturbineConditionDeLectureSlow]], [[WindturbineLorsDeLaMiseAJourDuTick]], [[WindturbineQuandLeBlocEstAjoute]], [[Grossebatterie]], [[GrossebatterieBlockAdded]], [[GrossebatterieOnTickUpdate]], [[ForgeFlowTimer]]
 
+## Façonneuse
+[[Shaper]], [[Shapergui]], [[ShaperLogic]]
+
 ## Réacteur
 Voir [[Éléments - Chaîne nucléaire]] et [[Réacteur]].
