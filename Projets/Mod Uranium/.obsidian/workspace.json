@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "dace44d421e2c9f0",
+        "id": "e81a52469707ca47",
         "type": "tabs",
         "children": [
           {
-            "id": "b10bcb044ce7c593",
+            "id": "51e4c4354fbb9e4a",
             "type": "leaf",
             "state": {
               "type": "graph",
@@ -182,8 +182,10 @@
       "github-sync:Sync with Remote": false
     }
   },
-  "active": "b10bcb044ce7c593",
+  "active": "51e4c4354fbb9e4a",
   "lastOpenFiles": [
+    "Captures/rufus_ground_zero.jpg",
+    "Dildo.md",
     "Captures/terminal.png",
     "Captures/storage_drive.png",
     "Captures/antenne.png",
@@ -196,7 +198,6 @@
     "Textures/item/diamond_sword.png",
     "Textures/entities/lien_thorium_uranium.png",
     "Textures/block/pastilleuse.png",
-    "Textures/block/analyseur_xrf.png",
     "Textures/_archives"
   ]
 }

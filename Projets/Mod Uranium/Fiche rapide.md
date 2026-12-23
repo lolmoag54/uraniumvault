@@ -17,9 +17,13 @@ Point d'entrée à lire en premier pour toute question sur le mod. Retour : [[Mo
 | Recette de craft (grille), alambic, forge | [[Recettes de craft]] |
 | Réacteur : chaleur, vapeur, SCRAM, explosion | [[Réacteur]] |
 | Câbles, solaire, éolienne, batterie, FE | [[Énergie]] |
-| Stockage en réseau (contrôleur, cellules, terminal, bus, sans fil) | [[Systèmes techniques]] § Stockage |
+| Stockage en réseau (contrôleur, cellules, terminal, bus, sans fil, **autocraft**) | [[Systèmes techniques]] § Stockage |
+| Polonium (bismuth, irradiation, dissolveur, dépôt, sublimation) | [[Systèmes techniques]] § Polonium |
+| Plastique (pétrole), radiation, combinaison, compteur Geiger | [[Systèmes techniques]] § Plastique et radiation |
 | Tuyaux, eau, refroidissement | [[Fluides et tuyaux]] |
 | Dimension, biome, mobs, minerais | [[Monde et créatures]] |
+| **Boss** (Vaelkor, Lien Thorium-Uranium) : attaques, invocation, équilibrage | [[Monde et créatures]] § Boss |
+| **Boss final** (Rufus, the Demon Core), dimension Ground Zero | [[Monde et créatures]] § Boss final |
 | Modèles 3D, style, demandes de textures | [[Modèles Blockbench]] |
 | Comment faire un modèle ou une texture (règles de Paul, conventions) | [[Guide modèles et textures]] |
 | Modifier un bloc ou un objet du stockage (propriétés, modèle, ce qu'il ne faut pas toucher) | [[Guide modèles et textures]] § « Stockage (UM-5) » |
@@ -32,6 +36,12 @@ Point d'entrée à lire en premier pour toute question sur le mod. Retour : [[Mo
 | Historique des changements | [[Journal]] |
 | Vue d'ensemble visuelle des chaînes | [[Chaîne nucléaire.canvas]] |
 
+## Consignes de travail (Frivolus)
+- Demande qui arrive après plusieurs jours : **récupérer d'abord les changements distants dans MCreator** (Espace de travail à distance), attendre la fin (30 s ou plus), puis relire les fichiers avant de toucher à quoi que ce soit : l'équipe a pu changer des modèles.
+- MCreator fermé (ou projet fermé) avant d'écrire dans le registre ou les éléments ; après un build réussi : flèche verte (synchronisation).
+- Après chaque mise à jour du vault : dans Obsidian, **Ctrl+P → « GitHub Sync: Sync with Remote »**.
+- Relire le vault dès qu'il faut une information (cahier des charges des blocs, style des modèles et textures : [[Guide modèles et textures]], [[Modèles Blockbench]], [[Textures]]) au lieu de deviner.
+
 ## Identité
 - Mod ID `radiocraft`, nom affiché `radiocraft`, version 0.0.2, auteur `Radioteam`, licence CC BY-NC 3.0, NeoForge ≥ 26.1.2.95, Minecraft 26.1.2 ; dépendances déclarées : NeoForge + Minecraft (GeckoLib/JEI retirés)
 - Package `net.mcreator.radiocraft`, ressources `radiocraft:*` (assets et data dans `assets/radiocraft/` et `data/radiocraft/`) ; ancien nom `uranium` / `net.mcreator.uranium` avant le renommage du 2026-12-18. Compatibilité conservée : commandes `/uranium`, fichier `uranium_teleporteurs.dat`, id interne `"uranium"`.
@@ -40,7 +50,7 @@ Point d'entrée à lire en premier pour toute question sur le mod. Retour : [[Mo
 - **Paul = lolmoag** (même personne, pseudo Discord/Root : lolmoag) ; Frivolus est l'autre membre de l'équipe
 
 ## Chaîne en une ligne
-Ordre de l'arbre technologique (5 systèmes, 104 nœuds obligatoires + 2 bonus = 106) : Metals (acier, plomb) → Thorium (minerai Overworld → broyeur → cuve de lixiviation → séchoir → four métallurgique → lingot / armure, sans énergie) → Uranium → Radium → Plutonium ; craft et machines verrouillés tant que la technologie précédente n'est pas découverte (voir [[Arbre technologique]])
+Ordre de l'arbre technologique (7 systèmes depuis le 2026-12-14) : Metals (acier, plomb) → Thorium (minerai Overworld → broyeur → cuve de lixiviation → séchoir → four métallurgique → lingot / armure, sans énergie) → Uranium → **Plastics** (sable bitumineux → extracteur à eau chaude → colonne de distillation → vapocraqueur → réacteur de polymérisation → feuille de plastique → combinaison anti-radiation, Geiger) → Radium → **Polonium** (bismuthinite → lingot de bismuth → cible → canal d'irradiation contre un réacteur → dissolveur + acide nitrique → cellule de dépôt + cuivre → four de sublimation → lingot / bloc / armure / outils) → Plutonium ; craft et machines verrouillés tant que la technologie précédente n'est pas découverte (voir [[Arbre technologique]])
 Radium (branche annexe) : pitchblende → concasseur → séparateur → CIPU → concentré radiférent → cristalliseur → cristal radiférent → Encapsulating unit (+ capsule vide) → capsule radiférente → analyseur XRF → capsule validée (60 %) ou invalide (40 %)
 minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafluorure → centrifugeuse → U-235 / U-238 → pastille → barre (+ zicronium) → réacteur → barre usagée → bassin → retraitement (PUREX) → nitrate Pu → calcination → PuO2 → MOX / cœur de plutonium
 
@@ -58,7 +68,9 @@ minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafl
 - Machines thermiques (`Rcmachinethermal`) : chaleur 0–100, gain 0,5 en marche, refroidissement 0,04 + 0,003 × chaleur, +0,6 avec eau au-dessus de 40 (eau −1 par tick), surchauffe à 95 (retour à 60), eau max 4000
 - Barres de GUI : FE 0–20 (pas 1000) ou 0–7 (pas 2500), chaleur = rcHeat ÷ 5, eau = rcWater ÷ 200, progression 0–8
 - Éolienne : 32 FE (pluie/orage + ciel), 16 FE (clair + ciel ou pluie sans ciel), 8 FE (clair sans ciel), ciel testé au-dessus ; × bonus de hauteur `y/100` (0,25–1, plein à y = 100) ; puissance partagée entre les câbles branchés ; rendu custom `UraniumWindTurbineRenderer` (hélice 60/180/360 °/s avec accélération progressive, ne disparaît plus en levant la tête)
-- Ponder (**How it works**, touche P) : uniquement les 12 machines à interface, avec leur vraie interface animée ; les autres nœuds montrent juste leurs crafts
+- Guides (**How it works**, touche P) : machines à interface, stockage et Façonneuse ; **fiche de recette** (touche C) pour tous les objets, avec le total des matières premières
+- **Façonneuse** (`shaper`) : établi 5×5 qui fabrique toutes les machines. 20 000 FE ; premier courant : clic droit avec du charbon (1600 FE pièce, accroupi = toute la pile)
+- **Musiques de boss** : `vaelkor_phase1/2`, `thorium_phase1/2` (Ressources → Sons), voir [[Monde et créatures]] § Boss
 - Panneau solaire : 48 FE/tick (clair + ciel), 24 FE/tick (pluie ou orage + ciel), 12 FE/tick (pluie + orage + ciel)
 - ForgeFlow : compte à rebours de 300 ticks ; câble actif = `forgeFlow` 1024
 - Équipement (2026-12-23) : échelle de puissance dans l'ordre de l'arbre — Thorium 17 déf. (25 dur., robustesse 1,0) → Uranium 20 déf. (3/8/6/3, 35 dur., robustesse 2,5 ; outils eff. 18, durabilité 4200, dégâts 16/12/20/13/2, enchant 30, tier NETHERITE) → Vaelkor 20 dégâts, 1,3 vitesse, eff. 20, dur. 5000, enchant 35 → Polonium 24 déf. (4/9/7/4, 45 dur., robustesse 4,0, KB 0,1 ; outils eff. 24, durabilité 6000, dégâts 24/18/30/19,5/3, enchant 40, tier NETHERITE) → Slotin 40 dégâts, 1,5 vitesse, eff. 36, dur. 8192, enchant 84 ; tous les outils ≥ 2× netherite ; Hazmat 7 déf. (utilitaire)
@@ -78,7 +90,8 @@ minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafl
 - Recettes des outils et armures en uranium : cassées (ingrédient `deleted_mod_element`)
 - Arbre technologique : le nœud `pitch_ore` pointe par défaut sur `rawradiumore` (l'ancien `penchblendeore` n'existe plus) ; le système Radium ne peut pas être terminé en survie tant que la capsule vide n'est pas obtenable (voir [[Arbre technologique]])
 - Butins des mobs (2026-12-08, compilés, non testés en jeu) : poisson-chat → morue ×1–2 + déchets de fission ×1 (30 %) ; cerf → cristal radiférent ×1–2 (50 %) ; boss → uranium enrichi ×4, lâché 3 s après sa mort (sinon `Thoriumbossmort` l'efface)
-- Boss Thorium (`thoriumboss`) : 10 PV, pas de spawn naturel (œuf créatif seulement), butin différé de 3 s, mort scénarisée (120 ticks puis explosion) ; nœud bonus de l'arbre, non bloquant, crédité au joueur le plus proche dans 40 blocs lors de l'auto-destruction
+- Boss (2026-12-22) : **Vaelkor** (800 PV, sceau `meltdown_sigil`) garde la fin du système Uranium à la place du poisson-chat ; **Lien Thorium-Uranium** (400 PV, balise `fusion_beacon`) reste un bonus. Combat dans `UraniumBosses` ; à équilibrer par l'équipe et à tester en multijoueur
+- Boss final (2026-12-22) : **Rufus, the Demon Core** (1024 PV, 3 phases) dans la dimension **Ground Zero**, atteinte avec l'assemblage critique (`critical_assembly`) + un cœur de plutonium. À équilibrer avec un équipement de survie et à tester en multijoueur
 - Concasseur : 10 000 FE retirés par tick de broyage (probable valeur de test, à confirmer)
 - Valeur exacte de l'évent « fermé » du réacteur : à vérifier
 - Presse hydraulique et générateur à charbon : pas d'élément correspondant dans le workspace

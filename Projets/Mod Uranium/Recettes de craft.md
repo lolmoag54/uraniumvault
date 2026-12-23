@@ -59,12 +59,61 @@ Source : `data/radiocraft/recipe/*.json` (37 fichiers) et éléments de type rec
 | Seau d'acide sulfurique | seau d'eau + 2 poudre à canon (sans forme) |
 - Outils et armure en uranium **réparés** : la pioche et les 4 pièces d'armure utilisaient `UraniumIngot` (élément supprimé) ; ils utilisent maintenant l'**uranium isolé**, comme l'épée, la hache, la pelle et la houe.
 
+## Autocraft du stockage (ajoutés le 2026-12-17)
+| Résultat | Recette | Élément |
+|---|---|---|
+| Motif vierge ×2 | redstone aux coins, feuilles de plastique sur les côtés, quartz au centre | `BlankPatternRecipe` |
+| Encodeur de motifs | acier aux coins, établi en haut, feuilles de plastique, processeur au centre, câble de stockage en bas | `PatternEncoderRecipe` |
+| Assembleur | acier aux coins, verre en haut, processeurs à gauche/droite, établi au centre, câble de stockage en bas | `CraftingAssemblerRecipe` |
+
+## Plastique (ajoutés le 2026-12-14, ticket UM-8)
+| Résultat | Recette | Élément |
+|---|---|---|
+| Feuille de plastique | four : granulés de polyéthylène (0,2 XP) | `PlasticsheetSmelting` |
+| Catalyseur Ziegler-Natta ×2 | lingot de fer + redstone + quartz + charbon (sans forme) | `CatalystRecipe` |
+| Asphalte ×8 | 4 résidus lourds + 4 gravier + 1 sable (sans forme) | `AsphaltRecipe` |
+| Bloc de plastique | 4 feuilles en carré ; ↔ 4 feuilles | `PlasticblockRecipe`, `PlasticblocktosheetRecipe` |
+| Compteur Geiger | feuilles autour, vitre en haut, processeur au centre, redstone en bas | `GeigercounterRecipe` |
+| Combinaison | masque : 5 feuilles + vitre (visière) ; combinaison : 7 feuilles + lingot de plomb au centre ; pantalon et bottes : formes vanilla en feuilles | `HazmatSuit*Recipe` |
+| Extracteur à eau chaude | acier aux coins, seau, tuyaux de refroidissement, four au centre, processeur | `HotwaterextractorRecipe` |
+| Colonne de distillation | acier, tuyau en haut, chaudron au centre, processeur | `DistillationcolumnRecipe` |
+| Vapocraqueur | acier, tuyau, briques, haut fourneau au centre, processeur | `SteamcrackerRecipe` |
+| Réacteur de polymérisation | acier, verre, tuyaux, piston au centre, processeur | `PolymerizationreactorRecipe` |
+
+## Polonium (ajoutés le 2026-12-13, ticket UM-7)
+| Résultat | Recette | Élément |
+|---|---|---|
+| Lingot de bismuth | four : bismuth brut (0,7 XP) | `BismuthingotSmelting` |
+| Cible de bismuth ×2 | acier aux 4 coins et au centre, bismuth sur les 4 bords | `BismuthtargetRecipe` |
+| Bloc de polonium | 9 lingots de polonium ; ↔ 9 lingots (sans forme) | `PoloniumingottoblockRecipe`, `PoloniumblocktoingotRecipe` |
+| Armure polonium | formes vanilla avec lingots de polonium | `PoloniumArmor*Recipe` |
+| Outils polonium | formes vanilla, lingots de polonium + bâtons | `Polonium<Outil>Recipe` |
+| Canal d'irradiation | béton renforcé aux coins, plomb sur les bords, zicronium au centre | `IrradiationchannelRecipe` |
+| Dissolveur de cibles | acier aux coins, verre, chaudron au centre, processeur en bas | `PoloniumdissolverRecipe` |
+| Cellule de dépôt | acier aux coins, cuivre haut/bas, verre gauche/droite, processeur au centre | `DepositioncellRecipe` |
+| Four de sublimation | acier aux coins, plomb, haut fourneau au centre, processeur en bas | `SublimationfurnaceRecipe` |
+
+## Invocation des boss (2026-12-22)
+| Résultat | Grille | Élément |
+|---|---|---|
+| Sceau de fusion (Vaelkor) | acier / barre usagée / acier — appauvri / enrichi / appauvri — acier / barre usagée / acier | `MeltdownSigilRecipe` |
+| Assemblage critique (Rufus) | acier / bloc de plomb / acier — appauvri / cœur de plutonium / appauvri — acier / bloc de plomb / acier | `CriticalAssemblyRecipe` |
+| Balise de fusion (boss Thorium) | lingot de thorium / bloc de redstone / lingot — diamant / bloc de thorium / diamant — lingot / pierre lumineuse / lingot | `FusionBeaconRecipe` |
+
 ## Alambic (brewing, 200 ticks)
 | Résultat | Fiole / base | Ingrédient |
 |---|---|---|
 | Fluor | fiole vide | fluorure |
 | Hexafluorure d'uranium | yellowcake | fluor |
 | Concentré radiférent liquéfié | fiole d'eau | concentré radiférent |
+
+## Façonneuse et composants (2026-12-22)
+| Objet | Où | Recette |
+|---|---|---|
+| Façonneuse (`ShaperRecipe`) | établi | plaque d'acier, engrenage, plaque / moteur, établi, moteur / plaque, boîtier, plaque |
+| Composants (`comp_*`, 12 recettes) | établi | visibles dans l'arbre : clic sur l'ingrédient |
+| Machines, câbles, tuyaux, panneau, éolienne, batterie | **Façonneuse** | motifs dans `ShaperLogic.buildRecipes` |
+| Réacteur | Façonneuse | la table de plomb a été supprimée par l'équipe le 2026-12-22 |
 
 ## Machines
 | Résultat | Recette |
@@ -74,7 +123,7 @@ Source : `data/radiocraft/recipe/*.json` (37 fichiers) et éléments de type rec
 | Usine de retraitement | 4 acier (coins) + 2 béton armé (haut et bas du centre) + 2 zicronium (côtés) + 1 centrifugeuse (centre) |
 | Pompe à eau | 8 acier autour de 1 tuyau de refroidissement |
 | Tuyau de refroidissement ×6 | 6 acier (rangées du haut et du bas, milieu vide) |
-| Table de craft en plomb | forge : modèle = lingot de plomb, base = table de craft, ajout = lingot de plomb |
+| ~~Table de craft en plomb~~ (supprimée le 2026-12-22) | forge : modèle = lingot de plomb, base = table de craft, ajout = lingot de plomb |
 
 ## Outils et armures
 - **(Corrigé le 2026-12-09, voir plus haut)** Recettes cassées : les recettes de la pioche et du casque en uranium utilisaient l'ingrédient `radiocraft:deleted_mod_element`, un élément supprimé du mod. Elles ne peuvent pas être craftées tant qu'on ne les corrige pas (vérifié sur ces deux recettes ; les autres outils et armures en uranium suivent probablement le même schéma).

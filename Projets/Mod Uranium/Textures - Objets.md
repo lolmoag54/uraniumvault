@@ -86,6 +86,9 @@ Dossier : `Textures/item/`. Les associations « ↔ » sont déduites des noms.
 ## Œufs de spawn
 [[crystalstag_spawn_egg_generated.png]] ↔ [[Crystalstag]], [[poissonchatte_spawn_egg_generated.png]] ↔ [[Poissonchatte]], [[thoriumboss_spawn_egg_generated.png]] ↔ [[Thoriumboss]], [[oeuf_cristallin_aux_bois_emeraude.png]]
 
+## Boss (2026-12-22)
+`meltdown_sigil.png`, `fusion_beacon.png`, `vaelkor_spawn_egg.png` (16×16), `vaelkor_greatsword.png` (32×32 ; **aussi dans `block/`**, car MCreator cherche là les textures des modèles JSON), `slotin_screwdriver.png` (32×32, **aussi dans `block/`**), `sleeping_core.png` et `demon_core_spawn_egg.png` (16×16). Bloc : `block/critical_assembly.png`
+
 ## Divers
 [[desert_turbine.png]], [[gray_dye.png]], [[white-diamond.png]], [[item/texure_a_faire.png]] (texture à faire)
 

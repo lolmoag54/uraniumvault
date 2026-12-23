@@ -14,6 +14,7 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 3. **Synchroniser** : répercuter dans [[Arbre technologique]], [[Journal]], [[Fiche rapide]], [[Systèmes techniques]] et les notes touchées, puis vérifier le workspace (`C:\Users\lolmo\Documents\mcreator_true`) contre le vault.
 4. Ne pas modifier le workspace sans le noter ici (et jamais `radiocraft.mcreator` MCreator ouvert, voir [[Erreurs et pièges]]).
 
+<<<<<<< HEAD
 ## État actuel (2026-12-23, fichiers vérifiés dans `mcreator_true`)
 | Point | Valeur |
 |---|---|
@@ -26,6 +27,19 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 | Chasses | `gate_uranium` = poisson-chat muté, `gate_radium` = cerf cristallin (attributions proposées par Claude, à confirmer) |
 | Compilation | builds réussis les 2026-12-08, 09 et 10 (MCreator, *Regenerate Code + build*) d'après [[Journal]] ; Ponder v5 compilé ; équilibrage équipement compilé le 2026-12-22 (`compileJava` Gradle) ; outils 2× netherite compilés le 2026-12-23 (`compileJava` Gradle) |
 | Test en jeu | fait par Claude les 2026-12-08, 09 et 10 (écran, verrouillage, Ponder, `/uranium unlockall`, mondes de test) d'après [[Journal]] |
+=======
+## État actuel (2026-12-22)
+| Point | Valeur |
+|---|---|
+| Fichiers | `UraniumTechTree.java` (~350 Ko, modifié le 2026-12-22), `UraniumPonderPip.java` |
+| Systèmes | Metals → Thorium → Uranium → Plastics → Radium → Polonium → Plutonium (chaîne stricte) |
+| Nœuds | 167 (obligatoires + bonus), compteur en haut de l'arbre |
+| Touches | **K** arbre, **F** recherche, **N** prochaine étape, **O** vue d'ensemble, **C** recette, **P** guide, **M** almanach, **Retour arrière** nœud précédent |
+| Verrouillage | crafts (table + grille 2×2) et clic droit machines tant que le nœud n'est pas découvert |
+| Chasses | `gate_uranium` = Vaelkor depuis le 2026-12-22 (avant : poisson-chat muté), `gate_radium` = cerf cristallin (attributions proposées par Claude, à confirmer) |
+| Compilation | construit dans MCreator le 2026-12-22 |
+| Test en jeu | fait en solo le 2026-12-22 (écran, recettes, guides) ; multijoueur non testé |
+>>>>>>> 8598819ab248eabec3b9466bfcfee544fbcabebb
 
 ## À faire / en attente
 - Fait : l'écran, le verrouillage et le Ponder ont été testés en jeu les 2026-12-08 à 10 (cadrage, cartes, labels, fluidité du Ponder à revérifier si Paul se plaint).
@@ -34,6 +48,7 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 - Réglé le 2026-12-09 : recettes `Craft*` (capsule vide, Encapsulating unit, analyseur XRF, etc.), `Steelrecipe` et `SteelHammerRecipe`. Silicium gravé et outil de gravure : pas de recette connue (non revérifié).
 - Fait le 2026-12-08 : `drop(...)` ajoutés dans l'almanach pour les trois mobs.
 - Confirmer `pitch_ore` (pointe sur `rawradiumore`) et les attributions des chasses.
+<<<<<<< HEAD
 - Boss Thorium : butin ajouté le 2026-12-08 (uranium enrichi ×4, lâché 3 s après la mort) ; toujours pas de spawn naturel, reste un nœud bonus.
 
 ## Historique (plus récent en haut)
@@ -99,6 +114,57 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 ### 2026-12-08
 - **Ponder v4** : bug « on voit en dessous » corrigé (pitch de la caméra inversé dans `UraniumPonderPip`) ; Ponder réservé aux 12 machines à interface (`PonderScreen.MACHINES`), une scène détaillée par machine avec vraie interface animée ; ouverture/fermeture animées ; raccourci T retiré. **Arbre** : icônes toujours visibles au dézoom, cadrage auto minimum 0,40×, animations d'ouverture/fermeture, légende encadrée, boutons < Back / Next > et Build again retirés, mini-carte masquée quand la place manque, message de verrouillage qui nomme le vrai système bloquant.
 - Butins des mobs et `drop(...)` de l'almanach ajoutés ; éolienne : rendu custom `UraniumWindTurbineRenderer`. Build réussi, testé en jeu. Voir [[Journal]].
+=======
+- Rufus : le texte « Defeat this creature to unlock the next tier » s'affiche sur son nœud alors qu'il n'y a pas de palier après lui (commun à tous les nœuds à tuer).
+- Boss : à tester en multijoueur (nœud crédité à tous les joueurs dans 48 blocs).
+
+## Historique (plus récent en haut)
+
+### 2026-12-22 (après-midi) : boss final Rufus
+- 4 nœuds bonus Plutonium : `critical_assembly` (19,10, parent `core`), `rufus` (20,10, à tuer), `slotin_screwdriver` (21,9) et `sleeping_core` (21,11). Almanach à 5 mobs. `RECIPE_FILES` + `critical_assembly_recipe`.
+- Table de craft en plomb supprimée par l'équipe : nœud, recette 4×4 du réacteur et recette de la Façonneuse retirés. 167 nœuds en tout.
+- Construit et vu en jeu : les 4 nœuds se débloquent dans l'ordre, la mort de Rufus est bien créditée.
+
+### 2026-12-22 (nuit) : écran revu, fiche de recette, Façonneuse
+- **Onglets** : `tabWidth(i, mode, done)`, 3 largeurs possibles ; les 8 onglets tiennent toujours. Bouton de statut « Show: all / to do / done ».
+- **Cadrage** : `frame()` ne descend plus sous 0,5× (noms lisibles) et se centre sur la prochaine étape ; `snap()` arrondit le zoom au pixel ; `overview` (**O** ou bouton) montre tout le palier. `MIN_ZOOM` 0,1.
+- **Recherche** : `searchResults()` / `drawSearch()` (8 résultats, ↑/↓, Entrée, clic). Toutes les touches sont avalées pendant la saisie (avant, R, N, E… lançaient les raccourcis).
+- **Panneau** : découpe (`enableScissor`), défilement doux, cases claires (`Draw.slot`), ingrédients cliquables, historique (**Retour arrière**), croix de fermeture. « NEXT TO PLUTONIUM » retiré. Carte « What to do next » repliable, absente quand il n'y a rien à faire.
+- **`CraftScreen`** (nouveau) : fiche de recette d'un objet, avec ou sans nœud. `RecipeIndex.BY_ITEM`, `TechTree.recipesFor / makes / nameOf`.
+- **Touches selon le clavier** : `Draw.letter(e)` (M, Q et A étaient faux en AZERTY).
+- `RECIPE_FILES` : 12 `comp_*`, `shaper_recipe`, `bismuth_ingot_smelting`, `plastic_sheet_smelting`. Réacteur : la recette 4×4 de la table de plomb (procédure `Reactorcraftingrecipe`) est affichée en plus de celle de la Façonneuse.
+- Nœud bonus `shaper` (Metals 2,4, parent `steel`) : bonus pour ne bloquer aucune partie en cours. 164 nœuds en tout.
+- Construit, vu en jeu.
+
+### 2026-12-22 : boss Vaelkor et fusion avec la Façonneuse
+- `gate_uranium` = tuer Vaelkor (même id, progression gardée) ; nœuds bonus `meltdown_sigil` (11,13), `vaelkor_sword` (12,9), `fusion_beacon` (Thorium 8,2) ; almanach à 4 mobs ; `RECIPE_FILES` + les 2 recettes d'invocation ; boss crédités à tous les joueurs proches.
+- Le fichier envoyé avec la Façonneuse partait d'une version d'avant les guides du stockage : fusion des deux, rien de perdu (recettes de la Façonneuse et guides).
+- Construit et vu en jeu.
+
+### 2026-12-17 (soir) : guides du stockage
+- Retour de Paul : « les crafts des nouveaux trucs et comment ils fonctionnent ne sont pas affichés ». Les recettes étaient bien indexées (HOW TO GET visible une fois le nœud débloqué) ; il manquait le **How it works**. Ajout de 11 nœuds `st_*` dans `PonderScreen.MACHINES` et de 7 scènes (`stNetworkScene`, `stTerminalScene`, `stBusScene`, `stWorkbenchScene`, `stWirelessScene`, `stEncoderScene`, `stAssemblerScene`) : blocs en 3D + explications, sans étape GUI (pas de texture). Description de `st_terminal` : mention de la table de craft. Testé (encodeur), synchronisé.
+
+### 2026-12-17 (15 h 45) : lignes visibles au dézoom
+- Les liens disparaissaient par morceaux en vue dézoomée (trait de 1 unité < 1 pixel). `lw(th) = max(th, ceil(th / zoom))` pour les liens, ombres, talons et cadres de talons ; `arrowHead(..., k)` agrandit la flèche (k ≤ 3). Testé en jeu, synchronisé.
+
+### 2026-12-17 : espacement et autocraft
+- Demande de Frivolus : lignes qui se touchent presque, nœuds trop proches. Plastics et Polonium remis en page (rangées paires, espacement 2 ; armures/outils en colonnes séparées ; plus de parent et enfant dans la même colonne).
+- Nouveau rendu des liens entre systèmes (`farLink` : système différent et saut de plus de 2 colonnes, retour en arrière ou plus de 4 rangées d'écart) : **talon** court (`drawStub`, 20 px, flèche, mini-icône du parent dans un cadre 14×14, décalé de 13 px s'il y en a plusieurs) au lieu d'une longue ligne qui traverse l'arbre ; la ligne complète revient quand le lien est sur le chemin sélectionné.
+- Nœuds bonus Radium `st_pattern` (13,6), `st_encoder` (14,6), `st_assembler` (14,7) ; `RECIPE_FILES` + `blank_pattern_recipe`, `pattern_encoder_recipe`, `crafting_assembler_recipe`.
+- Build réussi, vu en jeu (talons OK, Plutonium bien espacé), synchronisé.
+
+### 2026-12-14 : système Plastics (UM-8)
+- `SYS_PLASTICS` (palier 4, ambre) entre Uranium et Radium ; paliers Radium 5, Polonium 6, Plutonium 7 ; `off()` Plastics 28, Radium 39, Polonium 54, Plutonium 55 ; `BG_BLOCKS` + `smooth_basalt` en 4ᵉ position.
+- 19 nœuds (`pl_*`, `hz_*`, asphalte et bloc en bonus), `gate_uranium` ouvre Plastics, racines Radium (`pitch`, `portal`) sur `pl_sheet`.
+- `process(...)` des 4 machines, `addManual` pour la pelle et le four ; 13 recettes dans `RECIPE_FILES` ; Ponder des 4 machines.
+- Build réussi, testé en jeu (« Tier 4: Plastics »), synchronisé.
+
+### 2026-12-13 : système Polonium (UM-7)
+- `SYS_POLONIUM` (palier 5, violet) inséré entre Radium et Plutonium (`SYSTEMS` passe à 6, Plutonium palier 6) ; `off()` Polonium 42, Plutonium 43 ; `BG_BLOCKS` + `tuff_bricks` en 5e position.
+- 22 nœuds Polonium (`po_*`, `pa_*`, `pt_*` bonus), `nitric` déplacé dans Polonium, racines Plutonium sur `po_ingot`, texte de `gate_radium` et du Ponder XRF → « polonium tier ».
+- `RecipeIndex.RECIPE_FILES` + 16 recettes ; `process(...)` des 4 machines ; Ponder des 4 machines (`MACHINES`, `sceneFor`, `poStd`).
+- Build réussi, testé en jeu (écran « Tier 5: Polonium »), synchronisé.
+>>>>>>> 8598819ab248eabec3b9466bfcfee544fbcabebb
 
 ### 2026-12-07
 - Création de ce journal. Reprise de tout l'historique des améliorations de l'arbre (ci-dessous) à partir de [[Arbre technologique]], de [[Journal]] et des comptes rendus de Paul.

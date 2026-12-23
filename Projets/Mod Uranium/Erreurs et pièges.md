@@ -108,6 +108,36 @@ Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle p
 - Un modèle Blockbench dont un cube n'a plus aucune face est **refusé** par Minecraft (« Expected between 1 and 6 unique faces, got 0 ») : supprimer le cube.
 - Changer le type d'entité de bloc d'un bloc déjà posé dans un monde : une erreur « Invalid block entity » au chargement, puis l'entité est recréée vide.
 
+## 17. Polonium UM-7 (2026-12-13)
+- **Avant de commencer après plusieurs jours** : récupérer les changements distants dans MCreator (consigne de Frivolus) ; sinon la synchro finale demande une fusion manuelle.
+- Fusion manuelle « Structure du dossier » à la synchronisation : seul l'arbre des dossiers était en conflit ; garder « le mien » quand on vient d'ajouter des dossiers, puis vérifier dans `uranium.mcreator` qu'aucun élément ne pointe vers un dossier absent.
+- Juste après une synchro avec fusion, le build automatique peut échouer (100 erreurs « package … does not exist » dans du code généré) : **Régénérer le code et construire** corrige, puis re-synchroniser.
+- Les fenêtres MCreator / Minecraft (javaw.exe / java.exe) peuvent être sur l'autre écran (LG TV) : changer d'écran avant de conclure qu'elles sont fermées. Le journal `~/.mcreator/logs/mcreator_<date>-N.log` dit si l'espace de travail est ouvert.
+- En jeu, le clic droit envoyé par l'automatisation n'ouvre pas les interfaces (souris capturée) : tester les machines avec `/setblock`, `/item replace block … container.N with …`, `/data merge block … {energyStorage:{energy:20000}}` (clé d'énergie des blocs MCreator) et `/data get block … Items`.
+- Recette de cuisson MCreator : `recipeType: "Smelting"` + `smeltingInputStack` / `smeltingReturnStack` (vérifié dans le JSON généré).
+- Le nom affiché d'un onglet vient du champ `name` de l'élément onglet, pas de `language_map` (MCreator réécrit `item_group.*` à la régénération).
+- Procédure qui teste un réacteur voisin : `blockstate_get_integer_property("burn", blockat(x+dx…)) > 0` (−1 si ce n'est pas un réacteur) + `block_nbt_num_get("rcDepth") < 15` + `!block_nbt_logic_get("rcScram")`.
+
+## 18. Plastique UM-8 (2026-12-14)
+- Ajouter un palier **au milieu** de la chaîne (Plastics entre Uranium et Radium) reverrouille les paliers suivants dans les mondes existants tant que le nouveau n'est pas fini : le dire à l'équipe.
+- Code personnalisé qui réagit au joueur : `PlayerTickEvent.Post` (garder un `tickCount % 20`), données du joueur dans un attachment `AttachmentType.<Double>builder(() -> 0.0).serialize(Codec.DOUBLE.fieldOf("dose"))` (non copié à la mort = remis à zéro), message en barre d'action `sendOverlayMessage`. `MobEffects.NAUSEA` (ex-`CONFUSION`) compile en 26.1.
+- Pour tester les effets en jeu il faut le mode **survie** (`/gamemode survival`) ; la protection se teste avec `/item replace entity @s armor.head with …`.
+- Une fenêtre Root ou MCreator peut s'ouvrir sur l'autre écran : `computer_switch_display` avant de conclure qu'elle est fermée ; les clics sur la barre des tâches demandent l'autorisation « File Explorer ».
+
+## 19. Autocraft et succès (2026-12-17)
+- Recettes vanilla depuis le code en 26.1 : `level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, CraftingInput.of(3, 3, liste), level)` → `Optional<RecipeHolder<CraftingRecipe>>` ; `recipe.assemble(input)` (plus d'argument registries) ; `getRemainingItems(input)` pour les seaux vides. Un objet « modèle » sérialisable = `ItemStackTemplate` (`fromNonEmptyStack`, `create()`, `CODEC`).
+- `EditBox.setFilter` n'existe plus en 26.1 : filtrer la valeur à la lecture.
+- Un nouveau `DataComponentType` du code perso se donne en commande : `/item replace block x y z container.0 with uranium:encoded_pattern[uranium:crafting_pattern={inputs:[{slot:0,item:{id:"minecraft:oak_log"}}],output:{id:"minecraft:oak_planks",count:4}}]` : pratique pour tester sans GUI.
+- Pour tester un réseau sans GUI : bus de stockage (`[facing=north]` vise le bloc au **sud**) sur un coffre rempli par `/item replace`, énergie par `/data merge block … {energyStorage:{energy:100000}}`.
+- Les succès MCreator s'affichent dans l'ordre de leurs **parents** : quand on ajoute un palier au milieu (Plastique), repointer le premier succès du palier suivant, sinon il pend sur l'ancien parent et la branche paraît dans le désordre.
+- Ne jamais appeler une méthode statique `notify(...)` (ni `wait`) : dans une classe, l'appel résout vers `Object.notify()` → « required: no arguments ». Nom choisi : `tellPlayer`.
+- Un `AbstractContainerScreen` jette l'objet tenu quand on clique **hors de `imageWidth × imageHeight`** : tout bouton ou panneau doit être dans le cadre (l'ancien panneau du terminal dépassait).
+- Recettes d'établi côté serveur en 26.1 : `level.getServer().getRecipeManager().getRecipes()` ; le résultat sans entrée se lit via `recipe.display()` → `SlotDisplay.ItemStackSlotDisplay` / `ItemSlotDisplay` ; disposition : `ShapedRecipe.getWidth/getHeight/getIngredients()`, `ShapelessRecipe` → `placementInfo().ingredients()`. Le client n'a pas les recettes : les envoyer (paquet).
+- Messages au joueur sans chat : `ServerPlayer.sendOverlayMessage(Component)` (barre d'action).
+- Le clic droit automatisé ouvre bien les GUI en jeu (viser le bloc avec `/tp @s x y z yaw pitch`, puis clic droit au centre) : les interfaces peuvent être testées.
+- Traits dessinés dans un `pose` mis à l'échelle (arbre zoomable) : une épaisseur fixe de 1 passe sous le pixel quand on dézoome et le trait disparaît par endroits ; calculer l'épaisseur avec le zoom (`ceil(1 / zoom)`).
+- Écran des succès : le 2ᵉ onglet (lingot vert) est « Welcome to radiocraftica ». Écran de l'arbre : touche **K**.
+
 ## Liste de contrôle avant de rendre la main à Paul
 1. MCreator fermé ? sauvegarde du registre faite ?
 2. Chaque GUI / procédure / objet créé est dans `mod_elements` ?
@@ -123,3 +153,27 @@ Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle p
 - Minecraft patché : `Documents\mcreator\build\moddev\artifacts\minecraft-patched-26.1.2.95-sources.jar` ; NeoForge : `.gradle\caches\modules-2\files-2.1\net.neoforged\neoforge\26.1.2.95\...\neoforge-26.1.2.95-sources.jar`.
 - Avant d'utiliser une méthode du GUI/rendu 26.1, la chercher dans `ref` : l'API a beaucoup changé (`GuiGraphicsExtractor`, `extractRenderState`, `Identifier`, `MouseButtonEvent`, `KeyEvent`).
 - Claude n'a pas de shell dans les sessions Claude.ai : il ne peut pas compiler. Tout code livré sans compilation doit être signalé comme tel, et les risques listés (voir [[Ponder - animations]] §9).
+
+## Boss et travail à plusieurs (2026-12-22)
+- **Une version plus ancienne peut écraser un code verrouillé** : l'envoi de la Façonneuse a remis `UraniumStorage.java` et `UraniumTechTree.java` d'avant le 2026-12-17 (table de craft du terminal et guides du stockage perdus, remis le 2026-12-22). Règle : récupérer les changements **avant** de modifier ces fichiers, et fusionner au lieu de remplacer.
+- La récupération MCreator continue en arrière-plan après le clic (30 s ou plus, fenêtre figée) : attendre « Modifications synchronisées » puis relire les fichiers.
+- `Thoriumgrindercraft` était au registre sans fichier dans `elements/` : MCreator l'a retiré à la régénération. `ShaperLorsDeLaMiseAJourDuTick` l'appelait encore (ancien essai, la vraie logique est dans `ShaperLogic`) ; à supprimer ou refaire par l'équipe.
+- **Fusion MCreator** (2026-12-22) : quand deux personnes envoient en même temps, la table des textes peut perdre les noms ajoutés par l'une d'elles, sans avertissement. Après une fusion, vérifier `language_map` dans `uranium.mcreator`, puis *Régénérer le code et construire*.
+- **« cannot find symbol » partout dans une entité** : fichier généré sans ses `import` (envoyé avant la fin d'une régénération). Régénérer suffit. Règle : n'envoyer qu'après « BUILD SUCCESSFUL ».
+- **Pas de musique en jeu** : regarder d'abord le curseur Musique (à zéro, le journal affiche `STARTED_SILENTLY`).
+- **Touches** : `KeyEvent.key()` donne la position QWERTY. Sur un clavier AZERTY, M, Q, A, W et Z sont fausses : passer par `Draw.letter(e)`.
+- **Texte sur un objet** dans un écran : les objets sont dessinés après le reste de la couche ; appeler `g.nextStratum()` avant d'écrire un nombre dessus.
+- **Bloc qui ne se fabrique que dans une machine électrique** : vérifier que la première source d'énergie n'en dépend pas elle-même (cas de la Façonneuse).
+- Tester en survie de nuit sur la plateforme de test : passer d'abord en paisible, sinon les zombies tuent le joueur pendant l'essai.
+- **Avant un envoi MCreator**, extraire les changements et attendre « Modifications synchronisées » : les menus ne répondent pas pendant ce temps, les clics sont perdus.
+- Modèle JSON d'objet : MCreator **retire le bloc `textures`** du fichier ; les textures passent par la table `.json.textures` et sont cherchées dans `textures/block/`.
+- Animation d'entité : la même animation ne repart que si sa condition repasse à faux au moins 2 ticks (`attack` = 0 entre deux attaques).
+
+## Boss final et dimension (2026-12-22)
+- **Pas de type de monde « Void » dans MCreator 2026.2** (seulement Normal, Nether, End) : pour un monde vide, garder « Normal world gen » et mettre **l'air** comme bloc de remplissage et comme fluide.
+- **Objet au modèle JSON magenta et noir** : sa texture doit être aussi dans `textures/block/` (MCreator la cherche là, même pour un objet). Cas du tournevis de Slotin.
+- **Effet lointain invisible** : `RenderTypes.dragonRays()` passe par le brouillard, donc tout s'efface vers 200 blocs. Le ciel de Ground Zero a son propre rendu (`SKY_PIPELINE`, enregistré par `RegisterRenderPipelinesEvent`).
+- **Falaises creuses** : un relief dessiné par le code doit descendre jusqu'au niveau de la colonne voisine la plus basse, sinon on voit le vide dessous.
+- **Animation de marche** : elle s'ajoute à l'animation d'attaque en cours. Celle de Rufus ne joue que pendant la garde (`DemonCoreIdle`), sinon les jambes sautent.
+- **Classe d'animation trop grosse** : une méthode Java est limitée à 64 Ko ; les animations de Rufus sont réparties sur 14 classes.
+- Casser un bloc : l'événement s'appelle `net.neoforged.neoforge.event.level.block.BreakBlockEvent` (l'ancien `BlockEvent.BreakEvent` n'existe plus).

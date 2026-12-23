@@ -34,6 +34,7 @@ Modèles Blockbench v2 (nuit du 09/12, inspirés de vraies machines : broyeur à
 | Séchoir de précipitation | 0 = solution → 1 = oxyde | 120 ticks | `Precipitationdryer`, `Precipitationdryergui`, `Thdrytick`, `Thdryprogress` (`drying`) |
 | Four métallurgique | 0 = oxyde, 1 = charbon / charbon de bois → 2 = lingot | 200 ticks | `Metallurgicalfurnace` (lumière 3), `Metallurgicalfurnacegui`, `Thsmelttick`, `Thsmeltprogress` (`smelting`) |
 
+<<<<<<< HEAD
 ## Façonneuse (Shaper) (livrée le 2026-12-18)
 Bloc `Shaper` (modèle `faconneuse`, voir [[Modèles Blockbench]]) : assemble toutes les autres machines en grille **5×5** avec de l'énergie.
 
@@ -41,6 +42,25 @@ Bloc `Shaper` (modèle `faconneuse`, voir [[Modèles Blockbench]]) : assemble to
 - **GUI `Shapergui`** (280×240, texture `shapergui.png`) : 25 cases d'entrée **sans restriction** (IDs 0–24), 1 case de sortie (ID 25), flèche de progression `rc_arrow.png` (9 images, procédure `Rcshaperprogress`), barre FE `rc_bar_energy.png` (21 images, procédure `Rcreppower`), labels `SHAPER` et `FE` (clés `gui.uranium.shapergui.label_title` / `label_fe`), inventaire joueur avec `inventoryOffsetX: 0`, `inventoryOffsetY: 39`.
 - **Procédure `Rcshaperprogress`** : clone de `Rcxrfprogress` lisant la propriété `shaping`.
 - **Code verrouillé `ShaperLogic`** (`src/main/java/net/mcreator/radiocraft/ShaperLogic.java`) : table des 41 recettes, consommation FE et progression ; ne dépend pas des classes générées (`Container`, énergie par `Capabilities.Energy.BLOCK` via `ILevelExtension.getCapability`, propriété et bloc retrouvés par nom de registre `radiocraft:shaper` / `shaping`). Les Façonneuses sont suivies par `ChunkEvent.Load`, `BlockEvent.NeighborNotifyEvent` et `LevelTickEvent.Post`.
+=======
+## Machines plastique (2026-12-14, ticket UM-8)
+Même principe que les machines polonium (procédures générées, propriété 0–100, tickRate pour la durée, FE retiré à chaque pas, `Crusherblockadded`, barre `Rcreppower`). Modèles provisoires = machines thorium sur l'atlas ambre `plastic_machines.png` (+ `plastic_drum`, `plastic_liquid`, `plastic_furnace_glow` animées).
+| Machine | Slots | FE / tickRate / durée | Éléments |
+|---|---|---|---|
+| Extracteur à eau chaude (`hot_water_extractor`) | 0 sable bitumineux → 1 bitume + 2 sable | 20 par pas / 2 / ~10 s | `Hotwaterextractor`, `Hotwaterextractorgui` (`rc_m_plextract`), `Hotwaterextractortick`, `Hotwaterextractorprogress`, propriété `extracting` |
+| Colonne de distillation (`distillation_column`) | 0 bitume → 1 naphta + 2 résidu lourd | 40 / 3 / ~15 s | `Distillationcolumn`, `Distillationcolumngui` (`rc_m_pldistill`), `…tick`, `…progress`, propriété `distilling` |
+| Vapocraqueur (`steam_cracker`) | 0 naphta + 1 fiole d'eau → 2 éthylène | 80 / 2 / ~10 s | `Steamcracker`, `Steamcrackergui` (`rc_m_plcrack`), `…tick`, `…progress`, propriété `cracking` |
+| Réacteur de polymérisation (`polymerization_reactor`) | 0 éthylène + 1 catalyseur → 2 granulés ×4 | 30 / 3 / ~15 s | `Polymerizationreactor`, `Polymerizationreactorgui` (`rc_m_plpoly`), `…tick`, `…progress`, propriété `polymerizing` |
+
+## Machines polonium (2026-12-13, ticket UM-7)
+Modèles provisoires = copies des machines thorium sur l'atlas violet `polonium_machines.png` (+ `polonium_drum`, `polonium_liquid`, `polonium_furnace_glow` animées). Procédures générées sur le modèle de `Rcencaptick` : entrées présentes + sorties libres (vide ou même objet, ≤ 63) → +1 sur la propriété à chaque appel, à 100 : consomme, produit, remet à 0 ; sinon remise à 0. Les machines FE retirent leur FE à chaque pas et ont `Crusherblockadded` (câbles) ; barre FE `Rcreppower`.
+| Machine | Slots | FE / tickRate / durée | Éléments |
+|---|---|---|---|
+| Canal d'irradiation (modèle `irradiation_channel`) | 0 cible de bismuth → 1 cible irradiée | aucun (réacteur voisin qui brûle, `rcDepth < 15`, pas de SCRAM) / 12 / ~60 s | `Irradiationchannel`, `Irradiationchannelgui` (fond `rc_m_poirr`, emblème « 84 Po »), `Irradiationchanneltick`, `Irradiationchannelprogress`, propriété `irradiating` |
+| Dissolveur de cibles (`polonium_dissolver`) | 0 cible irradiée + 1 acide nitrique → 2 nitrate Bi/Po | 40 par pas / 2 / ~10 s | `Poloniumdissolver`, `Poloniumdissolvergui` (`rc_m_podiss`), `Poloniumdissolvertick`, `Poloniumdissolverprogress`, propriété `dissolving` |
+| Cellule de dépôt (`deposition_cell`) | 0 nitrate + 1 lingot de cuivre → 2 cuivre plaqué | 30 par pas / 3 / ~15 s | `Depositioncell`, `Depositioncellgui` (`rc_m_podep`), `Depositioncelltick`, `Depositioncellprogress`, propriété `plating` |
+| Four de sublimation sous vide (`sublimation_furnace`) | 0 cuivre plaqué → 1 lingot de polonium + 2 lingot de cuivre | 120 par pas / 2 / ~10 s | `Sublimationfurnace`, `Sublimationfurnacegui` (`rc_m_posubl`), `Sublimationfurnacetick`, `Sublimationfurnaceprogress`, propriété `subliming` |
+>>>>>>> 8598819ab248eabec3b9466bfcfee544fbcabebb
 
 ## Fonctionnement vérifié dans le code
 ### Façonneuse
