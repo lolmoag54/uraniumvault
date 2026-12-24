@@ -196,6 +196,24 @@ Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle p
 - **Classe d'animation trop grosse** : une méthode Java est limitée à 64 Ko ; les animations de Rufus sont réparties sur 14 classes.
 - Casser un bloc : l'événement s'appelle `net.neoforged.neoforge.event.level.block.BreakBlockEvent` (l'ancien `BlockEvent.BreakEvent` n'existe plus).
 
+## Uriel : maillage, caméra et cinématiques (2026-12-24)
+- **Le modèle d'Uriel ne se modifie ni dans MCreator ni dans Blockbench.** L'élément `Uriel` affiche « Biped » : c'est un bouche-trou, `UraniumRigClient` le remplace en jeu. Le maillage, les animations et les cinématiques sont dans `assets/uranium/rig/` (`uriel.mesh`, `uriel.rig`, `uriel_cine.json`), fabriqués par des scripts Python rangés dans `outils/uriel_sources.zip` à la racine du projet.
+- **Ne pas supprimer le dossier `assets/uranium/rig/`** : le jeu ne démarre pas sans lui.
+- Remplacer le rendu d'une entité MCreator : s'abonner à `EntityRenderersEvent.RegisterRenderers` avec `EventPriority.LOWEST`, le dernier enregistré gagne.
+- **Caméra libre** : `ViewportEvent.ComputeFov` est le bon moment ; `Camera.setPosition` et `setRotation` sont protégées, on passe par la réflexion. Il faut la vue à la troisième personne pour que le joueur soit dessiné.
+- Lumière et couleurs indépendantes du monde : pipelines à nous (`shaders/core/uriel` pour la matière, `uriel_glow` pour les lueurs), sans brouillard. Les pixels restent nets de près et ne scintillent pas de loin.
+- **Faces confondues** : un script (`zfight.py`) écarte d'un dixième d'unité tout détail posé exactement dans le plan d'une autre face. À relancer si on change le modèle.
+- **Coup d'épée naturel** (utile pour les prochains boss) : ne pas interpoler des angles entre deux poses, la lame prend des chemins bizarres. Un coup = un arc dans un plan : le buste part, la main suit, la lame traîne derrière puis rattrape la main à l'impact. La vitesse monte et redescend en douceur (pas plus de 60° par tick), le geste continue 6 ou 7 ticks après l'impact, et chaque coup au sol a son pas. Scripts : `escrime.py`, `coups.py`.
+- **La lame doit passer à hauteur de joueur.** Uriel mesure 6,2 blocs : un coup à l'horizontale passait 3 ou 4 blocs trop haut et ne touchait jamais personne. `portee.py` donne la carte des positions touchées pour chaque coup.
+- **Pieds qui glissent** : l'avance du corps est écrite dans l'animation (`Clip.go`). Le serveur avance de la même valeur (`stride`), et le client compense le retard du réseau (`push`).
+- **Tenir une épée** : ce sont les articulations qui commandent, et la lame suit. `bras.py` cherche ensemble le coude, la torsion de l'avant-bras et le poignet, dans les limites d'un vrai bras. Garde : coude plié, lame levée vers l'adversaire. Pour prendre une épée plantée : deux mains sur la poignée, tirer droit vers le haut.
+- **Pièces d'armure qui tremblent** : une épaulière qui mélange deux rotations se retourne d'un coup quand le bras passe à la verticale. Suivre seulement la direction du membre (`rig.suit`). `tremble.py` mesure les secousses os par os.
+- **Fusion MCreator** : la fenêtre « Fusion de fichiers manuels requise » s'affiche, mais la fusion part **sans attendre la réponse**, avec « le mien » partout, et vide les textes ajoutés des deux côtés. Après une fusion : comparer `uranium.mcreator` avec les deux versions, remettre textes et dossiers (projet fermé), *Régénérer le code et construire*, puis synchroniser encore.
+- **Fusion MCreator, fichiers générés** (2026-12-24) : le registre peut rester complet alors que `UraniumModItems.java`, `UraniumModTabs.java` et `en_us.json` ont perdu les ajouts de l'autre personne. Après chaque fusion : *Régénérer le code et construire* **avant** de renvoyer. Si le build échoue avec « cannot find symbol » sur un objet, reprendre ces fichiers du dernier envoi qui compilait.
+- **Titres de boss** (`UraniumBosses`) : 15 à 21 pour Orlogar et les salles, 30 et 31 pour Uriel. `UraniumCinematics` (scènes courtes de lolmoag) ignore Uriel, qui a ses propres films (`UraniumCinema`).
+- **Objet équipable sans élément d'armure** : `ModifyDefaultComponentsEvent` ajoute `EQUIPPABLE` et les attributs (dont `NeoForgeMod.CREATIVE_FLIGHT` pour voler en survie).
+- Le bloc `chain` s'appelle maintenant `iron_chain`.
+
 ## Shaders et nuit (2026-12-24)
 - **Dessin invisible avec Iris** : Iris ne dessine que ses propres programmes. Tout dessin fait avec un shader maison (`submitCustomGeometry` + pipeline du mod) disparaît. Règle : passer par `UraniumShade.put(...)`. Sans shaders il dessine normalement ; avec shaders il met le dessin de côté et le trace à la fin de l'image, avec la profondeur du monde.
 - **Heure fixe = plein jour pour Iris** : `has_fixed_time` renvoie l'heure 0. Il faut une vraie horloge (`world_clock`) arrêtée : voir `UraniumNight`. `GroundZero` et `Empyrean` sont verrouillés pour garder ce réglage : ne pas les déverrouiller.

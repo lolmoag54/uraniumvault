@@ -42,7 +42,7 @@ Voir aussi : [[Chaîne uranium]] · [[Machines]] · [[Monde et créatures]]
 | 4 | Plastics (2026-12-14) | ambre `0xFFE8B04A` | `plasticsheet` | 28 | 17 + 2 bonus | sable bitumineux, extracteur, distillation, vapocraqueur, polymérisation, feuille, combinaison, Geiger ; asphalte et bloc de plastique en bonus |
 | 5 | Radium | vert menthe `0xFF47E5A6` | `radiferouscrystal` | 39 | 22 | pitchblende, séparateur, CIPU, cristalliseur, capsules, XRF, portail |
 | 6 | Polonium (2026-12-13) | violet `0xFFB58CFF` | `poloniumingot` | 54 | 17 + 5 bonus | bismuthinite, cible, canal d'irradiation, acide nitrique, dissolveur, cellule de dépôt, four de sublimation, lingot, bloc, armure ; outils en bonus |
-| 7 | Plutonium | orange-rouge `0xFFFF6A4D` | `plutoniumdioxide` | 55 | 19 + 5 bonus | bassin, retraitement, purificateur, calcination, MOX, fonderie, lingot ; assemblage critique, Rufus et ses récompenses en bonus |
+| 7 | Plutonium | orange-rouge `0xFFFF6A4D` | `plutoniumdioxide` | 55 | 19 + 10 bonus | bassin, retraitement, purificateur, calcination, MOX, fonderie, lingot ; assemblage critique, Rufus et Uriel avec leurs récompenses en bonus |
 
 Les colonnes des nœuds sont **locales à chaque système** ; `off()` ajoute le décalage (0 / 5 / 15 / 28 / 39 / 54 / 55 depuis le 2026-12-14 ; 0 / 5 / 15 / 27 / 42 / 43 le 2026-12-13 ; 0 / 5 / 15 / 27 / 30 avant le Polonium) pour aligner les systèmes de gauche à droite. Les rangées sont globales (0 à 18).
 
@@ -208,6 +208,7 @@ Colonnes locales 0–9 (décalage 5). Aucune machine thorium n'utilise d'énergi
 - `dioxide` → `mox` (aussi parent `fuelrod`) et `core`.
 - Fin de chaîne : pas de nœud de chasse.
 - **4 nœuds bonus** depuis le 2026-12-22 (boss final) : `core` → `critical_assembly` → `rufus` (à tuer) → `slotin_screwdriver` et `sleeping_core`. Voir [[Monde et créatures]] § Boss final.
+- **5 nœuds bonus** depuis le 2026-12-23 (boss optionnel) : `rufus` → `trinitite` → `halo_of_trinity` → `uriel` (à tuer) → `fiat_lux` et `wings_of_uriel`.
 
 ### Équipement — échelle de puissance (2026-12-23)
 La puissance des armures et des outils suit l'ordre de l'arbre (Thorium < Uranium < Vaelkor < Polonium < Slotin) ; les outils sont au minimum à 2× la netherite :
@@ -258,7 +259,7 @@ Détail des slots et des GUI : [[Recettes des machines]] ; recettes de craft : [
 
 ## Almanach des mobs
 - Touche **M** depuis l'arbre (ou clic sur **Mobs** dans l'en-tête).
-- Cinq mobs (Vaelkor et Rufus ajoutés le 2026-12-22, badge BOSS) : poisson-chat muté (`poissonchatte`, aquatique), cerf cristallin (`crystalstag`, montable et attiré par le minerai de radium brut) et boss Lien Thorium-Uranium (`thoriumboss`, nœud bonus Thorium).
+- Sept mobs (Vaelkor et Rufus ajoutés le 2026-12-22, Orlogar et Uriel le 2026-12-23, badge BOSS) : poisson-chat muté (`poissonchatte`, aquatique), cerf cristallin (`crystalstag`, montable et attiré par le minerai de radium brut) et boss Lien Thorium-Uranium (`thoriumboss`, nœud bonus Thorium).
 - Fiche détaillée : **portrait 3D holographique** du mob (entité cliente mise en cache, créée via `EntityType.create`, rendue avec `InventoryScreen.renderEntityInInventoryFollowsAngle`), dans une vitrine simple (cadre + sol), avec une rotation douce qui suit la souris. Le boss garde un badge **BOSS** et une couleur or.
 - Affiche nom, id, info et section **DROPS**. Chaque butin a une pastille colorée selon la chance (vert ≥ 100 %, or ≥ 30 %, rouge sinon), une barre de chance et un lien vers l'arbre. Butins renseignés le 2026-12-08 (choix de Frivolus) :
   - Poisson-chat muté : morue ×1–2 (100 %), déchets de fission `fissionwaste` ×1 (30 %)
@@ -314,6 +315,7 @@ Classe `PonderScreen` dans `UraniumTechTree.java` (avant `Draw`). Bouton **How i
 - **2026-12-24** : les 40 mobs du Wasteland ajoutés à l'almanach (voir [[Créatures du Wasteland]]).
 - **2026-12-23 (boss)** : Donar remplace le Lien Thorium-Uranium (nœud `thorium_boss` inchangé, + `donar_hammer`) ; Vesper ajoutée en bonus du Polonium (4 nœuds).
 - **2026-12-23** : Orlogar remplace le cerf cristallin en fin de Radium ; 3 nœuds bonus (clé, grande aiguille, montre), almanach à 6 mobs, recette `winding_key_recipe` ajoutée à `RECIPE_FILES`. Le cerf reste dans l'almanach.
+- **2026-12-23** : boss optionnel Uriel (5 nœuds bonus Plutonium, almanach à 7 mobs). Les 16 recettes d'établi supprimées par l'équipe sont retirées de `RECIPE_FILES` : ces machines n'affichent plus que leur carte Façonneuse.
 - **2026-12-22 (après-midi)** : boss final Rufus (4 nœuds bonus Plutonium, almanach à 5 mobs). Table de craft en plomb retirée (nœud, recette du réacteur, recette de la Façonneuse) puisque l'équipe a supprimé le bloc. Touche d'ouverture prise dans `UraniumModKeyMappings.TECHTREEKEY`.
 - **2026-12-22** : Vaelkor remplace le poisson-chat en fin d'Uranium, nœuds sceau, épée et balise, almanach à 4 mobs. **Fusion** : l'envoi de la Façonneuse par l'équipe avait été fait à partir d'une ancienne version et avait effacé les guides « How it works » du stockage ; ils sont remis, avec les recettes de la Façonneuse.
 - **2026-12-17 (soir)** : guides **How it works** pour le stockage et l'autocraft (contrôleur/câble/lecteur/cellules, terminal + table de craft, bus, atelier de cellules, sans fil, motifs/encodeur, assembleur). Détail : [[Journal arbre technologique]], [[Ponder - animations]].

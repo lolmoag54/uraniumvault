@@ -18,8 +18,111 @@
               "icon": "orbit",
               "title": "Galaxy view"
             }
+          },
+          {
+            "id": "fc609607efa2b567",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Projets/Mod Uranium/Arbre technologique.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Arbre technologique"
+            }
+          },
+          {
+            "id": "0c646237cb3ec67d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Projets/Mod Uranium/Erreurs et pièges.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Erreurs et pièges"
+            }
+          },
+          {
+            "id": "d800232fdffcaaf3",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Projets/Mod Uranium/Fiche rapide.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Fiche rapide"
+            }
+          },
+          {
+            "id": "92decf1504ee823b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Projets/Mod Uranium/Journal arbre technologique.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Journal arbre technologique"
+            }
+          },
+          {
+            "id": "3cf4274a11ec7998",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Projets/Mod Uranium/Journal.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Journal"
+            }
+          },
+          {
+            "id": "92bf5478ee333560",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Projets/Mod Uranium/Monde et créatures.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Monde et créatures"
+            }
           }
-        ]
+        ],
+        "currentTab": 6
       }
     ],
     "direction": "vertical"
@@ -188,10 +291,14 @@
       "github-sync:Sync with Remote": false
     }
   },
-  "active": "38d8981f262fa8db",
+  "active": "92bf5478ee333560",
   "lastOpenFiles": [
-    "Projets/Mod Uranium/Journal arbre technologique.md",
     "Projets/Mod Uranium/Journal.md",
+    "Projets/Mod Uranium/Journal arbre technologique.md",
+    "Projets/Mod Uranium/Fiche rapide.md",
+    "Projets/Mod Uranium/Erreurs et pièges.md",
+    "Projets/Mod Uranium/Arbre technologique.md",
+    "Projets/Mod Uranium/Monde et créatures.md",
     "Projets/Mod Uranium/Machines.md",
     "Projets/Mod Uranium/Systèmes techniques.md",
     "Projets/Mod Uranium/Dildo.md",
@@ -211,7 +318,6 @@
     "Projets/Mod Uranium/Textures/_archives",
     "Projets/Mod Uranium/Exports/cerf_cristallinAnimation.java",
     "Projets/Mod Uranium/Exports/Modelcerf_cristallin.java",
-    "Projets/Mod Uranium/Erreurs et pièges.md",
     "Projets/Mod Uranium/Exports/_lecture_rc_m_xtal.txt",
     "Projets/Mod Uranium/Exports/_lecture_rc_m_xtal.bin",
     "Projets/Mod Uranium/Recettes de craft.md",
@@ -228,14 +334,11 @@
     "Projets/Mod Uranium/Textures - Entités et armures.md",
     "Projets/Mod Uranium/Textures - Objets.md",
     "Projets/Mod Uranium/Textures.md",
-    "Projets/Mod Uranium/Fiche rapide.md",
     "Projets/Mod Uranium/Workspace/Fichiers - Données et config.md",
     "Projets/Mod Uranium/Workspace/Fichiers - Code Java.md",
     "Projets/Mod Uranium/Workspace/Fichiers - Modèles.md",
     "Projets/Mod Uranium/Workspace/Éléments - Monde et mobs.md",
     "Projets/Mod Uranium/Workspace/Éléments - Procédures Rc.md",
-    "Projets/Mod Uranium/Workspace/Éléments - Chaîne nucléaire.md",
-    "Projets/Mod Uranium/Énergie.md",
-    "UraniumAxeRecipe.md"
+    "Projets/Mod Uranium/Workspace/Éléments - Chaîne nucléaire.md"
   ]
 }

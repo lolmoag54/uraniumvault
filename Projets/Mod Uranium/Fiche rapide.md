@@ -28,6 +28,7 @@ Point d'entrée à lire en premier pour toute question sur le mod. Retour : [[Mo
 | **Boss** (Vaelkor, Donar, Orlogar, Vesper) : attaques, invocation, équilibrage | [[Monde et créatures]] § Boss |
 | **Salles de boss** (téléportation du groupe, salles générées, sortie, morts) | [[Monde et créatures]] § Salles de boss |
 | **Boss final** (Rufus, the Demon Core), dimension Ground Zero | [[Monde et créatures]] § Boss final |
+| **Boss optionnel** (Uriel, the First Light), dimension The Empyrean, cinématiques | [[Monde et créatures]] § Boss optionnel |
 | Modèles 3D, style, demandes de textures | [[Modèles Blockbench]] |
 | Comment faire un modèle ou une texture (règles de Paul, conventions) | [[Guide modèles et textures]] |
 | Modifier un bloc ou un objet du stockage (propriétés, modèle, ce qu'il ne faut pas toucher) | [[Guide modèles et textures]] § « Stockage (UM-5) » |
@@ -99,6 +100,7 @@ minerai brut → concasseur → +acide sulfurique = yellowcake ; +fluor = hexafl
 - Boss (2026-12-22) : **Vaelkor** (800 PV, sceau `meltdown_sigil`) garde la fin du système Uranium à la place du poisson-chat ; **Donar** (450 PV, balise `fusion_beacon`) remplace le Lien Thorium-Uranium depuis le 2026-12-23 et reste un bonus. Combat dans `UraniumBosses` ; à équilibrer par l'équipe et à tester en multijoueur
 - Boss du Radium (2026-12-23) : **Orlogar, the Radium Clockmaker** (900 PV, 2 phases, clé `winding_key`) garde la fin du système Radium à la place du cerf cristallin. À tester en multijoueur et en survie
 - Boss du Polonium (2026-12-23) : **Vesper, the Silent Dose** (950 PV, invitation `masked_invitation`), bonus. Combat pas encore vu en jeu en entier
+- Boss optionnel (2026-12-23) : **Uriel, the First Light** (4 phases, 4 prises mortelles, cinématiques) dans la dimension **The Empyrean**, atteinte avec l'auréole de Trinity (`halo_of_trinity`). À équilibrer avec un équipement de survie et à tester en multijoueur
 - Boss final (2026-12-22) : **Rufus, the Demon Core** (1024 PV, 3 phases) dans la dimension **Ground Zero**, atteinte avec l'assemblage critique (`critical_assembly`) + un cœur de plutonium. À équilibrer avec un équipement de survie et à tester en multijoueur
 - Concasseur : 10 000 FE retirés par tick de broyage (probable valeur de test, à confirmer)
 - Valeur exacte de l'évent « fermé » du réacteur : à vérifier

@@ -18,6 +18,12 @@ Retour : [[Mod Uranium]]
 - Le relief est dessiné par le code (`UraniumGroundZero.Terrain`) et 3 fichiers JSON hors MCreator (`ground_zero_terrain`), le ciel par `UraniumGroundZero.Client.sky`. Dans l'élément, les blocs de remplissage et de fluide sont **de l'air exprès** : ne pas les changer.
 - **Un monde déjà visité garde l'ancien relief** : pour voir un changement, prendre un monde neuf.
 
+## Dimension : The Empyrean (2026-12-23)
+- Éléments `Empyrean` (dimension) et `EmpyreanVoid` (biome). Pas de portail : on y va avec l'auréole de Trinity, voir § Boss optionnel.
+- Quatre lieux **empilés** autour de (0, 0) : cathédrale (y 0), nef des nuages (y 110), cadran (y 200), désert (y 285). Chaque ciel cache les autres lieux. Le vide du jugement est au-dessus du plafond du monde (y 560).
+- Les blocs viennent de `assets/uranium/rig/empyrean.vox` (posés par `UraniumEmpyrean.Terrain`) et de 3 fichiers JSON hors MCreator (`empyrean_terrain`). Ciels : `textures/environment/empyrean_1` à `empyrean_5`. Remplissage et fluide sont **de l'air exprès**.
+- **Les arènes se remettent à neuf toutes seules** quand `empyrean.vox` change, même dans un monde déjà visité (`UraniumEmpyrean.check` ; numéro de version dans `uranium_empyrean.txt`, à la racine du monde). On ne peut ni casser ni poser de blocs, sauf en créatif.
+
 ## Biome : Sulfuric Wasteland
 - `worldgen/biome/sulfuricwasteland.json` + arbre `sulfuricwasteland_tree` (configured et placed feature).
 - Élément `Sulfuricwasteland`.
@@ -33,6 +39,7 @@ Les 40 mobs de la dimension ont leur propre note : [[Créatures du Wasteland]]. 
 | Boss **Donar, the Thorium Thunderer** (`Thoriumboss`) | `Thoriumboss` (nom d'élément gardé), `FusionBeacon`, `DonarHammer`, code `UraniumDonar` | Boss bonus du Thorium ; remplace le « Lien Thorium-Uranium » depuis le 2026-12-23. Les anciennes procédures `Thoriumboss*` sont gardées mais ne servent plus ; détail dans § Boss |
 | Boss **Vesper, the Silent Dose** (`Vesper`) | `Vesper`, `MaskedInvitation`, `VesperNeedle`, `AntidoteCharm`, code `UraniumVesper` | Boss bonus du Polonium, entre Orlogar et Rufus (2026-12-23) ; détail dans § Boss |
 | Boss **Orlogar, the Radium Clockmaker** (`Orlogar`) | `Orlogar`, 16 procédures `Orlogar*`, `WindingKey`, `MinuteHand`, `StoppedWatch`, code `UraniumOrlogar` | Boss de fin du système Radium (2026-12-23), à la place du cerf cristallin ; détail dans § Boss |
+| Boss optionnel **Uriel, the First Light** (`Uriel`) | `Uriel`, `Trinitite`, `HaloOfTrinity`, `FiatLux`, `WingsOfUriel`, code `UraniumUriel`, `UraniumEmpyrean`, `UraniumCinema`, `UraniumRig`, `UraniumRigClient` | Dans l'Empyrean, après Rufus (2026-12-24) ; détail dans § Boss optionnel |
 | Boss final **Rufus, the Demon Core** (`DemonCore`) | `DemonCore`, 38 procédures `DemonCore*`, `CriticalAssembly`, `SlotinScrewdriver`, `SleepingCore`, code `UraniumRufus` et `UraniumGroundZero` | Dans Ground Zero, après le Plutonium (2026-12-22) ; détail dans § Boss final |
 
 ### Boss refaits (2026-12-24, demande de Paul)
@@ -203,6 +210,33 @@ Code verrouillé `UraniumCinematics` (`~/mob`). Une scène à l'arrivée dans ch
   - Droits : composition originale. Chœur : échantillons **Sonatina Symphonic Orchestra** (Mattias Westlund), licence *Creative Commons Sampling Plus 1.0* : **à créditer sur la page du mod**, et pas d'usage dans une publicité. Autres instruments : comme les musiques des autres boss.
 - **Testé en jeu** (solo) : réveil, 3 phases, combo, saut, rayon, météores, lance, murs de feu, effondrement, gravité, ombres, nova à l'abri d'un monolithe, croix, téléportation, mort, butin, retour, nouvel essai gratuit, arbre et succès. **Pas vus de près** : coup de pied, garde et contre, briques. **Pas testé** : multijoueur, combat complet avec un équipement de survie.
 
+### Boss optionnel : Uriel, the First Light (2026-12-24, demande de Frivolus)
+Élément `Uriel` : **400 PV par phase** (×1, ×1,1, ×1,1, ×1,4), 6,2 blocs de haut. **Quatre phases, quatre corps, quatre lieux.** Combat dans un code verrouillé : `UraniumUriel` (attaques), `UraniumEmpyrean` (dimension, objets, ciels), `UraniumCinema` (cinématiques), `UraniumRig` et `UraniumRigClient` (squelette, maillage, rendu, barre, musique), `UraniumBosses` (effets communs).
+- **Idée** : « Trinity » est le nom du premier essai nucléaire (16 juillet 1945, 5 h 29 min 45 s). Uriel, l'archange dont le nom veut dire « feu de Dieu », est la première lumière.
+- **Y aller** : clic droit avec l'**auréole de Trinity**, tout le monde à 6 blocs part aussi. Même objet pour revenir, sauf pendant le combat. Pas d'accès en mode paisible.
+- **Mourir** : les objets attendent sous le portail de la cathédrale, sans disparaître. Quand il n'y a plus personne, le combat repart de zéro ; la cinématique d'arrivée est raccourcie si on l'a déjà vue.
+- **Passer une cinématique** : garder la touche accroupi une seconde (tous les joueurs doivent le faire). La prise et la mort d'Uriel ne se passent pas.
+
+| Phase | Lieu | Corps | Attaques (numéro) |
+|---|---|---|---|
+| 1 | cathédrale en ruine | chevalier en émail blanc, plomb et laiton, heaume à fente en croix | litanie 1, vêpres 2, stations 3, angélus 4, plumes 5, rosace 6, volte 7, **prise 8 : la paume** |
+| 2 | nef au-dessus des nuages | heaume brisé, visage d'émail aux yeux clos, cœur d'implosion, six ailes de tôle | sanctus 10, assomption 11, tempête 12, lances 13, croix 14, nimbe 15, **prise 16 : le rapace** |
+| 3 « BE NOT AFRAID » | cadran, ciel irréel | yeux ouverts, trois anneaux de cyclotron à yeux | regard 20, roues 21, silence 22, rayons 23, éclipse 24, **prise 25 : l'anneau** |
+| 4 « TRINITY » | désert devant l'explosion figée | croûte noire bordée de braise, deux épées chauffées à blanc | apocalypse 30, partage 31, soleils 32, compte à rebours 33, **prise 34 : l'étreinte**, éclipse 24 |
+
+- **À savoir** : rosace = rester sur la **part d'or** du vitrail · regard = **ne pas le regarder** · silence = le temps s'arrête, chercher l'ouverture entre les dix épées · partage = sauter au deuxième coup · compte à rebours = lui faire assez de dégâts en dix secondes, sinon 90 de dégâts partout.
+- **Les quatre prises** (mortelles, même en armure) s'annoncent toutes par une **main de lumière blanche et rouge et une cloche**, au moins 2 secondes avant :
+  - **La paume** (1) : il montre sa main, l'arme derrière la hanche, puis se fend de dix blocs. Pas de côté quand la ligne rougit.
+  - **Le rapace** (2) : il s'envole, un cercle suit le joueur, puis il fond dessus. Sortir du cercle quand il rougit.
+  - **L'anneau** (3) : un anneau se referme sur le joueur, où qu'il soit. Il cesse de suivre 0,7 seconde avant la fin : c'est là qu'il faut sortir.
+  - **L'étreinte** (4) : ses six ailes aspirent, puis se referment. Courir loin de lui sans s'arrêter.
+- 40 et 41 étourdi · 50 arrivée · 51, 52, 53 changements de phase · 54 exécution (celle de la phase en cours) · 55 mort.
+- **Tester** : `/give @s uranium:halo_of_trinity`, clic droit, puis `/data merge entity @e[type=uranium:uriel,limit=1] {Dataattack:21}` (numéro ci-dessus ; 51 à 55 lancent les cinématiques). En créatif, le jugement ne tue pas.
+- **Équilibrage** : `HP`, `DMG` et `GRAB_EVERY` (temps entre deux prises, 35 s) en haut de `UraniumUriel` ; PV de base dans l'élément MCreator. Plusieurs joueurs : +50 % de PV par joueur en plus.
+- **Récompenses** : **Fiat Lux** (`fiat_lux`, 17 dégâts ; clic droit : croissant de lumière ; accroupi + clic droit : cinq colonnes, recharge 10 s), **ailes d'Uriel** (`wings_of_uriel` : à la place du plastron, vol libre et protection de netherite), 16 trinitites, 2 cœurs de plutonium, 10 000 XP. Un seul lot, pas un par joueur.
+- **Musique** : grand orgue et chœur latin. Le motif bref, bref, long est son nom : le chœur chante et crie vraiment « U-ri-el », avec de vraies paroles partout (« Noli timere » = n'aie pas peur, « Trinitas », « Fiat lux », « Lux aeterna »). Soprano solo dans les passages calmes, batterie et guitares à partir de la phase 2, coupures nettes où il ne reste que le chœur. Le grand thème (« el · fiat lux · gloria ») revient dans les quatre phases, chaque fois plus haut, avec cuivres et tambours. Phase 1 à 100 bpm, phase 2 en ternaire à 138, phase 3 à 146 (horloge et grappes d'orgue), phase 4 à 172 puis mi majeur. Les morceaux des cinématiques sont calés à l'image près : **si une cinématique change de durée, son morceau doit être refait**. Textes : *Sanctus*, *Lux aeterna*, *Libera me*, *Fiat lux* (domaine public). Paroles : voix du chœur SSO articulées avec `espeak-ng`. Droits : composition originale ; chœur **Sonatina Symphonic Orchestra** (Mattias Westlund, *CC Sampling Plus 1.0*), **à créditer**, pas d'usage publicitaire.
+- Construit, synchronisé (0/0). **Testé en jeu** en solo le 2026-12-24 : arrivée, changements de phase, les 4 prises et leurs exécutions, mort et butin, plusieurs attaques, arènes remises à neuf dans un ancien monde. **Pas testé** : multijoueur, victoire en survie avec un équipement normal, musique à l'oreille (seulement mesurée).
+
 ### Butins (2026-12-08, choix de Frivolus, compilés, non testés en jeu)
 | Mob | Butin | Source |
 |---|---|---|
@@ -210,14 +244,15 @@ Code verrouillé `UraniumCinematics` (`~/mob`). Une scène à l'arrivée dans ch
 | Cerf cristallin | cristal radiférent ×1–2 (50 %) | `loot_table/entities/crystalstag.json` |
 | Vaelkor | épée de Vaelkor ×1 par joueur, uranium enrichi ×8, barre de combustible ×2, XP | `UraniumBosses` (`Vaelkor.finish`) |
 | Orlogar | grande aiguille et montre arrêtée (×1 par joueur), 1100 XP | `UraniumOrlogar` (`finish`) |
-| Rufus | tournevis de Slotin et noyau endormi (×1 par joueur), cœur de plutonium ×4, uranium enrichi ×24, 3000 XP | `UraniumRufus` (`death`) |
 | Donar | marteau de Donar (×1 par joueur), uranium enrichi ×4, 450 XP | `UraniumDonar` |
 | Vesper | aiguille et charme antidote (×1 par joueur), lingot de polonium ×6, 1200 XP | `UraniumVesper` |
+| Uriel | Fiat Lux, ailes d'Uriel, trinitite ×16, cœur de plutonium ×2, 10 000 XP | `UraniumUriel` (`rewards`) |
+| Rufus | tournevis de Slotin et noyau endormi (×1 par joueur), trinitite ×8 par joueur (depuis le 2026-12-23), cœur de plutonium ×4, uranium enrichi ×24, 3000 XP | `UraniumRufus` (`death`) |
 
 - Les tables sont des fichiers JSON ajoutés à la main dans `src/main/resources/data/radiocraft/loot_table/entities/` (le champ « drop » de MCreator ne gère qu'un objet sans chance) ; le champ `mobDrop` des mobs reste vide.
 - Boss : la mort scénarisée (`Thoriumbossmort`) supprime tous les objets au sol dans 40 blocs pendant quelques ticks, donc le butin tombe **3 s (60 ticks) après la mort**, à l'endroit du boss, via `GameBus.bossLoot` dans `UraniumTechTree.java` (`RadiocraftMod.queueServerWork`) ; pas de table de butin pour le boss, sinon il serait effacé ou donné deux fois.
 
-Les six sont dans l'almanach de l'[[Arbre technologique]] (touche M depuis l'écran de l'arbre) ; le boss y apparaît aussi comme nœud bonus du système Thorium.
+Tous sont dans l'almanach de l'[[Arbre technologique]] (touche M depuis l'écran de l'arbre) ; le boss y apparaît aussi comme nœud bonus du système Thorium.
 
 ## Minerais et blocs naturels
 - Radium : objet `Rawradiumore` (« Raw radium ore », texture provisoire). L'ancien bloc `Penchblendeore` n'existe plus dans `elements/` ; aucun bloc de minerai de radium ni loot table associé pour l'instant (la pitchblende reste l'objet `Penchblende`, broyé par le concasseur)
