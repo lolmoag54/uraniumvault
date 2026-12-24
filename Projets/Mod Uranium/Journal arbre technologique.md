@@ -33,7 +33,7 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 |---|---|
 | Fichiers | `UraniumTechTree.java` (~350 Ko, modifié le 2026-12-22), `UraniumPonderPip.java` |
 | Systèmes | Metals → Thorium → Uranium → Plastics → Radium → Polonium → Plutonium (chaîne stricte) |
-| Nœuds | 167 (obligatoires + bonus), compteur en haut de l'arbre |
+| Nœuds | 184 (obligatoires + bonus), compteur en haut de l'arbre |
 | Touches | **K** arbre, **F** recherche, **N** prochaine étape, **O** vue d'ensemble, **C** recette, **P** guide, **M** almanach, **Retour arrière** nœud précédent |
 | Verrouillage | crafts (table + grille 2×2) et clic droit machines tant que le nœud n'est pas découvert |
 | Chasses | `gate_uranium` = Vaelkor depuis le 2026-12-22 (avant : poisson-chat muté), `gate_radium` = cerf cristallin (attributions proposées par Claude, à confirmer) |
@@ -119,6 +119,10 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 - Boss : à tester en multijoueur (nœud crédité à tous les joueurs dans 48 blocs).
 
 ## Historique (plus récent en haut)
+
+### 2026-12-23 : boss optionnel Uriel
+- 5 nœuds bonus Plutonium : `trinitite` (23,10, parent `rufus`), `halo_of_trinity` (24,10), `uriel` (25,10, à tuer), `fiat_lux` (26,9) et `wings_of_uriel` (26,11). Almanach à 6 mobs. `RECIPE_FILES` : + `halo_of_trinity_recipe`, − 16 recettes d'établi supprimées par l'équipe.
+- Construit, synchronisé (0/0). **Testé en jeu** en solo le 2026-12-24 : arrivée, changements de phase, les 4 prises et leurs exécutions, mort et butin, plusieurs attaques, arènes remises à neuf dans un ancien monde. **Pas testé** : multijoueur, victoire en survie avec un équipement normal, musique à l'oreille (seulement mesurée).
 
 ### 2026-12-22 (après-midi) : boss final Rufus
 - 4 nœuds bonus Plutonium : `critical_assembly` (19,10, parent `core`), `rufus` (20,10, à tuer), `slotin_screwdriver` (21,9) et `sleeping_core` (21,11). Almanach à 5 mobs. `RECIPE_FILES` + `critical_assembly_recipe`.

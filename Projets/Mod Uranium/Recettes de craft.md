@@ -97,6 +97,7 @@ Source : `data/radiocraft/recipe/*.json` (37 fichiers) et éléments de type rec
 | Résultat | Grille | Élément |
 |---|---|---|
 | Sceau de fusion (Vaelkor) | acier / barre usagée / acier — appauvri / enrichi / appauvri — acier / barre usagée / acier | `MeltdownSigilRecipe` |
+| Auréole de Trinity (Uriel) | trinitite / or / trinitite — or / cœur de plutonium / or — trinitite / or / trinitite | `HaloOfTrinityRecipe` |
 | Assemblage critique (Rufus) | acier / bloc de plomb / acier — appauvri / cœur de plutonium / appauvri — acier / bloc de plomb / acier | `CriticalAssemblyRecipe` |
 | Balise de fusion (boss Thorium) | lingot de thorium / bloc de redstone / lingot — diamant / bloc de thorium / diamant — lingot / pierre lumineuse / lingot | `FusionBeaconRecipe` |
 
@@ -108,6 +109,8 @@ Source : `data/radiocraft/recipe/*.json` (37 fichiers) et éléments de type rec
 | Concentré radiférent liquéfié | fiole d'eau | concentré radiférent |
 
 ## Façonneuse et composants (2026-12-22)
+> **Recettes d'établi supprimées par l'équipe** (constaté le 2026-12-23) : concasseur, centrifugeuse, réacteur, séparateur, unité de traitement, cristalliseur, unité d'encapsulation, analyseur XRF, canal d'irradiation, dissolveur de cibles, cellule de dépôt, four de sublimation, extracteur à eau chaude, colonne de distillation, vapocraqueur, réacteur de polymérisation. Ces 16 machines se fabriquent **seulement à la Façonneuse** ; leurs lignes dans les autres tableaux de cette note ne sont plus valables.
+
 | Objet | Où | Recette |
 |---|---|---|
 | Façonneuse (`ShaperRecipe`) | établi | plaque d'acier, engrenage, plaque / moteur, établi, moteur / plaque, boîtier, plaque |
