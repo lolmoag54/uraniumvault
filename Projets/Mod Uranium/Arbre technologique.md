@@ -42,7 +42,7 @@ Voir aussi : [[Chaîne uranium]] · [[Machines]] · [[Monde et créatures]]
 | 4 | Plastics (2026-12-14) | ambre `0xFFE8B04A` | `plasticsheet` | 28 | 17 + 2 bonus | sable bitumineux, extracteur, distillation, vapocraqueur, polymérisation, feuille, combinaison, Geiger ; asphalte et bloc de plastique en bonus |
 | 5 | Radium | vert menthe `0xFF47E5A6` | `radiferouscrystal` | 39 | 22 | pitchblende, séparateur, CIPU, cristalliseur, capsules, XRF, portail |
 | 6 | Polonium (2026-12-13) | violet `0xFFB58CFF` | `poloniumingot` | 54 | 17 + 5 bonus | bismuthinite, cible, canal d'irradiation, acide nitrique, dissolveur, cellule de dépôt, four de sublimation, lingot, bloc, armure ; outils en bonus |
-| 7 | Plutonium | orange-rouge `0xFFFF6A4D` | `plutoniumdioxide` | 55 | 11 + 4 bonus | bassin, retraitement, calcination, MOX ; assemblage critique, Rufus et ses récompenses en bonus |
+| 7 | Plutonium | orange-rouge `0xFFFF6A4D` | `plutoniumdioxide` | 55 | 19 + 5 bonus | bassin, retraitement, purificateur, calcination, MOX, fonderie, lingot ; assemblage critique, Rufus et ses récompenses en bonus |
 
 Les colonnes des nœuds sont **locales à chaque système** ; `off()` ajoute le décalage (0 / 5 / 15 / 28 / 39 / 54 / 55 depuis le 2026-12-14 ; 0 / 5 / 15 / 27 / 42 / 43 le 2026-12-13 ; 0 / 5 / 15 / 27 / 30 avant le Polonium) pour aligner les systèmes de gauche à droite. Les rangées sont globales (0 à 18).
 
@@ -68,7 +68,7 @@ Les colonnes des nœuds sont **locales à chaque système** ; `off()` ajoute le 
 | Metals → Uranium | aucun (Thorium sans nœud obligatoire) | `hammer` termine Metals | terminer les 8 nœuds Metals |
 | Thorium (bonus) | `thorium_boss` | `fusion_beacon` (bonus) | tuer le boss `thoriumboss` (optionnel, ne débloque rien) |
 | Uranium → Plastics | `gate_uranium` | `meltdown_sigil` (bonus, parent `spent`) | tuer **Vaelkor** (`vaelkor`) ; poisson-chat muté avant le 2026-12-22. Id du nœud inchangé : les joueurs qui l'avaient le gardent |
-| Radium → Plutonium | `gate_radium` | `pitch_ore` | tuer le cerf cristallin (`crystalstag`) |
+| Radium → Polonium | `gate_radium` | `winding_key` (bonus, parent `pitch_ore`) | tuer **Orlogar** (`orlogar`) ; cerf cristallin avant le 2026-12-23. Id du nœud inchangé : les joueurs qui l'avaient le gardent |
 | Plutonium → fin | — | — | terminer les 12 nœuds |
 
 - Les nœuds-gates ont une icône d'œuf de spawn, comptent dans la progression du système et sont les **nœuds finaux** d'Uranium et de Radium : il faut tuer le mob pour ouvrir le système suivant. Le nœud `thorium_boss` est une exception : bonus, il ne compte pas.
@@ -155,7 +155,8 @@ Colonnes locales 0–9 (décalage 5). Aucune machine thorium n'utilise d'énergi
 | `th_ingot` | `thoriumingot` | 8, 4 | `th_furnace` |
 | `th_block`, `ta_helmet`, `ta_chestplate`, `ta_leggings`, `ta_boots` | bloc et armure | 9, 3 / 9, 5–8 | `th_ingot` |
 | `fusion_beacon` (bonus) | `fusion_beacon` | 8, 2 | `th_ingot` |
-| `thorium_boss` (bonus) | `thoriumboss_spawn_egg` | 8, 1 | `fusion_beacon` |
+| `thorium_boss` (bonus, Donar depuis le 2026-12-23) | `thoriumboss_spawn_egg` | 8, 1 | `fusion_beacon` |
+| `donar_hammer` (bonus) | `donar_hammer` | 7, 1 | `thorium_boss` |
 - Helper `bonus(...)` : nœud bonus sans combat (se débloque par l'inventaire, ne compte pas pour finir le système). Étiquette « BONUS » (« BOSS » seulement pour les nœuds de chasse).
 - Tous les nœuds obligatoires de Thorium doivent être découverts pour ouvrir Uranium (`systemDone`).
 - Le boss reste bonus. Depuis le 2026-12-22, `GameBus.onKill` crédite **tous les joueurs dans 48 blocs** quand un boss (`thoriumboss`, `vaelkor`) meurt.
@@ -186,18 +187,20 @@ Colonnes locales 0–9 (décalage 5). Aucune machine thorium n'utilise d'énergi
 6. `conc` + `closed` → `crystallizer` → `crystal_base` ; `crystallizer` + `liquified_conc` + `crystal_base` → `radiferous_crystal`.
 7. `radiferous_crystal` → `encapsulating` → `empty_capsule` ; `encapsulating` + `empty_capsule` → `rdiderous_capsule`.
 8. `rdiderous_capsule` → `xrf` → `valid_capsule` (60 %) ou `invalid_capsule` (40 %).
-9. `valid_capsule` → `pitch_ore` (Raw radium ore) → `gate_radium` (icône `crystalstag_spawn_egg`, tuer le cerf cristallin) → ouvre Plutonium.
+9. `valid_capsule` → `pitch_ore` (Raw radium ore) → `winding_key` (bonus, 13, 4) → `gate_radium` (icône `orlogar_spawn_egg`, tuer Orlogar) → ouvre Polonium. Bonus après lui : `minute_hand` (14, 0) et `stopped_watch` (14, 4).
 
 - `portal` est une branche indépendante (parent `gate_uranium`) : allumeur du portail vers la Radioactive Wasteland (voir [[Monde et créatures]]).
 - `pitch_ore` pointe sur `rawradiumore` (l'ancien `penchblendeore` n'existe plus) ; choix par défaut à confirmer.
-- L'icône de `gate_radium` et celle de l'almanach utilisent `crystalstag_spawn_egg` ; l'ancien id `crystalstagspawnegg` a été supprimé le 2026-12-03.
+- L'almanach utilise `crystalstag_spawn_egg` (et `gate_radium` jusqu'au 2026-12-23) ; l'ancien id `crystalstagspawnegg` a été supprimé le 2026-12-03.
 
 ### Polonium — 17 nœuds + 5 bonus (2026-12-13, ticket UM-7)
-- Ouvert par `gate_radium` (chasse au cerf cristallin, texte « unlock the polonium tier »). Colonnes locales 0–12, rangées 3–7.
+- Ouvert par `gate_radium` (Orlogar depuis le 2026-12-23, avant : chasse au cerf cristallin, texte « unlock the polonium tier »). Colonnes locales 0–12, rangées 3–7.
 - `po_ore` (bismuth brut) → `po_bismuth` → `po_target` (+ `steel`) → `po_channel` (+ `reactor`) → `po_irradiated` ; `nitric` (déplacé du Plutonium, parent `gate_radium`) ; `po_irradiated` + `nitric` → `po_dissolver` → `po_nitrate` → `po_cell` → `po_plated` → `po_furnace` → `po_ingot` → `po_block`, `pa_helmet/chestplate/leggings/boots` ; outils `pt_*` en bonus.
+- Boss (2026-12-23), 4 nœuds bonus : `po_ingot` → `masked_invitation` (9, 6) → `vesper` (9, 8, à tuer) → `vesper_needle` (8, 10) et `antidote_charm` (10, 10). Pour rendre Vesper obligatoire : `bonusKill` → `kill`, et `bonus` → `add` pour l'invitation.
 - Ponder : `po_channel`, `po_dissolver`, `po_cell`, `po_furnace` (scènes `poChannelScene`…, GUI via `thStd` / `poStd`). Recettes de machines par `process(...)`, minage et four par `addManual`.
 
-### Plutonium — 11 nœuds
+### Plutonium — 19 nœuds + 5 bonus (depuis le 2026-12-23)
+> Ajout du 2026-12-23 : `nitrate` → `pu_purifier` → `pu_purified` → `calcination` ; `uo2` (parents `po_ingot` + `depleted`) + `dioxide` → `mox_fab` → `mox_pellet` → `mox` ; `dioxide` → `pu_component` → `pu_foundry` → `pu_ingot` → `pu_block` (bonus). Le reste ci-dessous est inchangé.
 - **Racines** (parents `spent` + `po_ingot` depuis le 2026-12-13, avant `gate_radium`) : `cooling_pool`, `tbp`, `oxalic` ; `nitric` est maintenant dans Polonium.
 - `cooling_pool` → `cooled`.
 - `cooled` + `nitric` + `tbp` → `reprocessing` → `nitrate` + `waste`.
@@ -215,6 +218,8 @@ La puissance des armures et des outils suit l'ordre de l'arbre (Thorium < Uraniu
 | Uranium isolé (3) | 3/8/6/3 = 20 | 35 | 2,5 | 0 | — |
 | Polonium (6) | 4/9/7/4 = 24 | 45 | 4,0 | 0,1 | 24 / 6000 / 40 / 24-18-30-19,5-3 |
 | Hazmat | 1/3/2/1 = 7 | 15 | 0 | 0 | — (utilitaire radiation) |
+
+**Dégâts réduits le 2026-12-24** : épée/pioche/hache/pelle/houe uranium 9/7/11/7/1, polonium 11/8/13/8/1 ; Vaelkor 12 ; Slotin 15. Les dégâts du tableau ci-dessus et des lignes suivantes sont les anciens ; le reste (efficacité, durabilité, armures) n'a pas changé. Valeurs à jour : [[Systèmes techniques]].
 
 Vaelkor's Greatsword (arme unique, entre Uranium et Polonium dans l'arbre) : 20 dégâts, vitesse 1,3, eff. 20, durabilité 5000, enchant 35, tier NETHERITE ; vague de corium inchangée. Slotin's Screwdriver (boss final Rufus, sommet) : 40 dégâts, vitesse 1,5, eff. 36, durabilité 8192, enchant 84, tier NETHERITE ; rayon Cherenkov et blink inchangés. Détail des changements : [[Journal arbre technologique]].
 
@@ -306,6 +311,9 @@ Classe `PonderScreen` dans `UraniumTechTree.java` (avant `Draw`). Bouton **How i
 - **Commande** : `/uranium unlockall <joueurs>` (tout découvert : toutes les machines s'ouvrent, tous les crafts marchent), `/uranium resetall <joueurs>` (remise à zéro). Opérateurs seulement (`Commands.LEVEL_GAMEMASTERS`), dans `TechTreeCommon.GameBus.onCommands`.
 
 ## Historique
+- **2026-12-24** : les 40 mobs du Wasteland ajoutés à l'almanach (voir [[Créatures du Wasteland]]).
+- **2026-12-23 (boss)** : Donar remplace le Lien Thorium-Uranium (nœud `thorium_boss` inchangé, + `donar_hammer`) ; Vesper ajoutée en bonus du Polonium (4 nœuds).
+- **2026-12-23** : Orlogar remplace le cerf cristallin en fin de Radium ; 3 nœuds bonus (clé, grande aiguille, montre), almanach à 6 mobs, recette `winding_key_recipe` ajoutée à `RECIPE_FILES`. Le cerf reste dans l'almanach.
 - **2026-12-22 (après-midi)** : boss final Rufus (4 nœuds bonus Plutonium, almanach à 5 mobs). Table de craft en plomb retirée (nœud, recette du réacteur, recette de la Façonneuse) puisque l'équipe a supprimé le bloc. Touche d'ouverture prise dans `UraniumModKeyMappings.TECHTREEKEY`.
 - **2026-12-22** : Vaelkor remplace le poisson-chat en fin d'Uranium, nœuds sceau, épée et balise, almanach à 4 mobs. **Fusion** : l'envoi de la Façonneuse par l'équipe avait été fait à partir d'une ancienne version et avait effacé les guides « How it works » du stockage ; ils sont remis, avec les recettes de la Façonneuse.
 - **2026-12-17 (soir)** : guides **How it works** pour le stockage et l'autocraft (contrôleur/câble/lecteur/cellules, terminal + table de craft, bus, atelier de cellules, sans fil, motifs/encodeur, assembleur). Détail : [[Journal arbre technologique]], [[Ponder - animations]].

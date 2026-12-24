@@ -42,6 +42,7 @@ Mod Minecraft développé avec MCreator, centré sur l'uranium, le plutonium et 
 - [[Énergie]] : Forge Energy, câbles, panneau solaire, éolienne, batterie
 - [[Fluides et tuyaux]] : réseau de tuyaux de refroidissement
 - [[Monde et créatures]] : dimension, biome, mobs, minerais
+- [[Armes à feu]] : les 13 armes, les munitions, comment en ajouter une
 - [[Modèles Blockbench]] : modèles demandés, style visuel, câbles et tuyaux
 - [[Inventaire des éléments]] : liste complète des éléments MCreator
 - [[Systèmes techniques]] : points en cours (fluides virtuels/réels, GUI, etc.)

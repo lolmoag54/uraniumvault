@@ -91,6 +91,46 @@ Chaque modèle JSON a un fichier compagnon `.json.textures` (liste des textures)
 
 **Exports Java toujours périmés** (version 634 cubes de 2026-12-03) : à régénérer après accord de Paul, MCreator étant ouvert.
 
+## Refonte des machines et du réseau (2026-12-23)
+
+Demande de Paul. **Importé, compilé, vu en jeu.** Remplace les descriptions plus anciennes de cette note pour les blocs ci-dessous. Faits par script, même style que les machines plutonium.
+
+**Machines (30)** : `irradiation_channel`, `polonium_dissolver`, `deposition_cell`, `sublimation_furnace`, `hot_water_extractor`, `distillation_column`, `steam_cracker`, `polymerization_reactor`, `crafting_assembler`, `pattern_encoder`, `crusher`, `centrifugeuse`, `separateur`, `panneau_solaire`, `pompe_a_eau`, `battery`, `coolingpool`, `analyseur_xrf`, `calcinationfurnace`, `reprocessingplant`, `cristalliseur`, `reacteur_cuve` (CIPU), `uraniumreactor`, `pastilleuse` (encapsuleuse), `thorium_grinder`, `leaching_vat`, `precipitation_dryer`, `metallurgical_furnace`, `faconneuse`, `teleporteur`.
+
+**Réseau UM-5** : `storage_controller` (mappings `default` éteint / `on` allumé), `storage_drive` (10 baies), `terminal`, `cell_workbench`, `io_port`, `antenne`, `import_bus` / `export_bus` / `storage_bus`, `storage_cable` + 13 formes.
+
+- Une texture par modèle, au **même nom que le modèle** (clé `0`), clé `1` = texture animée. Exceptions : `battery_0` à `battery_5`, `centrifugeuse_off`, `teleporteur_off`, `storage_controller_on`. Les 14 câbles et les 3 bus partagent `storage_cable.png`.
+- Nouvelles textures animées : `bitumen_froth`, `uranium_core_glow`, `cherenkov_pool`, `uranium_solution`, `server_core` (+ `server_core_off` fixe).
+- Voyants, liquides et feux ont une émission lumineuse (`light_emission` dans le JSON), sauf batterie, centrifugeuse, téléporteur et contrôleur (un seul modèle pour plusieurs états). Un nouvel export depuis Blockbench peut perdre ce champ.
+- Résolution : 16 px/unité sur les faces à texte ou détails, 8 px/unité sur les faces nues, textures de 512 à 1024.
+- Contrôles par script : 0 paire de faces coplanaires, UV 0–16. Pièces inclinées non couvertes par le contrôle. Pas ouverts dans Blockbench.
+- Plus utilisées : `nuclear_machines_worn`, `reacteur_inox_use`, `cristalliseur_use`, `pompe_usee`, `separateur_usee`, `thorium_machines`, `polonium_machines`, `plastic_machines`, `bus_casing` (fichiers laissés en place).
+- Sources : `Documents/blockbensh/sources_modeles_2026-12-23.zip` (`.bbmodel` + planches). Anciens modèles : `_backup_modeles_blocs_2026-12-23/`.
+
+## Câbles électriques et tuyaux refaits (2026-12-23)
+
+Demande de Paul. **Importés, compilés, vus en jeu.** Remplacent les anciennes versions.
+
+- **Câbles** (`electrical_cable` + 16 formes) : 4 conducteurs à gaine noire et bande orange, tenus par des cadres de barres en métal ; **gaine continue d'un bloc à l'autre, sans cuivre nu aux jonctions** (correction demandée par Paul le 2026-12-23), bornes en cuivre seulement sur le boîtier d'un bout libre ; boîtier à arêtes d'acier et panneau « danger électrique » aux coudes et croisements ; collier jaune au milieu des câbles droits.
+- **Tuyaux** (`pipe` + 16 formes) : tuyau rond en cuivre patiné, brides en acier boulonnées à chaque bout, raccord à plaques boulonnées aux coudes et croisements ; manchon bleu à regards d'eau au milieu des tuyaux droits.
+- Une seule texture par famille : `electrical_cable_worn.png` (896×896) et `pipe_worn.png` (640×640). Clés inchangées : `1` ou `2` selon le modèle pour les câbles, `pipe_worn` pour les tuyaux. `electrical_cable_n` (utilisé par aucun élément) n'a pas été touché.
+- Contrôles par script : 0 paire de faces coplanaires, UV 0–16.
+- Sources : `Documents/blockbensh/sources_cables_tuyaux_2026-12-23.zip`.
+
+## Machines plutonium (2026-12-23)
+
+Demande de Paul : refaire de zéro les modèles des 3 machines plutonium (avant : copies des machines polonium), chacune unique, selon [[Guide modèles et textures]]. **Importées dans le workspace, compilées et vues en jeu.**
+
+| Modèle | Équivalent réel | Cubes | Faces | Groupes |
+|---|---|---:|---:|---|
+| `plutonium_purifier` | colonnes d'échange d'ions : 3 colonnes de liquide animé dans un châssis ouvert, vannes, tuyauterie cuivre, cuve de nitrate, filtre HEPA, pupitre | 197 | 853 | socle, chassis, colonnes, vannes, tuyauterie, cuve, filtration, pupitre |
+| `mox_fabricator` | boîte à gants : vitre inclinée à 22,5°, 2 gants, presse à pastilles, plateau de pastilles, trémies PuO2 / UO2, tiroir de sortie | 151 | 708 | socle, sortie, plan, boite, gants, presse, plateaux, toit, tremies, filtre, arriere, voyant |
+| `plutonium_foundry` | four à induction à creuset : bobines cuivre, tourillons, vérins, coulée animée dans la lingotière, hotte, armoire électrique, pile de lingots | 120 | 572 | socle, supports, creuset, coulee, lingotiere, lingots, verins, armoire, hotte, pupitre |
+
+- Face avant = nord, une texture par machine **1024×1024** (16 px/unité, chaque face découpée à sa taille), plus `plutonium_liquid` (purificateur) et `plutonium_furnace_glow` (fonderie) animées, clé `1`. Rendu CUTOUT (vitres = pixels vides + reflets).
+- Contrôles par script : 0 paire de faces coplanaires, UV 0–16, faces cachées supprimées (la partie inclinée de la boîte à gants n'est pas couverte par le contrôle, vérifiée à l'œil). Ouverts dans Blockbench 5.2.4.
+- Sources : `Documents/blockbensh/plutonium_machines/<modèle>/` (`.bbmodel`, `.json`, `.json.textures`, `.png`, 3 aperçus). Anciens modèles : `_backup_modeles_plutonium_2026-12-23/` dans le workspace. `plutonium_machines.png` n'est plus utilisée.
+
 ## Machines thorium v3 (2026-12-14)
 
 Quatre remplacements complets des modèles v2, livrés dans
@@ -187,3 +227,6 @@ encore importée dans le workspace**. **Inscriptions en anglais depuis le
   `Faconneuse` (texture principale et de particule = `faconneuse`), mapping `0`
   → `faconneuse`, face avant au nord.
 
+## Boss et armes faits par script (2026-12-24)
+- **Boss lisses** (Vaelkor, Donar, Orlogar, Vesper, Rufus) et **10 armes à feu** : modélisés par script, pas dans Blockbench. Il n'y a pas de `.bbmodel` : pour les changer, demander à Claude.
+- Sources : `outils/boss_sources.zip`, `outils/armes_sources.zip` et `outils/musiques_sources.zip` dans le dossier du projet MCreator.

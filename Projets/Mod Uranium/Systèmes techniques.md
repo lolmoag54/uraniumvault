@@ -38,21 +38,19 @@ Consignes de lolmoag : minerai dans l'**Overworld**, **machines dédiées** pour
 - Testé en jeu le 2026-12-09 : les 4 machines produisent (vérifié avec `/data get block`), interfaces et modèles OK.
 
 ## Équipement — échelle de puissance (2026-12-23)
-La puissance des armures et des outils suit l'ordre de l'arbre technologique (Thorium < Uranium < Vaelkor < Polonium < Slotin ; Hazmat utilitaire) ; depuis le 2026-12-23, tous les outils sont au minimum à 2× la netherite (dégâts, efficacité, durabilité, enchantement) :
+La puissance des armures et des outils suit l'ordre de l'arbre technologique (Thorium < Uranium < Vaelkor < Polonium < Slotin ; Hazmat utilitaire) ; depuis le 2026-12-24, **les dégâts des armes sont réduits** (demande de Paul : « c'est trop op pour le mod »). La règle « 2× la netherite » du 2026-12-23 ne vaut plus que pour l'efficacité, la durabilité et l'enchantement :
 - **Thorium** (palier 2) : armure 2/7/6/2 = 17 défense, durabilité 25, robustesse 1,0, sans effet radioactif (inchangée).
-- **Uranium** (palier 3) : armure 3/8/6/3 = 20 défense, durabilité 35, robustesse 2,5 ; armure isolée identique avec protection radiation ; outils : efficacité 18, durabilité 4200, enchantement 30, dégâts épée/pioche/hache/pelle/houe 16/12/20/13/2, vitesses vanilla, tier NETHERITE (minimum 2× netherite : dégâts 8/6/10/6,5/1, eff. 9, dur. 2031, ench. 15).
-- **Vaelkor** (arme unique, nœud bonus `gate_uranium`, entre Uranium et Polonium dans l'arbre) : 20 dégâts, vitesse 1,3, efficacité 20, durabilité 5000, enchantement 35, tier NETHERITE ; vague de corium inchangée.
-- **Polonium** (palier 6, onglet Polonium) : armure 4/9/7/4 = 24 défense, durabilité 45, robustesse 4,0, KB 0,1 ; outils : efficacité 24, durabilité 6000, enchantement 40, dégâts 24/18/30/19,5/3, vitesses vanilla, tier NETHERITE.
-- **Slotin** (outil de boss final, après Rufus) : 40 dégâts, vitesse 1,5, efficacité 36, durabilité 8192, enchantement 84, tier NETHERITE ; rayon Cherenkov et blink inchangés.
+- **Uranium** (palier 3) : armure 3/8/6/3 = 20 défense, durabilité 35, robustesse 2,5 ; armure isolée identique avec protection radiation ; outils : efficacité 18, durabilité 4200, enchantement 30, dégâts épée/pioche/hache/pelle/houe 9/7/11/7/1 (avant : 16/12/20/13/2), vitesses vanilla, tier NETHERITE (netherite : dégâts 8/6/10/6,5/1, eff. 9, dur. 2031, ench. 15).
+- **Vaelkor** (arme unique, nœud bonus `gate_uranium`, entre Uranium et Polonium dans l'arbre) : 12 dégâts (avant : 20), vitesse 1,3, efficacité 20, durabilité 5000, enchantement 35, tier NETHERITE ; vague de corium 10 dégâts (avant : 18).
+- **Polonium** (palier 6, onglet Polonium) : armure 4/9/7/4 = 24 défense, durabilité 45, robustesse 4,0, KB 0,1 ; outils : efficacité 24, durabilité 6000, enchantement 40, dégâts 11/8/13/8/1 (avant : 24/18/30/19,5/3), vitesses vanilla, tier NETHERITE.
+- **Slotin** (outil de boss final, après Rufus) : 15 dégâts (avant : 40), vitesse 1,5, efficacité 36, durabilité 8192, enchantement 84, tier NETHERITE ; rayon Tcherenkov 13 dégâts (avant : 26), téléportation inchangée.
+- **Autres armes de boss** : marteau de Donar 11 (avant 14), foudre 9 (14) ; grande aiguille 12 (22), arrêt du temps 8 (14) ; aiguille de Vesper 9 (20), coup dans l'ombre ×2 (×2,5) ; Fiat Lux 17 (46), croissant 9 (15), jugement 12 (22).
+- **Armes à feu** : Glock 4 (7), AK-47 3 (9), fusil à pompe 8×2 (8×4) ; les nouvelles dans [[Armes à feu]].
 - **Hazmat** : 1/3/2/1 = 7 défense, utilitaire radiation (inchangée).
 Le marteau en acier (outil de fabrication pour les pastilles, pas une arme/outil de minage) reste inchangé.
 
 ## Stockage en réseau (ticket Root UM-5) — fait le 2026-12-09
-<<<<<<< HEAD
-Inspiré d'Applied Energistics 2, **sans** autocraft, spatial, météorites ni recettes d'AE2. Depuis le 2026-12-10 : blocs, câble (14 formes) et objets = **éléments MCreator** (dossier `computing/stockage`, onglet `Uraniumstorage`), logique = élément **Code personnalisé `UraniumStorage`** (verrouillé) branché par événements (clic droit, mise à jour des voisins, tick du niveau) ; données en plus de l'inventaire (priorité, filtres, mode) dans un *attachment* `radiocraft:storage_part`. Ce qu'on peut modifier dans MCreator et ce qu'il ne faut pas toucher : [[Guide modèles et textures]] § « Stockage (UM-5) ».
-=======
 Inspiré d'Applied Energistics 2 (autocraft ajouté le 2026-12-17), **sans** spatial, météorites ni recettes d'AE2. Depuis le 2026-12-10 : blocs, câble (14 formes) et objets = **éléments MCreator** (dossier `computing/stockage`, onglet `Uraniumstorage`), logique = élément **Code personnalisé `UraniumStorage`** (verrouillé) branché par événements (clic droit, mise à jour des voisins, tick du niveau) ; données en plus de l'inventaire (priorité, filtres, mode) dans un *attachment* `uranium:storage_part`. Ce qu'on peut modifier dans MCreator et ce qu'il ne faut pas toucher : [[Guide modèles et textures]] § « Stockage (UM-5) ».
->>>>>>> 8598819ab248eabec3b9466bfcfee544fbcabebb
 - **Réseau** : tous les blocs de stockage qui se touchent (câble de stockage, lecteur, terminal, bus, établi, IO port, point d'accès). Le graphe est mis en cache et recalculé seulement quand un de ces blocs est posé/cassé ou qu'un chunk change. Un bus ne se branche que par son dos.
 - **Contrôleur** : obligatoire, reçoit des FE par les câbles en cuivre du mod (tampon 200 000 FE). Coût : 2 FE/t + 2 par lecteur + 1 par bus, terminal, établi, IO port, point d'accès. Sans énergie : réseau hors ligne (texture éteinte, terminal « Offline »). Un seul contrôleur compte (le premier).
 - **Cellules** (dans le lecteur, 10 par lecteur) : objets 1k/4k/16k/64k octets, **63 types** max ; fluides 1k/4k/16k, **5 types** max (8 000 mB par octet). Chaque type coûte octets/128 ; 8 objets par octet. Les objets avec contenu (shulker plein, bundle plein, cellule pleine) sont refusés (protection NBT).
@@ -67,16 +65,12 @@ Inspiré d'Applied Energistics 2 (autocraft ajouté le 2026-12-17), **sans** spa
 - **Outil réseau** : clic droit = diagnostic (état, blocs, FE/t, énergie, octets, types).
 - Arbre : nœuds bonus du système Radium (sous la RAM) ; les blocs de stockage sont **verrouillés** tant que leur nœud n'est pas débloqué (normal, `/uranium unlockall` pour tester).
 - **Énergie** : le panneau solaire ne se branche que **par-dessous** (drapeau `cablesFCopperDown` seulement) : poser un câble FE sous lui, puis le câble jusqu'au contrôleur.
-<<<<<<< HEAD
-- Recettes : voir les fichiers `data/radiocraft/recipe/storage_*.json` (processeur, RAM, DRAM, carte mère, unité centrale, acier, plomb, thorium). À ajuster librement.
-=======
 - **Autocraft (2026-12-17)** : recettes d'**établi** seulement (pas de four ni de machines du mod).
   - **Motif vierge** (×2 : redstone aux coins, feuilles de plastique, quartz au centre) → **encodeur de motifs** : grille fantôme 3×3 (clic avec un objet = fantôme, clic vide = efface), aperçu du résultat, **Encode** écrit la recette sur un motif vierge (case du haut) dans la case du bas, **Clear** vide la grille, **Load** recopie la grille d'un motif encodé posé en haut (pour le modifier). Infobulle du motif : résultat et ingrédients.
   - **Assembleur** (bloc du réseau, 9 motifs) : les objets de ses motifs deviennent « craftables » dans le terminal (coin orange). **Ctrl+clic** ou **clic molette** = lancer ; clic simple suffit si le réseau n'en a aucun (affiché « Craft »). Quantité dans le champ **Craft** du terminal (1–4096). Sous-crafts automatiques (un motif planches sert aux bâtons…), profondeur 16, 4096 étapes max, 8 tâches à la fois ; s'il manque quelque chose, le terminal (ou la barre d'action) dit quoi et combien.
   - Vitesse : 1 étape par assembleur toutes les 10 ticks (8 max). Énergie : 20 FE par étape + 2 FE/t par assembleur. Les ingrédients sont pris dans le réseau au moment de l'étape ; résultat et restes (seaux vides…) rangés dans le réseau, ou posés sur le contrôleur s'il est plein. La tâche s'arrête avec un message si un ingrédient a disparu ou si on retire tous les assembleurs.
   - Test sans GUI : `/uranium autocraft <x y z d'un bloc du réseau> <quantité>` avec l'objet voulu en main (opérateurs).
 - Recettes : voir les fichiers `data/uranium/recipe/storage_*.json` (processeur, RAM, DRAM, carte mère, unité centrale, acier, plomb, thorium). À ajuster librement.
->>>>>>> 8598819ab248eabec3b9466bfcfee544fbcabebb
 
 ## Polonium (ticket Root UM-7) — fait le 2026-12-13
 Consigne de lolmoag : entre le radium et le plutonium, sert à faire armure, outils, etc., **en respectant la vraie chaîne de fabrication**. Le Po-210 réel se fait en irradiant du bismuth 209 dans un réacteur ; c'est la chaîne suivie.

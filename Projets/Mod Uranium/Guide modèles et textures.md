@@ -28,7 +28,7 @@ Objectif : Claude applique ces règles sans que Paul ait à les réexpliquer. Ch
 | Panneau solaire | Même style sombre et usé |
 | Bassin, retraitement, calcination | Plus détaillés, proches de l'équivalent réel, texture usée |
 | Batterie | **Un seul modèle**, **plusieurs textures** (une par niveau de charge), pour connaître le niveau d'un coup d'œil. Existant : `battery_0` à `battery_5` |
-| Câbles électriques | Tenus par des barres en métal ; **même texture pour toutes les formes**, un peu usée ; **meilleure résolution** ; cuivre bien reconnaissable ; **chaque extrémité montre du cuivre qui sort** |
+| Câbles électriques | Tenus par des barres en métal ; **même texture pour toutes les formes**, un peu usée ; **meilleure résolution** ; cuivre bien reconnaissable ; cuivre qui sort **seulement aux bouts libres** ; entre deux câbles assemblés, **la gaine se rejoint, jamais de cuivre nu** (précisé par Paul le 2026-12-23) |
 | Tuyaux (pipes) | Faits **à partir de tous les `.bbmodel` de câbles** ; texture usée **un peu cuivrée**, partagée par toutes les formes ; fonctionnent comme les câbles (formes qui s'adaptent aux voisins) |
 | Éolienne | Projet GeckoLib Block de Paul : groupes `tronc` / `elice` / `electrical` ; animations `working_slow` / `working_mid` / `working_fast` ; textures existantes : `eolienne`, `_allumee`, `_eteinte`, `_glowmask` |
 | Cerf cristallin | Modded Entity (plus GeckoLib) : **4 blocs de haut**, cristaux verts **émissifs**, texture **256×256**, animations `walk` / `run` ; plan de vues fourni par Paul |
@@ -60,6 +60,10 @@ Les 10 blocs, le câble (14 blocs) et les 12 objets du stockage sont de **vrais 
 - la **rotation** : lecteur et terminal « Y (S/W/N/E) », bus « D/U/N/S/W/E depuis la face du bloc », formes du câble « D/U/N/S/W/E » ;
 - la propriété logique **`active`** du contrôleur (le code l'allume/éteint ; l'état `active=true` utilise le mapping `on` du modèle) ;
 - l'**inventaire** : lecteur 10 cases, établi 1, IO port 2 (case 0 = entrée, 1 = sortie), encodeur de motifs 2 (case 0 = motif vierge, 1 = motif encodé), assembleur 9 (motifs encodés), point d'accès 4 (cartes de portée), contrôleur et bus 1 (cachée) ; pas de GUI MCreator ni de procédure à brancher (les interfaces sont celles du code).
+
+> **Mis à jour le 2026-12-23** : modèles du réseau refaits. Les clés sont maintenant `0` = texture du même nom que le modèle ; contrôleur `1` = `server_core_off` (éteint) / `server_core` (mapping `on`) ; câbles **et bus** : `0` = `storage_cable` (atlas partagé 1024×1024). Le tableau et les paragraphes sur les textures de bus et de câble ci-dessous décrivent l'ancienne version.
+>
+> **Taille des textures** : toutes les textures de blocs vont dans une seule grande image en mémoire vidéo. 40 textures en 1024×1024 l'ont fait passer à 16384×8192 ; viser 512 à 768 par bloc.
 
 | Modèle (`models/…json`) | Élément | Clés de texture |
 |---|---|---|

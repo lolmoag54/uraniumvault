@@ -20,8 +20,12 @@ Retour : [[Mod Uranium]] · Détail des nœuds : [[Arbre technologique]]
 ## Après le réacteur (système Plutonium)
 - Barre usagée → **bassin de refroidissement** (eau) → barre usagée refroidie
 - **Usine de retraitement** (procédé PUREX) : barre refroidie + acide nitrique + solvant TBP → nitrate de plutonium ×1 + uranium appauvri ×2 + déchets de fission ×1 (5 s, 128 FE par tick). Voir [[Recettes des machines]]
-- **Four de calcination** : nitrate de plutonium + acide oxalique → dioxyde de plutonium (PuO2)
-- 2 dioxyde de plutonium + 1 uranium appauvri + 2 zicronium → **barre MOX** (craft ; +50 % de puissance, plus chaud)
+- **Purificateur de plutonium** (2026-12-23) : nitrate de plutonium → composé de plutonium purifié + déchets de fission
+- **Four de calcination** : composé purifié + acide oxalique → dioxyde de plutonium (PuO2) (avant le 2026-12-23 : nitrate directement)
+- Uranium appauvri cuit au four → **dioxyde d'uranium** (UO2)
+- **Fabricateur MOX** : PuO2 + UO2 → 2 pastilles MOX ; 3 pastilles MOX + 2 zicronium → **barre MOX** (craft ; +50 % de puissance, plus chaud), qui retourne au réacteur
+- **Composant de plutonium endgame** (craft) : 2 PuO2 (côtés) + 1 lingot de polonium (centre) + 4 lingots de thorium (coins) + 2 plaques d'acier (haut et bas)
+- **Fonderie de plutonium** : composant + poudre de blaze → **lingot de plutonium 239** (fictif) ; 9 lingots ↔ 1 bloc de plutonium
 - Dioxyde de plutonium (centre) + 4 acier + 4 lingots de plomb → **cœur de plutonium** (craft)
 - Toutes les recettes de craft : [[Recettes de craft]]. Particularité : 9 uranium appauvri se craftent en 1 uranium enrichi
 

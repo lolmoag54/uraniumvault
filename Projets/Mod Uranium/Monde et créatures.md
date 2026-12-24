@@ -10,6 +10,7 @@ Retour : [[Mod Uranium]]
 - Élément `Radioactivewasteland` : allumeur de portail (nœud « Wasteland portal igniter » de l'arbre, système Radium).
 - Fichiers de données : `dimension/radioactivewasteland.json`, `dimension_type/radioactivewasteland.json`, `timeline/radioactivewasteland_effects.json`.
 - Code : `world/teleporter` (téléportation entre dimensions), `world/inventory` (menus).
+- **11 biomes et 15 structures** depuis le 2026-12-24 : [[Biomes et structures du Wasteland]]. **40 créatures** : [[Créatures du Wasteland]].
 
 ## Dimension : Ground Zero (2026-12-22)
 - Éléments `GroundZero` (dimension) et `AshenPlain` (biome). Pas de portail : on y va avec l'assemblage critique, voir § Boss final.
@@ -22,19 +23,42 @@ Retour : [[Mod Uranium]]
 - Élément `Sulfuricwasteland`.
 
 ## Créatures
+Les 40 mobs de la dimension ont leur propre note : [[Créatures du Wasteland]]. Ici, les mobs plus anciens et les boss.
+
 | Mob | Éléments | Remarques |
 |---|---|---|
 | Poisson-chat muté (`Poissonchatte`) | `Poissonchatte`, `PoissonchatteOnEntityTickUpdate`, `PoissonchattePlaybackCondition` (+ `_swim`) | Mob aquatique ; animations GeckoLib ; apparition via `poissonchatte_biome_modifier.json` ; œuf `poissonchatte_spawn_egg` |
 | Cerf cristallin (`Crystalstag`) | `Crystalstag`, `CrystalstagConditionDeLecture_run` | Modded Entity (plus GeckoLib) ; 4 blocs de haut, 50 PV, armure 6, vitesse 0,4, attaque 3, knockback 6, résistance au knockback 3 ; montable au clic droit ; attiré par `Rawradiumore` ; apparition dans le Sulfuric Wasteland (ambient, 2–4) ; œuf `crystalstag_spawn_egg` ; immunisé feu, cactus, foudre, enclume, wither, souffle de dragon et potions |
 | Boss **Vaelkor, the Meltdown Knight** (`Vaelkor`) | `Vaelkor`, 16 procédures `Vaelkor*`, `MeltdownSigil`, `VaelkorGreatsword`, code `UraniumBosses` | Boss de fin du système Uranium (2026-12-22) ; détail dans § Boss |
-| Boss « Lien Thorium-Uranium » (`Thoriumboss`) | `Thoriumboss`, `Thoriumbossmort`, `ThoriumbossChaqueMiseAJourDeTickDeLentite`, `ThoriumbossQuandLentiteEstBlessee`, `ThoriumbossConditionDeLecture` (+ `_death`), 8 procédures `Thoriumboss*` d'attaque, `FusionBeacon` | Boss bonus du Thorium, vrai combat depuis le 2026-12-22 (avant : 10 PV, aucune attaque) ; détail dans § Boss |
+| Boss **Donar, the Thorium Thunderer** (`Thoriumboss`) | `Thoriumboss` (nom d'élément gardé), `FusionBeacon`, `DonarHammer`, code `UraniumDonar` | Boss bonus du Thorium ; remplace le « Lien Thorium-Uranium » depuis le 2026-12-23. Les anciennes procédures `Thoriumboss*` sont gardées mais ne servent plus ; détail dans § Boss |
+| Boss **Vesper, the Silent Dose** (`Vesper`) | `Vesper`, `MaskedInvitation`, `VesperNeedle`, `AntidoteCharm`, code `UraniumVesper` | Boss bonus du Polonium, entre Orlogar et Rufus (2026-12-23) ; détail dans § Boss |
+| Boss **Orlogar, the Radium Clockmaker** (`Orlogar`) | `Orlogar`, 16 procédures `Orlogar*`, `WindingKey`, `MinuteHand`, `StoppedWatch`, code `UraniumOrlogar` | Boss de fin du système Radium (2026-12-23), à la place du cerf cristallin ; détail dans § Boss |
 | Boss final **Rufus, the Demon Core** (`DemonCore`) | `DemonCore`, 38 procédures `DemonCore*`, `CriticalAssembly`, `SlotinScrewdriver`, `SleepingCore`, code `UraniumRufus` et `UraniumGroundZero` | Dans Ground Zero, après le Plutonium (2026-12-22) ; détail dans § Boss final |
+
+### Boss refaits (2026-12-24, demande de Paul)
+Vaelkor, Donar, Orlogar, Vesper et Rufus ont un nouveau modèle lisse (comme Uriel), une phase de plus et 3 attaques de plus. **Ce qui suit complète les tableaux plus bas**, qui restent valables pour les anciennes attaques.
+- **Phases** : Vaelkor, Donar, Orlogar et Vesper passent à 66 % puis 33 % de vie (avant : 50 %). Rufus a une 4ᵉ forme à 18 %.
+- **Numéros** (`Dataattack`) : 14 dès la phase 1, 15 dès la phase 2, 16 en phase 3, 17 = passage en phase 3. Rufus : 24 dès la phase 2, 25 dès la phase 3, 26 en phase 4, 23 = passage en phase 4.
+
+| Boss | 14 (Rufus 24) | 15 (Rufus 25) | 16 (Rufus 26) |
+|---|---|---|---|
+| Vaelkor | cage de barres de contrôle, puis elles tombent dedans | épée plantée : trois étoiles de failles décalées | trois plongeons de comète, éruptions à chaque impact |
+| Donar | marteau en spirale, relié à lui par des arcs | serpent de foudre : il tourne mal, le semer dans les virages | trois anneaux bleus : être dans l'un d'eux quand le marteau tombe |
+| Orlogar | aiguilles figées autour du joueur, puis elles partent une à une | l'impact d'abord, le rocher ensuite, à l'endroit marqué | il devient l'horloge : sauter les deux aiguilles, éviter les heures |
+| Vesper | couteaux semés en spirale | bal masqué : cinq passages en éventail | pluie de poison : suivre les deux lumières vertes |
+| Rufus | deux moitiés se referment : rester dans la fente, puis changer | cinq ondes de plus en plus rapides | trois électrons en orbite : passer entre les tours |
+
+- **Code** : `UraniumFury` (attaques, `DMG_*`, `CD_*`), `UraniumStage` (décor et ciel des salles), `UraniumForge` + `UraniumForgeClient` (modèles, animations dans `assets/uranium/rig`). L'ancien modèle MCreator n'est plus dessiné.
+- **Nuit** : `UraniumNight` fige l'heure à 19000 dans `boss_arena`, `ground_zero` et `empyrean` (horloge `uranium:boss_night`). La pluie n'est pas dessinée dans ces dimensions.
+- **Disques** : le boss en lâche un par joueur présent quand il meurt (`UraniumDiscs`, dossier `~/mob/disques`). 6 disques : Vaelkor, Donar, Orlogar, Vesper, Rufus, Uriel.
+- **Balles contre les boss** : ×0,6 de dégâts et presque pas d'effet sur la posture.
+- **Musiques** : compositions originales ; instruments VSCO 2 CE (domaine public), FluidR3, et chœur Sonatina Symphonic Orchestra (*CC Sampling Plus 1.0* : à créditer sur la page du mod).
 
 ### Boss (2026-12-22, demande de Paul : « des attaques stylées, un peu comme un boss d'Elden Ring »)
 **Principe** : les deux boss sont de vrais éléments MCreator (modèle, texture, PV, vitesse, animations, calques lumineux modifiables dans MCreator). Leur combat est dans un seul code personnalisé verrouillé, `UraniumBosses` (`~/mob`, `UraniumBosses.java`). L'IA de l'élément est donc **vide exprès** : ne pas y ajouter de tâches.
 - Données d'entité synchronisées : `attack` (numéro de l'attaque en cours), `phase` (0 pas encore réveillé, 1, 2), `poise` (posture 0–100). Chaque animation a sa procédure de condition `attack == N`.
 - Tester une attaque en jeu : `/data merge entity @e[type=uranium:vaelkor,limit=1] {Dataattack:5}` (numéros ci-dessous).
-- **Invocation** : clic droit au sol avec l'objet, dans un endroit dégagé (3×5×3 libres), pas en paisible, un seul boss à la fois. L'objet est rendu si le boss repart (plus personne à 64 blocs pendant 20 s, ou zone déchargée).
+- **Invocation** : clic droit avec l'objet, n'importe où sauf dans une salle de boss ou Ground Zero, pas en paisible. Il emmène le groupe dans une salle générée, voir § Salles de boss. L'objet est rendu au point de départ si tout le groupe meurt.
 - **Posture** (barre dorée sous la vie) : chaque coup la remplit, elle redescend après 4 s sans coup. Pleine : le boss est étourdi et prend ×1,6.
 - **Dégâts reçus** : au-delà de 8 par coup, le surplus est divisé par 8 (sinon l'épée en uranium le tuait en quelques secondes). Feu, chute, noyade et environnement ignorés.
 - **Plusieurs joueurs** : +50 % de PV par joueur en plus (dans 48 blocs, à l'invocation), une épée par joueur, et tous les joueurs proches ont le nœud de l'arbre.
@@ -59,23 +83,95 @@ Retour : [[Mod Uranium]]
 | 8 | Griffe de corium + cercles de pics | reculer |
 | 9 | Pas rapide · 10 changement de phase · 11 étourdi · 12 entrée · 13 mort | — |
 
-**Lien Thorium-Uranium** : 400 PV, invoqué avec la **balise de fusion** (`fusion_beacon`). Modèle et animations de Paul gardés ; ajoutés : 4 animations (queue, charge, rugissement, étourdi) et un calque lumineux. Phase 2 à 50 % (« OVERLOAD »).
-| N° | Attaque |
-|---|---|
-| 1 | Frappe au sol + onde |
-| 2 | Rayon du canon (suit la cible lentement) |
-| 3 | Rafale : 3 ou 4 anneaux à sauter |
-| 4 | Coup de queue (si on est derrière) |
-| 5 | Charge : s'il percute un mur, il s'étourdit tout seul |
-| 6 | Rugissement · 7 étourdi · 8 mort |
+**Donar, the Thorium Thunderer** (2026-12-23, choix de Paul : tout refaire, dieu du tonnerre ; remplace le Lien Thorium-Uranium) : 450 PV, invoqué avec la **balise de fusion** (`fusion_beacon`). Phase 2 à 50 % (vert thorium → bleu orage). Combat dans le code verrouillé `UraniumDonar`. Idée : le thorium porte le nom de Thor ; son marteau est une cuve de réacteur.
+| N° | Attaque | Réponse |
+|---|---|---|
+| 1 | Revers, revers, enclume | esquiver sur le côté |
+| 2 | Marteau lancé, il revient | se placer **devant un aimant** : le marteau y reste collé |
+| 3 | Saut foudroyant | sortir du cercle |
+| 4 | La foudre suit les joueurs | bouger |
+| 5 | Paratonnerres reliés par des arcs | lire les lignes |
+| 6 | Tourbillon | reculer |
+| 7 | **L'orage** : le sol se charge | sauter quand il frappe, casser sa posture (×2,2) ; après, il est à genoux (×1,4) |
+| 8 | Claque de tonnerre · 9 il devient éclair · 10 changement de phase · 11 étourdi · 12 entrée · 13 mort | — |
+
+- **Récompense** : marteau de Donar (`donar_hammer`, 11 dégâts, vitesse 1,0 ; clic droit : la foudre tombe où on regarde, recharge 5 s).
+- Si `attack_combo`, `attack_leap` ou `attack_spin` change, régénérer la table `Blade` de `UraniumDonar`.
+- Vu en jeu en entier (solo). Pas testé : survie, vrai multijoueur.
+
+**Vesper, the Silent Dose** (2026-12-23, choix de Paul : assassin empoisonneur, entre Orlogar et Rufus) : 950 PV, invoquée avec l'**invitation masquée** (`masked_invitation`). Phase 2 à 50 % (violet → rose, elle boit son propre poison). Combat dans le code verrouillé `UraniumVesper`.
+- **La dose** : chaque coup et chaque nuage remplit une jauge au-dessus de la barre d'objets. Pleine : 20 dégâts. Marcher dans un **cercle vert** (antidote) la fait redescendre.
+
+| N° | Attaque | Réponse |
+|---|---|---|
+| 1 | Rafale de coups de lame | reculer |
+| 2 | Trois traversées | pas de côté |
+| 3 | Éventail de couteaux | passer entre |
+| 4 | Fioles et nuages | sortir des nuages |
+| 5 | Disparition, puis coup dans le dos | suivre ses yeux et ses fioles qui brillent ; la frapper invisible casse sa posture (×2,4) |
+| 6 | Valse | reculer |
+| 7 | Doubles (phase 2) | trouver la vraie |
+| 8 | **Le dernier bal** (phase 2) : elle traverse la salle | lire les lignes ; après, elle est à bout de souffle (×1,5) |
+| 9 | Pas de côté · 10 changement de phase · 11 étourdie · 12 entrée · 13 mort | — |
+
+- **Invitation** : 4 fioles en verre, 2 lingots de polonium, 2 diamants, 1 nitrate de polonium au centre.
+- **Récompenses** : aiguille de Vesper (`vesper_needle`, 9 dégâts, vitesse 2,2 ; clic droit : invisible 4 s, le premier coup fait ×2 et empoisonne, recharge 15 s) et charme antidote (`antidote_charm` : dans l'inventaire, ni poison ni wither, et la radiation baisse doucement).
+- Vue en jeu **jusqu'à son entrée seulement**. Attaques, phase 2, mort, jauge et objets : pas vus en jeu.
+- Tester : `/data merge entity @e[type=uranium:vesper,limit=1] {Dataattack:5}` (ou `type=uranium:thoriumboss` pour Donar).
+
+**Orlogar, the Radium Clockmaker** (2026-12-23, choix de Paul : horloger au radium, obligatoire, 900 PV, 2 phases) : 4,5 blocs de haut, invoqué avec la **clé de remontage** (`winding_key`). Phase 2 à 50 % (« MIDNIGHT », vert radium → violet). Combat dans le code verrouillé `UraniumOrlogar` (`~/mob/orlogar`), moteur commun `UraniumBosses`. Idée : les cadrans de montres ont vraiment été peints au radium pour briller la nuit.
+| N° | Attaque | Réponse |
+|---|---|---|
+| 1 | Tic, tac, coup de masse (onde à sauter en phase 2) | esquiver sur le côté |
+| 2 | Estoc en dash (punit aussi un joueur qui mange) | pas de côté |
+| 3 | Balancier : 5 battements, une moitié du cadran à la fois | changer de côté à chaque battement |
+| 4 | Engrenages boomerang : 3 lancers (3 × 3 en phase 2) ; ils reviennent | sortir des lignes |
+| 5 | Les deux aiguilles de lumière tournent autour de lui | sauter |
+| 6 | Les douze coups : 12 repères d'heure tombent autour du joueur, puis le centre | sortir du cercle |
+| 7 | **Écho** (phase 2) : le chemin des 4 dernières secondes explose à l'envers | ne pas revenir sur ses pas |
+| 8 | **Minuit** (phase 2) : 46 dégâts à 21 blocs après 12 coups de cloche | aller dans un **cercle vert**, derrière un mur, ou casser sa posture (×2,4) ; après, il est épuisé (×1,4) |
+| 9 | Saut de seconde (téléportation) · 10 changement de phase · 11 étourdi · 12 entrée · 13 mort | — |
+
+- Tester : `/data merge entity @e[type=uranium:orlogar,limit=1] {Dataattack:5}`. En créatif, il ne vise personne : pratique pour filmer une attaque.
+- **Clé** : 4 acier, 3 cristaux radiférents, 1 capsule validée, 1 horloge.
+- **Récompenses** (une de chaque par joueur, 1100 XP) : **grande aiguille** (`minute_hand`, 12 dégâts, vitesse 1,4 ; clic droit : fige les monstres 3 s à 8 blocs, puis 8 dégâts, recharge 12 s ; sur un boss : +25 de posture) et **montre arrêtée** (`stopped_watch` : annule une mort, ramène 4 s en arrière avec la moitié de la vie, recharge 5 min ; sans effet contre `/kill` et le vide).
+- **Musique** : `orlogar_phase1` (120 bpm, 3 temps) et `orlogar_phase2` (150 bpm), tic-tac permanent. Composition originale, instruments FluidR3.
+- Si `attack_combo` ou `attack_thrust` change, régénérer la table `Blade` de `UraniumOrlogar`.
+- **Testé en jeu** (solo, 2026-12-23) : invocation, entrée, attaques 1 à 8, phase 2, étourdissement, mort, butin, succès, musiques, pouvoir de l'aiguille, montre, nœud de l'arbre. **Pas testé** : saut de seconde vu de près, multijoueur, fabrication de la clé en survie, combat complet sans commandes.
 
 **Équilibrage** : constantes `DMG_*`, `SOFT_CAP`, `POISE_*` en haut des classes ; PV et vitesse dans l'élément MCreator. **Si une animation d'épée de Vaelkor change, la table `Blade` de `UraniumBosses` doit être régénérée** (les coups touchent là où passe la lame).
 **Testé en jeu** (solo, 2026-12-22) : invocation, entrée, phase 2, posture, mort, butin, nœuds, départ du boss, et les attaques sauf l'estoc, le pas rapide, le coup de queue et l'étourdissement de la charge contre un mur (pas vus pendant le test). **Pas testé** : multijoueur, difficulté réelle avec une armure de survie.
 
+### Salles de boss (2026-12-23, demande de Paul)
+Code verrouillé `UraniumArenas` (`~/mob`), dimension vide `uranium:boss_arena` (2 fichiers JSON hors MCreator, `dimension` et `dimension_type`).
+- **Départ** : l'objet dessine un cercle de 10 blocs (`PARTY`). Après 4 s, le porteur et tous les joueurs dans le cercle partent. On peut encore entrer dans le cercle ou en sortir pendant ce temps. Le boss arrive 5 s après.
+- **Une salle par boss**, rayon 27, reconstruite à neuf à chaque combat (fissures, piliers cassés ou heure de l'horloge changent) :
+
+| Boss | Salle | Utile au combat |
+|---|---|---|
+| Vaelkor | **The Melted Vault** : enceinte de confinement fondue | 6 piliers pour s'abriter de Criticality |
+| Donar | **The Unfinished Torus** : tore de fusion, moitié verte, moitié bleue | 4 aimants qui retiennent son marteau |
+| Vesper | le salon (`Room.SALON`) | antidotes (cercles verts) |
+| Orlogar | **The Stopped Clock** : cadran au sol, grande horloge arrêtée | 4 montants pour s'abriter de Minuit |
+| Rufus | son arène de Ground Zero (inchangée), même rayon de départ | — |
+
+- **Plusieurs groupes à la fois** : 16 emplacements (`SLOTS`), espacés de 256 blocs.
+- **Victoire** : une lumière s'ouvre à l'entrée, y rester 2,5 s ramène au point de départ (12 s si on y était déjà). Le butin oublié suit le dernier qui part.
+- **Mort** : affaires et XP tombent au point de départ. Un joueur mort ne peut pas revenir dans ce combat. Tous morts : le boss repart et l'objet est rendu.
+- **Déconnexion ou redémarrage** : le joueur est ramené chez lui en revenant.
+- Dans une salle : on ne casse et on ne pose rien (sauf en créatif), pas de seaux, les explosions ne cassent rien, personne ne sort avant la fin.
+- Décor : fonctions `vault`, `tokamak`, `clock` (bloc selon x, h, z). Tester une attaque : mêmes commandes qu'avant, dans la salle.
+- **Phase 2** : la salle change avec le boss (une onde remplace les blocs, la forme ne bouge pas) ; elle se calme à sa mort. Code : `turn`, `repaint`. Le boss arrive 7 s après les joueurs (`CALL`).
+
+### Cinématiques (2026-12-23, demande de Paul)
+Code verrouillé `UraniumCinematics` (`~/mob`). Une scène à l'arrivée dans chaque salle et à Ground Zero, à l'entrée du boss, à chaque changement de phase et à la mort. Vues en jeu en solo pour les 4 boss.
+- La touche de saut passe la scène (pas essayé en jeu). Personne ne prend de dégâts pendant une scène.
+- Changer un plan : `arrival`, `arrivalZero`, `intro`, `phase`, `death` dans `Client` (angle, distance, hauteur, champ).
+
 ### Boss final : Rufus, the Demon Core (2026-12-22, demande de Frivolus)
 **1024 PV, 8 blocs de haut**, élément `DemonCore`. Combat dans un code verrouillé : `UraniumRufus` (attaques), `UraniumGroundZero` (dimension, arène, récompenses, ciel), `UraniumBosses` (effets, barre, musique). Même principe que les autres boss : IA vide exprès, une animation MCreator par numéro d'attaque.
 - **Idée** : le « demon core » est un vrai noyau de plutonium (1945) qui a tué deux personnes, dont Louis Slotin quand son tournevis a glissé. Rufus dort à genoux au centre de l'arène, le tournevis dans la poitrine.
-- **Y aller** : poser l'**assemblage critique**, clic droit avec un **cœur de plutonium** pour l'armer (le cœur est consommé), puis clic droit pour partir (tout le monde à 6 blocs part aussi). Tant que Rufus est vivant, on peut revenir **gratuitement**. Sortie : la faille lumineuse au bout de la route, fermée pendant le combat.
+- **Y aller** : poser l'**assemblage critique**, clic droit avec un **cœur de plutonium** pour l'armer (le cœur est consommé), puis clic droit pour partir (tout le monde à 10 blocs part aussi). Tant que Rufus est vivant, on peut revenir **gratuitement**. Sortie : la faille lumineuse au bout de la route, fermée pendant le combat.
 - **Mourir** : les objets tombent à l'entrée de Ground Zero, sans disparaître. Rufus se rendort et l'arène se répare quand il n'y a plus personne.
 - **Phases** : bleu, puis violet à 66 % (il arrache le tournevis et s'en sert de lance), puis rouge à 33 % (les barres de contrôle s'ouvrent en couronne). L'éclipse, la brume, la barre et la musique suivent la phase.
 
@@ -101,7 +197,7 @@ Retour : [[Mod Uranium]]
 - **Tester** : `/execute in uranium:ground_zero run tp @s 0.5 64 57.5 180 0`, puis `/data merge entity @e[type=uranium:demon_core,limit=1] {Dataattack:14}` (numéro ci-dessus) ou `{Dataphase:3}`. En créatif il ne se réveille pas tout seul : `{Dataphase:1,Dataattack:20}`.
 - **Arène** (centre 0 64 0, rayon 34) : 6 monolithes de plomb (abri), bassin de réacteur sous le sol (il renvoie en haut avec des dégâts), centre toujours solide (9,5 blocs). On ne peut ni casser ni poser de blocs à moins de 76 blocs, sauf en créatif. Rufus casse les monolithes ; ils reviennent avant chaque nova.
 - **Plusieurs joueurs** : ses dégâts reçus sont divisés par 1 + 0,5 par joueur en plus (l'équivalent de +50 % de PV) ; tournevis et noyau pour chacun.
-- **Récompenses** : **tournevis de Slotin** (`slotin_screwdriver`, 38 dégâts ; clic droit : rayon, recharge 4 s ; accroupi + clic droit : téléportation courte), **noyau endormi** (`sleeping_core` : immunité aux radiations tant qu'on le porte), 4 cœurs de plutonium, 24 uranium enrichi, 3000 XP.
+- **Récompenses** : **tournevis de Slotin** (`slotin_screwdriver`, 15 dégâts ; clic droit : rayon, recharge 4 s ; accroupi + clic droit : téléportation courte), **noyau endormi** (`sleeping_core` : immunité aux radiations tant qu'on le porte), 4 cœurs de plutonium, 24 uranium enrichi, 3000 XP.
 - **Équilibrage** : constantes `DMG_*` et `CD_*` en haut de `UraniumRufus` ; PV dans l'élément MCreator. **Si une animation de poing ou de lance change, la table `Tab` de `UraniumRufus` doit être régénérée** (les coups touchent là où passent les mains et la pointe).
 - **Musique** : thème bâti sur le *Dies irae* du XIIIᵉ siècle, qui grandit : phase 1 lente avec chœur d'hommes (80 bpm), phase 2 (140 bpm), phase 3 à 164 bpm qui monte de ton, puis requiem à sa mort. Silence voulu au réveil et avant chaque explosion. Les changements de morceau ont été vérifiés dans le journal du jeu.
   - Droits : composition originale. Chœur : échantillons **Sonatina Symphonic Orchestra** (Mattias Westlund), licence *Creative Commons Sampling Plus 1.0* : **à créditer sur la page du mod**, et pas d'usage dans une publicité. Autres instruments : comme les musiques des autres boss.
@@ -113,13 +209,15 @@ Retour : [[Mod Uranium]]
 | Poisson-chat muté | morue ×1–2 (100 %) ; déchets de fission ×1 (30 %) | `loot_table/entities/poissonchatte.json` |
 | Cerf cristallin | cristal radiférent ×1–2 (50 %) | `loot_table/entities/crystalstag.json` |
 | Vaelkor | épée de Vaelkor ×1 par joueur, uranium enrichi ×8, barre de combustible ×2, XP | `UraniumBosses` (`Vaelkor.finish`) |
+| Orlogar | grande aiguille et montre arrêtée (×1 par joueur), 1100 XP | `UraniumOrlogar` (`finish`) |
 | Rufus | tournevis de Slotin et noyau endormi (×1 par joueur), cœur de plutonium ×4, uranium enrichi ×24, 3000 XP | `UraniumRufus` (`death`) |
-| Boss Thorium | uranium enrichi ×4 (100 %) + XP | `GameBus.bossLoot` dans `UraniumTechTree.java` |
+| Donar | marteau de Donar (×1 par joueur), uranium enrichi ×4, 450 XP | `UraniumDonar` |
+| Vesper | aiguille et charme antidote (×1 par joueur), lingot de polonium ×6, 1200 XP | `UraniumVesper` |
 
 - Les tables sont des fichiers JSON ajoutés à la main dans `src/main/resources/data/radiocraft/loot_table/entities/` (le champ « drop » de MCreator ne gère qu'un objet sans chance) ; le champ `mobDrop` des mobs reste vide.
 - Boss : la mort scénarisée (`Thoriumbossmort`) supprime tous les objets au sol dans 40 blocs pendant quelques ticks, donc le butin tombe **3 s (60 ticks) après la mort**, à l'endroit du boss, via `GameBus.bossLoot` dans `UraniumTechTree.java` (`RadiocraftMod.queueServerWork`) ; pas de table de butin pour le boss, sinon il serait effacé ou donné deux fois.
 
-Les cinq sont dans l'almanach de l'[[Arbre technologique]] (touche M depuis l'écran de l'arbre) ; le boss y apparaît aussi comme nœud bonus du système Thorium.
+Les six sont dans l'almanach de l'[[Arbre technologique]] (touche M depuis l'écran de l'arbre) ; le boss y apparaît aussi comme nœud bonus du système Thorium.
 
 ## Minerais et blocs naturels
 - Radium : objet `Rawradiumore` (« Raw radium ore », texture provisoire). L'ancien bloc `Penchblendeore` n'existe plus dans `elements/` ; aucun bloc de minerai de radium ni loot table associé pour l'instant (la pitchblende reste l'objet `Penchblende`, broyé par le concasseur)

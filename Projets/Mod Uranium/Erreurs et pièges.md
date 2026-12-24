@@ -169,6 +169,24 @@ Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle p
 - Modèle JSON d'objet : MCreator **retire le bloc `textures`** du fichier ; les textures passent par la table `.json.textures` et sont cherchées dans `textures/block/`.
 - Animation d'entité : la même animation ne repart que si sa condition repasse à faux au moins 2 ticks (`attack` = 0 entre deux attaques).
 
+## Orlogar (2026-12-23)
+- **Savoir si MCreator est vraiment fermé** : sa fenêtre appartient à `javaw.exe` (`C:\Program Files\Pylo\MCreator\jdk\bin`), pas à `mcreator.exe`. La liste des applications peut donc dire « fermé » à tort. Si le registre a été écrit pendant qu'il était ouvert : *Fichier → Fermer ce projet* (il réécrit l'ancien), remettre le registre, puis rouvrir.
+- **Blockbench 5 vers Java (Modded Entity)** : rotation d'animation = (−x, −y, z), position = (−x, y, z). À respecter pour écrire un `.bbmodel` par script.
+- **Classes d'animation** : rester sous 2000 images clés par classe environ (limite Java de 64 Ko) ; celles d'Orlogar sont réparties sur 4 classes.
+- Dans le jeu lancé par MCreator, la touche de l'arbre de Paul est **F16** : passer par le bouton ☢ de l'inventaire.
+
+## Serveur dédié (2026-12-23) : corrigé
+- Corrigé le 2026-12-23 : `bw` est passé dans `UraniumStorage.Ui`, et le corps de `TeleporteurListPayload.handleClient` dans `TeleporteurScreen.open` (cause confirmée). Le serveur démarre dans un essai hors MCreator. Ce qui suit décrit l'ancien problème.
+- **Le mod ne démarre pas sur un serveur dédié** (essai hors MCreator avec le jar du projet). Ouvrir une partie au LAN n'est pas concerné. Deux causes trouvées, il peut y en avoir d'autres derrière :
+  - `UraniumStorage` : la méthode `bw(Font, ...)` est dans la classe principale, qui est chargée aussi par le serveur. La mettre dans `Ui` suffit.
+  - une classe d'écran (`Screen`) chargée pendant l'enregistrement des paquets ; suspect : `TeleporteurListPayload.handleClient` dans `TeleporteurSystem` (pas confirmé).
+- Règle : aucune classe de `net.minecraft.client` dans la signature d'une méthode d'une classe commune.
+
+## Machines ajoutées par fichiers (2026-12-23)
+- **« actual and formal argument lists differ » sur les blocs et GUI tout neufs** : à la première régénération, MCreator ne connaît pas encore les arguments des nouvelles procédures. Lancer *Régénérer le code et construire* **une deuxième fois** suffit.
+- Dans l'écran d'accueil de MCreator, un projet s'ouvre avec un double-clic.
+- Tester une machine sans la fabriquer : `/item replace block`, puis `/data merge block … {energyStorage:{energy:20000}}`, puis clic droit au centre de la fenêtre.
+
 ## Boss final et dimension (2026-12-22)
 - **Pas de type de monde « Void » dans MCreator 2026.2** (seulement Normal, Nether, End) : pour un monde vide, garder « Normal world gen » et mettre **l'air** comme bloc de remplissage et comme fluide.
 - **Objet au modèle JSON magenta et noir** : sa texture doit être aussi dans `textures/block/` (MCreator la cherche là, même pour un objet). Cas du tournevis de Slotin.
@@ -177,3 +195,11 @@ Erreurs rencontrées pendant le travail sur le mod, avec la cause et la règle p
 - **Animation de marche** : elle s'ajoute à l'animation d'attaque en cours. Celle de Rufus ne joue que pendant la garde (`DemonCoreIdle`), sinon les jambes sautent.
 - **Classe d'animation trop grosse** : une méthode Java est limitée à 64 Ko ; les animations de Rufus sont réparties sur 14 classes.
 - Casser un bloc : l'événement s'appelle `net.neoforged.neoforge.event.level.block.BreakBlockEvent` (l'ancien `BlockEvent.BreakEvent` n'existe plus).
+
+## Shaders et nuit (2026-12-24)
+- **Dessin invisible avec Iris** : Iris ne dessine que ses propres programmes. Tout dessin fait avec un shader maison (`submitCustomGeometry` + pipeline du mod) disparaît. Règle : passer par `UraniumShade.put(...)`. Sans shaders il dessine normalement ; avec shaders il met le dessin de côté et le trace à la fin de l'image, avec la profondeur du monde.
+- **Heure fixe = plein jour pour Iris** : `has_fixed_time` renvoie l'heure 0. Il faut une vraie horloge (`world_clock`) arrêtée : voir `UraniumNight`. `GroundZero` et `Empyrean` sont verrouillés pour garder ce réglage : ne pas les déverrouiller.
+- **« Missing sampler » avec Iris dans le jeu lancé par MCreator** : contrôle propre au mode développement, désactivé par la propriété `neoforge.disableGlValidation` (mise par `UraniumShade`).
+- **Touche R** : c'est aussi « recharger les shaders » d'Iris. `Glock17Client` la réserve à l'arme quand on en tient une.
+- **Essayer avec des shaders** : Iris, Sodium et trois packs ont été ajoutés dans `run/mods` et `run/shaderpacks`. Touche `K` : activer ou couper. Ils ne font pas partie du mod et peuvent être supprimés.
+- **Le registre se vérifie après la fermeture de MCreator** : arrivé encore une fois le 24/12, l'ancien registre a été réécrit à la fermeture.

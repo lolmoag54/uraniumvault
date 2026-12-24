@@ -17,7 +17,10 @@ Chaque machine a un élément bloc, un GUI, une procédure « OnTickUpdate » et
 | Cristalliseur | Cristaux radiférents | `Crystallizer`, `Crystallizergui`, `Rcxtaltick`, `Rcxtalprogress`, `Crystaliserbase` |
 | Bassin de refroidissement | Refroidit les barres usagées | `Coolingpool`, `Coolingpoolgui`, `Coolingpoolrecipe`, `Rcpooltick`, `Rcpoolprogress`, `Rcpoolwater` |
 | Usine de retraitement | PUREX : plutonium + déchets | `Reprocessingplant`, `Reprocessingplantgui`, `Reprocessingplantrecipe`, `Rcreptick`, `Rcrepprogress`, `Rcreppower` |
-| Four de calcination | Nitrate de plutonium → PuO2 | `Calcinationfurnace`, `Calcinationfurnacegui`, `Calcinationfurnacerecipe` |
+| Purificateur de plutonium (2026-12-23) | Nitrate → composé purifié + déchets | `Plutoniumpurifier`, `…gui`, `…tick`, `…progress` (modèle `plutonium_purifier`) |
+| Fabricateur MOX (2026-12-23) | PuO2 + UO2 → 2 pastilles MOX | `Moxfabricator`, `…gui`, `…tick`, `…progress` (modèle `mox_fabricator`) |
+| Fonderie de plutonium (2026-12-23) | Composant endgame + poudre de blaze → lingot de Pu-239 | `Plutoniumfoundry`, `…gui`, `…tick`, `…progress` (modèle `plutonium_foundry`) |
+| Four de calcination | Composé de plutonium purifié → PuO2 | `Calcinationfurnace`, `Calcinationfurnacegui`, `Calcinationfurnacerecipe` |
 | Table de craft en plomb | Station de craft dédiée | `Leadcraftingtable`, `LeadcraftingtableGui`, `LeadcraftingtableOnTickUpdate`, `Leadcraftingtablerecipe` |
 | Pompe à eau | Alimente le refroidissement | `Waterpump`, `Waterpumprecipe`, `Rcpumptick` |
 | Réacteur | Fission, voir [[Réacteur]] | `Reactor`, `Reactorcontrolgui`, … |
@@ -34,15 +37,14 @@ Modèles Blockbench v2 (nuit du 09/12, inspirés de vraies machines : broyeur à
 | Séchoir de précipitation | 0 = solution → 1 = oxyde | 120 ticks | `Precipitationdryer`, `Precipitationdryergui`, `Thdrytick`, `Thdryprogress` (`drying`) |
 | Four métallurgique | 0 = oxyde, 1 = charbon / charbon de bois → 2 = lingot | 200 ticks | `Metallurgicalfurnace` (lumière 3), `Metallurgicalfurnacegui`, `Thsmelttick`, `Thsmeltprogress` (`smelting`) |
 
-<<<<<<< HEAD
 ## Façonneuse (Shaper) (livrée le 2026-12-18)
 Bloc `Shaper` (modèle `faconneuse`, voir [[Modèles Blockbench]]) : assemble toutes les autres machines en grille **5×5** avec de l'énergie.
 
 - **Bloc `Shaper`** : inventaire **26 slots** (25 entrées `0–24` + 1 sortie `25`), pile 64, inventaire lâché et comparateur activés, énergie **20 000 FE** (200 FE/tick max en réception et en extraction), propriété entière `shaping` (0–100), ouvre `Shapergui` au clic droit ; aucun `onTickUpdate` (toute la logique est dans `ShaperLogic`).
 - **GUI `Shapergui`** (280×240, texture `shapergui.png`) : 25 cases d'entrée **sans restriction** (IDs 0–24), 1 case de sortie (ID 25), flèche de progression `rc_arrow.png` (9 images, procédure `Rcshaperprogress`), barre FE `rc_bar_energy.png` (21 images, procédure `Rcreppower`), labels `SHAPER` et `FE` (clés `gui.uranium.shapergui.label_title` / `label_fe`), inventaire joueur avec `inventoryOffsetX: 0`, `inventoryOffsetY: 39`.
 - **Procédure `Rcshaperprogress`** : clone de `Rcxrfprogress` lisant la propriété `shaping`.
-- **Code verrouillé `ShaperLogic`** (`src/main/java/net/mcreator/radiocraft/ShaperLogic.java`) : table des 41 recettes, consommation FE et progression ; ne dépend pas des classes générées (`Container`, énergie par `Capabilities.Energy.BLOCK` via `ILevelExtension.getCapability`, propriété et bloc retrouvés par nom de registre `radiocraft:shaper` / `shaping`). Les Façonneuses sont suivies par `ChunkEvent.Load`, `BlockEvent.NeighborNotifyEvent` et `LevelTickEvent.Post`.
-=======
+- **Code verrouillé `ShaperLogic`** (`src/main/java/net/mcreator/uranium/ShaperLogic.java`) : table des 41 recettes, consommation FE et progression ; ne dépend pas des classes générées (`Container`, énergie par `Capabilities.Energy.BLOCK` via `ILevelExtension.getCapability`, propriété et bloc retrouvés par nom de registre `uranium:shaper` / `shaping`). Les Façonneuses sont suivies par `ChunkEvent.Load`, `BlockEvent.NeighborNotifyEvent` et `LevelTickEvent.Post`.
+
 ## Machines plastique (2026-12-14, ticket UM-8)
 Même principe que les machines polonium (procédures générées, propriété 0–100, tickRate pour la durée, FE retiré à chaque pas, `Crusherblockadded`, barre `Rcreppower`). Modèles provisoires = machines thorium sur l'atlas ambre `plastic_machines.png` (+ `plastic_drum`, `plastic_liquid`, `plastic_furnace_glow` animées).
 | Machine | Slots | FE / tickRate / durée | Éléments |
@@ -60,7 +62,6 @@ Modèles provisoires = copies des machines thorium sur l'atlas violet `polonium_
 | Dissolveur de cibles (`polonium_dissolver`) | 0 cible irradiée + 1 acide nitrique → 2 nitrate Bi/Po | 40 par pas / 2 / ~10 s | `Poloniumdissolver`, `Poloniumdissolvergui` (`rc_m_podiss`), `Poloniumdissolvertick`, `Poloniumdissolverprogress`, propriété `dissolving` |
 | Cellule de dépôt (`deposition_cell`) | 0 nitrate + 1 lingot de cuivre → 2 cuivre plaqué | 30 par pas / 3 / ~15 s | `Depositioncell`, `Depositioncellgui` (`rc_m_podep`), `Depositioncelltick`, `Depositioncellprogress`, propriété `plating` |
 | Four de sublimation sous vide (`sublimation_furnace`) | 0 cuivre plaqué → 1 lingot de polonium + 2 lingot de cuivre | 120 par pas / 2 / ~10 s | `Sublimationfurnace`, `Sublimationfurnacegui` (`rc_m_posubl`), `Sublimationfurnacetick`, `Sublimationfurnaceprogress`, propriété `subliming` |
->>>>>>> 8598819ab248eabec3b9466bfcfee544fbcabebb
 
 ## Fonctionnement vérifié dans le code
 ### Façonneuse

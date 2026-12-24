@@ -14,32 +14,39 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 3. **Synchroniser** : répercuter dans [[Arbre technologique]], [[Journal]], [[Fiche rapide]], [[Systèmes techniques]] et les notes touchées, puis vérifier le workspace (`C:\Users\lolmo\Documents\mcreator_true`) contre le vault.
 4. Ne pas modifier le workspace sans le noter ici (et jamais `radiocraft.mcreator` MCreator ouvert, voir [[Erreurs et pièges]]).
 
-<<<<<<< HEAD
-## État actuel (2026-12-23, fichiers vérifiés dans `mcreator_true`)
+## 2026-12-24 : 40 mobs dans l'almanach
+- Les 40 mobs du Wasteland ont leur fiche (touche M), voir [[Créatures du Wasteland]]. Aucun nœud ajouté. Compilé dans MCreator.
+
+## 2026-12-23 : Donar et Vesper
+- 5 nœuds bonus : `donar_hammer` (Thorium) ; `masked_invitation`, `vesper`, `vesper_needle`, `antidote_charm` (Polonium). `thorium_boss` garde son id et désigne maintenant Donar. Rien n'est obligatoire : la progression des joueurs ne change pas. Compilé dans MCreator.
+
+## 2026-12-23 : textes des objets d'invocation
+- Textes de `fusion_beacon`, `winding_key` et `meltdown_sigil` changés : ils emmènent le groupe dans une salle de boss (voir [[Monde et créatures]] § Salles de boss). Aucun nœud ajouté ni déplacé. Compilé.
+
+## 2026-12-23 : fin de la chaîne plutonium
+- 9 nœuds ajoutés (8 obligatoires + `pu_block` en bonus) : `pu_purifier`, `pu_purified`, `uo2`, `mox_fab`, `mox_pellet`, `pu_component`, `pu_foundry`, `pu_ingot`, `pu_block`. Plutonium passe à 19 obligatoires + 5 bonus ; total **179** nœuds.
+- `calcination` a maintenant pour parent `pu_purified` (avant : `nitrate`), `mox` a pour parents `mox_pellet` + `fuelrod`. Colonnes du système : 12 à 23, rangées 7 à 13 ; Rufus et ses récompenses décalés de 2 colonnes.
+- 3 guides « How it works » : `puPurifierScene`, `moxFabScene`, `puFoundryScene` ; retraitement et calcination mis à jour.
+- Mondes existants : un joueur qui avait fini Plutonium a de nouveau 8 nœuds à découvrir (rien ne vient après, donc rien ne se bloque).
+- Compilé dans MCreator, onglet vu en jeu. Guides et parents définitifs de `uo2` (`po_ingot` + `depleted`, changés après l'essai) : compilés, pas revus en jeu.
+
+## 2026-12-23 : Orlogar garde la fin du Radium
+- `gate_radium` demande maintenant de tuer Orlogar (avant : cerf cristallin), avec le même id : la progression des joueurs est gardée. Trois nœuds bonus : `winding_key`, `minute_hand`, `stopped_watch`. Le compteur affiche 170 nœuds en jeu.
+- Tous les joueurs à moins de 48 blocs sont crédités, comme pour les autres boss. Almanach à 6 mobs.
+- Compilé dans MCreator, nœud et recherche vus en jeu. Crédit du nœud après un vrai combat : pas testé (l'arbre était débloqué par commande).
+
+## État actuel (2026-12-24)
 | Point | Valeur |
 |---|---|
-| Fichiers | `UraniumTechTree.java` (modifié le 2026-12-22 : touche configurable + fermetures), `UraniumPonderPip.java` (~6 Ko), `UraniumWindTurbineRenderer.java` (~7 Ko) ; `UraniumStorage.java` (~104 Ko) est le code du stockage, hors arbre |
-| Systèmes | Metals → Thorium → Uranium → Radium → Plutonium (chaîne stricte) |
-| Nœuds | 106 = 104 obligatoires (Metals 8, Thorium 15, Uranium 47, Radium 22, Plutonium 12) + 2 bonus (monazite, boss Thorium), chiffres de [[Arbre technologique]], **non recomptés dans le code** le 2026-12-11. Le journal du 2026-12-09 cite aussi une branche bonus « stockage » dans Radium sous la RAM, absente de ce décompte : à vérifier |
-| Touches | **Techtree key** (élément MCreator `Techtreekey`, configurable dans Options → Contrôles, **K** par défaut) pour ouvrir/fermer l'arbre (et fermer almanach/fiche de craft/Ponder), **M** almanach (depuis l'arbre), **N** prochaine étape, **P** Ponder (la touche **T**, repli 2D, a été retirée le 2026-12-08) |
+| Fichiers | `UraniumTechTree.java`, `UraniumPonderPip.java`, `UraniumWindTurbineRenderer.java` ; `UraniumStorage.java` est le code du stockage, hors arbre |
+| Systèmes | Metals → Thorium → Uranium → Plastics → Radium → Polonium → Plutonium (chaîne stricte) |
+| Nœuds | 179 après la fin de la chaîne plutonium (2026-12-23), puis 5 nœuds bonus ajoutés avec Donar et Vesper, soit 184 d'après les entrées de ce journal (non recompté dans le code) ; compteur en haut de l'arbre |
+| Touches | **Techtree key** (élément MCreator `Techtreekey`, configurable dans Options → Contrôles, **K** par défaut) pour ouvrir/fermer l'arbre, **F** recherche, **N** prochaine étape, **O** vue d'ensemble, **C** recette, **P** guide, **M** almanach, **Retour arrière** nœud précédent |
 | Équipement | Ordre de puissance = ordre de l'arbre (2026-12-23) : Thorium 17 déf. (25 dur., rob. 1,0) → Uranium 20 déf. (3/8/6/3, 35 dur., rob. 2,5 ; outils eff. 18, dur. 4200, ench. 30, dég. 16/12/20/13/2, tier NETHERITE) → Vaelkor 20 dég., 1,3 vit. (eff. 20, dur. 5000, ench. 35) → Polonium 24 déf. (4/9/7/4, 45 dur., rob. 4,0, KB 0,1 ; outils eff. 24, dur. 6000, ench. 40, dég. 24/18/30/19,5/3, tier NETHERITE) → Slotin 40 dég., 1,5 vit. (eff. 36, dur. 8192, ench. 84, tier NETHERITE) ; Hazmat 7 déf. (inchangée) ; outils ≥ 2× netherite |
 | Verrouillage | crafts (table + grille 2×2) et clic droit machines tant que le nœud n'est pas découvert |
-| Chasses | `gate_uranium` = poisson-chat muté, `gate_radium` = cerf cristallin (attributions proposées par Claude, à confirmer) |
-| Compilation | builds réussis les 2026-12-08, 09 et 10 (MCreator, *Regenerate Code + build*) d'après [[Journal]] ; Ponder v5 compilé ; équilibrage équipement compilé le 2026-12-22 (`compileJava` Gradle) ; outils 2× netherite compilés le 2026-12-23 (`compileJava` Gradle) |
-| Test en jeu | fait par Claude les 2026-12-08, 09 et 10 (écran, verrouillage, Ponder, `/uranium unlockall`, mondes de test) d'après [[Journal]] |
-=======
-## État actuel (2026-12-22)
-| Point | Valeur |
-|---|---|
-| Fichiers | `UraniumTechTree.java` (~350 Ko, modifié le 2026-12-22), `UraniumPonderPip.java` |
-| Systèmes | Metals → Thorium → Uranium → Plastics → Radium → Polonium → Plutonium (chaîne stricte) |
-| Nœuds | 167 (obligatoires + bonus), compteur en haut de l'arbre |
-| Touches | **K** arbre, **F** recherche, **N** prochaine étape, **O** vue d'ensemble, **C** recette, **P** guide, **M** almanach, **Retour arrière** nœud précédent |
-| Verrouillage | crafts (table + grille 2×2) et clic droit machines tant que le nœud n'est pas découvert |
-| Chasses | `gate_uranium` = Vaelkor depuis le 2026-12-22 (avant : poisson-chat muté), `gate_radium` = cerf cristallin (attributions proposées par Claude, à confirmer) |
-| Compilation | construit dans MCreator le 2026-12-22 |
-| Test en jeu | fait en solo le 2026-12-22 (écran, recettes, guides) ; multijoueur non testé |
->>>>>>> 8598819ab248eabec3b9466bfcfee544fbcabebb
+| Chasses | `gate_uranium` = Vaelkor depuis le 2026-12-22 (avant : poisson-chat muté), `gate_radium` = Orlogar depuis le 2026-12-23 (avant : cerf cristallin) |
+| Compilation | compilé dans MCreator le 2026-12-24 (40 mobs dans l'almanach) |
+| Test en jeu | fait en solo le 2026-12-22 (écran, recettes, guides) ; onglet Plutonium et nœud d'Orlogar vus le 2026-12-23 ; multijoueur non testé |
 
 ## À faire / en attente
 - Fait : l'écran, le verrouillage et le Ponder ont été testés en jeu les 2026-12-08 à 10 (cadrage, cartes, labels, fluidité du Ponder à revérifier si Paul se plaint).
@@ -48,10 +55,16 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 - Réglé le 2026-12-09 : recettes `Craft*` (capsule vide, Encapsulating unit, analyseur XRF, etc.), `Steelrecipe` et `SteelHammerRecipe`. Silicium gravé et outil de gravure : pas de recette connue (non revérifié).
 - Fait le 2026-12-08 : `drop(...)` ajoutés dans l'almanach pour les trois mobs.
 - Confirmer `pitch_ore` (pointe sur `rawradiumore`) et les attributions des chasses.
-<<<<<<< HEAD
 - Boss Thorium : butin ajouté le 2026-12-08 (uranium enrichi ×4, lâché 3 s après la mort) ; toujours pas de spawn naturel, reste un nœud bonus.
+- Rufus : le texte « Defeat this creature to unlock the next tier » s'affiche sur son nœud alors qu'il n'y a pas de palier après lui (commun à tous les nœuds à tuer).
+- Boss : à tester en multijoueur (nœud crédité à tous les joueurs dans 48 blocs).
 
 ## Historique (plus récent en haut)
+
+### 2026-12-24 : dégâts des armes réduits (compilé, dégâts non vérifiés en survie)
+- Demande de Paul : « retire ou réduis les dégâts des armes du mod, c'est trop op ». Remplace la règle « 2× netherite » pour les dégâts seulement ; l'ordre de l'arbre est gardé.
+- Uranium 9/7/11/7/1, Vaelkor 12, grande aiguille 12, Polonium 11/8/13/8/1, Slotin 15. Efficacité, durabilité, enchantement et armures inchangés. Nœuds et textes de l'arbre inchangés.
+- Les 10 nouvelles armes à feu ne sont **pas** dans l'arbre (les anciennes n'y sont pas non plus) : [[Armes à feu]].
 
 ### 2026-12-23 : outils au minimum 2× netherite, réalignés sur l'arbre (compilé, non testé en jeu)
 - Demande de Paul : « il faut que tout les outils soit au minimum 2x plus puissante que la netherite donc realigne moi les puissance a partir du tech tree ».
@@ -88,38 +101,6 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 - Vérifié : `gradlew compileJava --offline -x createMinecraftArtifacts` → **BUILD SUCCESSFUL**. La tâche `createMinecraftArtifacts` échouait car le client Minecraft lancé (PID 7924) verrouillait `build/moddev/artifacts/minecraft-patched-26.1.2.95.jar`. À faire par Paul : relancer le client pour tester la nouvelle touche.
 - Remarque vault ↔ workspace : le vault mentionne un renommage `uranium` → `radiocraft` (2026-12-18) mais le workspace `mcreator_true` est toujours `uranium` (`MODID = "uranium"`, `uranium.mcreator`, aucun dossier `net/mcreator/radiocraft`). Signaler à Paul avant de corriger le reste du vault.
 
-### 2026-12-20 : arbre branché sur la Façonneuse (non compilé, non testé)
-- `UraniumTechTree.java` modifié (3 endroits dans `RecipeIndex`) : `load()` appelle `addShaper(...)` pour chaque motif de `ShaperLogic.shapes()` (carte « Shaper » 5×5, station `uranium:shaper`, note avec durée et FE, ingrédients comptés, `USED_IN` alimenté) ; `parseRecipe` ignore toute recette JSON dont le résultat est `ShaperLogic.isShaperOnly(...)`. Effet : « HOW TO GET » des machines et utilitaires montre le motif de la Façonneuse, plus l'ancien craft de table.
-- 10 recettes manuelles `storage_*` déplacées dans `removed_recipes_shaper/` (workspace). Les entrées correspondantes de `RECIPE_FILES` sont inoffensives.
-- Le dessin de la recette utilise `cell = 17` px : une grille 5×5 fait 85 px de large, à vérifier visuellement dans le panneau de détail.
-- Reste : supprimer les 32 éléments recettes dans MCreator (liste dans [[Façonneuse (Shaper)]]), puis retirer leurs noms de `RECIPE_FILES`.
-
-### 2026-12-19 : Façonneuse v2, crafts de machines réservés
-- **Arbre non modifié ce jour-là** (voir l'entrée du 2026-12-20). Effet de bord : le blocage des crafts de machines est maintenant fait par `ShaperLogic` (résultat de la table, de la grille 2×2 et de la forge vidé pour 43 objets), en plus du verrouillage de l'arbre.
-- **À faire avant de supprimer les anciens crafts** : brancher `RecipeIndex` sur `ShaperLogic.shapes()` (fait le 2026-12-20, voir ci-dessus). La Façonneuse elle-même n'a pas de nœud dans l'arbre.
-- Non compilé, non testé en jeu. Détails : [[Façonneuse (Shaper)]].
-
-### 2026-12-11 : synchronisation vault ↔ workspace
-- Demande de Paul (« sync de tout ») ; le vrai workspace est `mcreator_true`. Vérifié : liste des éléments (≈ 420), fichiers Java (`UraniumTechTree.java` 295 374 octets, daté du 2026-12-09 13 h 30), présence des 20 `Adv*`, 15 `Craft*`, 40 éléments thorium, 36 fichiers de stockage. Aucun changement de l'arbre après le 2026-12-09 constaté (code de l'arbre non relu ligne par ligne). Ce journal avait pris du retard : les entrées des 2026-12-08 à 10 ci-dessous sont reprises de [[Journal]]. Rien modifié dans le workspace.
-
-### 2026-12-10
-- Pas de changement de l'arbre. Le stockage (UM-5) est passé en éléments MCreator ; noms de registre inchangés, donc l'arbre et ses recettes aussi. Le verrou de l'arbre passe avant les clics du stockage (`PlayerInteractEvent` à priorité basse).
-
-### 2026-12-09
-- Ticket UM-2 (Thorium) : système Thorium rempli (colonnes locales 0–9, décalages Uranium 15 / Radium 27 / Plutonium 30, 15 nœuds obligatoires), animation d'ouverture (onde radiale, anneaux, « pop » des nœuds, < 0,8 s), index objet → nœud mis en cache (appelé à chaque tick par les verrous). **Ponder v5** : mise en page selon la fenêtre, cadrage auto, balayage de caméra à l'ouverture, chute/écrasement/poussière des blocs, scènes des 4 machines thorium. Voir [[Ponder - animations]].
-- Demande de Frivolus : arbre plus compréhensible (cadres de progrès vanilla, fond en texture de bloc par palier, flèches sur les liens, coche verte, carte « What to do next », textes simplifiés), commande `/uranium unlockall` et `/uranium resetall`, 20 achievements `Adv*`, recettes `Craft*`.
-- Correctifs : `RecipeIndex` (liste de fichiers écrite à la main) ne connaissait pas plusieurs recettes (unité centrale, RAM, DRAM, carte mère, processeur, hexafluorure) → panneau « HOW TO GET » vide ; nœuds bonus sans combat affichés «BOSS» ; texte « Mine it with a pickaxe » pour du sable ; touche `key.uranium.tech_tree` non traduite.
-- Ticket UM-5 (stockage) : branche **bonus** dans Radium sous la RAM + recettes dans `RecipeIndex` (d'après [[Journal]], à recouper avec le décompte des nœuds ci-dessus).
-
-### 2026-12-08
-- **Ponder v4** : bug « on voit en dessous » corrigé (pitch de la caméra inversé dans `UraniumPonderPip`) ; Ponder réservé aux 12 machines à interface (`PonderScreen.MACHINES`), une scène détaillée par machine avec vraie interface animée ; ouverture/fermeture animées ; raccourci T retiré. **Arbre** : icônes toujours visibles au dézoom, cadrage auto minimum 0,40×, animations d'ouverture/fermeture, légende encadrée, boutons < Back / Next > et Build again retirés, mini-carte masquée quand la place manque, message de verrouillage qui nomme le vrai système bloquant.
-- Butins des mobs et `drop(...)` de l'almanach ajoutés ; éolienne : rendu custom `UraniumWindTurbineRenderer`. Build réussi, testé en jeu. Voir [[Journal]].
-=======
-- Rufus : le texte « Defeat this creature to unlock the next tier » s'affiche sur son nœud alors qu'il n'y a pas de palier après lui (commun à tous les nœuds à tuer).
-- Boss : à tester en multijoueur (nœud crédité à tous les joueurs dans 48 blocs).
-
-## Historique (plus récent en haut)
-
 ### 2026-12-22 (après-midi) : boss final Rufus
 - 4 nœuds bonus Plutonium : `critical_assembly` (19,10, parent `core`), `rufus` (20,10, à tuer), `slotin_screwdriver` (21,9) et `sleeping_core` (21,11). Almanach à 5 mobs. `RECIPE_FILES` + `critical_assembly_recipe`.
 - Table de craft en plomb supprimée par l'équipe : nœud, recette 4×4 du réacteur et recette de la Façonneuse retirés. 167 nœuds en tout.
@@ -140,6 +121,17 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 - `gate_uranium` = tuer Vaelkor (même id, progression gardée) ; nœuds bonus `meltdown_sigil` (11,13), `vaelkor_sword` (12,9), `fusion_beacon` (Thorium 8,2) ; almanach à 4 mobs ; `RECIPE_FILES` + les 2 recettes d'invocation ; boss crédités à tous les joueurs proches.
 - Le fichier envoyé avec la Façonneuse partait d'une version d'avant les guides du stockage : fusion des deux, rien de perdu (recettes de la Façonneuse et guides).
 - Construit et vu en jeu.
+
+### 2026-12-20 : arbre branché sur la Façonneuse (non compilé, non testé)
+- `UraniumTechTree.java` modifié (3 endroits dans `RecipeIndex`) : `load()` appelle `addShaper(...)` pour chaque motif de `ShaperLogic.shapes()` (carte « Shaper » 5×5, station `uranium:shaper`, note avec durée et FE, ingrédients comptés, `USED_IN` alimenté) ; `parseRecipe` ignore toute recette JSON dont le résultat est `ShaperLogic.isShaperOnly(...)`. Effet : « HOW TO GET » des machines et utilitaires montre le motif de la Façonneuse, plus l'ancien craft de table.
+- 10 recettes manuelles `storage_*` déplacées dans `removed_recipes_shaper/` (workspace). Les entrées correspondantes de `RECIPE_FILES` sont inoffensives.
+- Le dessin de la recette utilise `cell = 17` px : une grille 5×5 fait 85 px de large, à vérifier visuellement dans le panneau de détail.
+- Reste : supprimer les 32 éléments recettes dans MCreator (liste dans [[Façonneuse (Shaper)]]), puis retirer leurs noms de `RECIPE_FILES`.
+
+### 2026-12-19 : Façonneuse v2, crafts de machines réservés
+- **Arbre non modifié ce jour-là** (voir l'entrée du 2026-12-20). Effet de bord : le blocage des crafts de machines est maintenant fait par `ShaperLogic` (résultat de la table, de la grille 2×2 et de la forge vidé pour 43 objets), en plus du verrouillage de l'arbre.
+- **À faire avant de supprimer les anciens crafts** : brancher `RecipeIndex` sur `ShaperLogic.shapes()` (fait le 2026-12-20, voir ci-dessus). La Façonneuse elle-même n'a pas de nœud dans l'arbre.
+- Non compilé, non testé en jeu. Détails : [[Façonneuse (Shaper)]].
 
 ### 2026-12-17 (soir) : guides du stockage
 - Retour de Paul : « les crafts des nouveaux trucs et comment ils fonctionnent ne sont pas affichés ». Les recettes étaient bien indexées (HOW TO GET visible une fois le nœud débloqué) ; il manquait le **How it works**. Ajout de 11 nœuds `st_*` dans `PonderScreen.MACHINES` et de 7 scènes (`stNetworkScene`, `stTerminalScene`, `stBusScene`, `stWorkbenchScene`, `stWirelessScene`, `stEncoderScene`, `stAssemblerScene`) : blocs en 3D + explications, sans étape GUI (pas de texture). Description de `st_terminal` : mention de la table de craft. Testé (encodeur), synchronisé.
@@ -164,7 +156,22 @@ Suivi de tout ce qui touche l'arbre technologique (`UraniumTechTree.java`, `Uran
 - 22 nœuds Polonium (`po_*`, `pa_*`, `pt_*` bonus), `nitric` déplacé dans Polonium, racines Plutonium sur `po_ingot`, texte de `gate_radium` et du Ponder XRF → « polonium tier ».
 - `RecipeIndex.RECIPE_FILES` + 16 recettes ; `process(...)` des 4 machines ; Ponder des 4 machines (`MACHINES`, `sceneFor`, `poStd`).
 - Build réussi, testé en jeu (écran « Tier 5: Polonium »), synchronisé.
->>>>>>> 8598819ab248eabec3b9466bfcfee544fbcabebb
+
+### 2026-12-11 : synchronisation vault ↔ workspace
+- Demande de Paul (« sync de tout ») ; le vrai workspace est `mcreator_true`. Vérifié : liste des éléments (≈ 420), fichiers Java (`UraniumTechTree.java` 295 374 octets, daté du 2026-12-09 13 h 30), présence des 20 `Adv*`, 15 `Craft*`, 40 éléments thorium, 36 fichiers de stockage. Aucun changement de l'arbre après le 2026-12-09 constaté (code de l'arbre non relu ligne par ligne). Ce journal avait pris du retard : les entrées des 2026-12-08 à 10 ci-dessous sont reprises de [[Journal]]. Rien modifié dans le workspace.
+
+### 2026-12-10
+- Pas de changement de l'arbre. Le stockage (UM-5) est passé en éléments MCreator ; noms de registre inchangés, donc l'arbre et ses recettes aussi. Le verrou de l'arbre passe avant les clics du stockage (`PlayerInteractEvent` à priorité basse).
+
+### 2026-12-09
+- Ticket UM-2 (Thorium) : système Thorium rempli (colonnes locales 0–9, décalages Uranium 15 / Radium 27 / Plutonium 30, 15 nœuds obligatoires), animation d'ouverture (onde radiale, anneaux, « pop » des nœuds, < 0,8 s), index objet → nœud mis en cache (appelé à chaque tick par les verrous). **Ponder v5** : mise en page selon la fenêtre, cadrage auto, balayage de caméra à l'ouverture, chute/écrasement/poussière des blocs, scènes des 4 machines thorium. Voir [[Ponder - animations]].
+- Demande de Frivolus : arbre plus compréhensible (cadres de progrès vanilla, fond en texture de bloc par palier, flèches sur les liens, coche verte, carte « What to do next », textes simplifiés), commande `/uranium unlockall` et `/uranium resetall`, 20 achievements `Adv*`, recettes `Craft*`.
+- Correctifs : `RecipeIndex` (liste de fichiers écrite à la main) ne connaissait pas plusieurs recettes (unité centrale, RAM, DRAM, carte mère, processeur, hexafluorure) → panneau « HOW TO GET » vide ; nœuds bonus sans combat affichés «BOSS» ; texte « Mine it with a pickaxe » pour du sable ; touche `key.uranium.tech_tree` non traduite.
+- Ticket UM-5 (stockage) : branche **bonus** dans Radium sous la RAM + recettes dans `RecipeIndex` (d'après [[Journal]], à recouper avec le décompte des nœuds ci-dessus).
+
+### 2026-12-08
+- **Ponder v4** : bug « on voit en dessous » corrigé (pitch de la caméra inversé dans `UraniumPonderPip`) ; Ponder réservé aux 12 machines à interface (`PonderScreen.MACHINES`), une scène détaillée par machine avec vraie interface animée ; ouverture/fermeture animées ; raccourci T retiré. **Arbre** : icônes toujours visibles au dézoom, cadrage auto minimum 0,40×, animations d'ouverture/fermeture, légende encadrée, boutons < Back / Next > et Build again retirés, mini-carte masquée quand la place manque, message de verrouillage qui nomme le vrai système bloquant.
+- Butins des mobs et `drop(...)` de l'almanach ajoutés ; éolienne : rendu custom `UraniumWindTurbineRenderer`. Build réussi, testé en jeu. Voir [[Journal]].
 
 ### 2026-12-07
 - Création de ce journal. Reprise de tout l'historique des améliorations de l'arbre (ci-dessous) à partir de [[Arbre technologique]], de [[Journal]] et des comptes rendus de Paul.

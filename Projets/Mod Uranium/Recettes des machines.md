@@ -18,7 +18,10 @@ Données lues dans le code du workspace (`*recipe`, `Rc*tick`, `CentrifugeOnTick
 | Cristalliseur | base de cristalliseur (0) + concentré radiférent liquéfié (1) | cristal radiférent ×1 (2) | 25 par tick | `crystallizing` +1 jusqu'à 120 | 120 ticks, 6 s |
 | Bassin de refroidissement | barre de combustible usagée (0) | barre usagée refroidie (1) | 128 par tick | `rcCool` +1 jusqu'à 600 (propriété `cooling` = rcCool ÷ 6) | 600 ticks, 30 s |
 | Usine de retraitement | barre refroidie (0) + acide nitrique (1) + solvant TBP (2) | nitrate de plutonium ×1 (3) + **uranium appauvri ×2** (4) + déchets de fission ×1 (5) | 128 par tick | `reprocessing` +1 jusqu'à 100 | 100 ticks, 5 s |
-| Four de calcination | nitrate de plutonium (0) + acide oxalique (1) | dioxyde de plutonium ×1 (2) | 128 par tick | `calcining` +1 jusqu'à 100 | 100 ticks, 5 s |
+| Purificateur de plutonium (2026-12-23) | nitrate de plutonium (0) | composé purifié ×1 (1) + déchets de fission ×1 (2) | 60 par pas (~6 060) | `purifying` +1 jusqu'à 100, tickRate 2 | ~202 ticks, ~10 s |
+| Fabricateur MOX (2026-12-23) | dioxyde de plutonium (0) + dioxyde d'uranium (1) | pastille MOX ×2 (2) | 80 par pas (~8 080) | `blending` +1 jusqu'à 100, tickRate 3 | ~303 ticks, ~15 s |
+| Fonderie de plutonium (2026-12-23) | composant endgame (0) + poudre de blaze (1) | lingot de plutonium 239 ×1 (2) | 160 par pas (~16 160) | `forging` +1 jusqu'à 100, tickRate 3 | ~303 ticks, ~15 s |
+| Four de calcination | composé de plutonium purifié (0) + acide oxalique (1) | dioxyde de plutonium ×1 (2) | 128 par tick | `calcining` +1 jusqu'à 100 | 100 ticks, 5 s |
 | Extracteur à eau chaude (plastique) | sable bitumineux (0) | bitume ×1 (1) + sable ×1 (2) | 20 par pas (~2 020) | `extracting`, tickRate 2 | ~10 s |
 | Colonne de distillation (plastique) | bitume (0) | naphta ×1 (1) + résidu lourd ×1 (2) | 40 par pas (~4 040) | `distilling`, tickRate 3 | ~15 s |
 | Vapocraqueur (plastique) | naphta (0) + fiole d'eau (1) | éthylène ×1 (2) | 80 par pas (~8 080) | `cracking`, tickRate 2 | ~10 s |
