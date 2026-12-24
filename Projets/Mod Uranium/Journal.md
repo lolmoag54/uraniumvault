@@ -8,6 +8,12 @@ Retour : [[Mod Uranium]] · [[Fiche rapide]]
 
 Historique des mises à jour du vault, plus récent en haut. Claude ajoute une ligne à chaque demande sur le mod.
 
+## 2026-12-24 (soir) — armes remises après une fusion
+- Demande de Frivolus : réparer la version en ligne. La fusion MCreator de 17h05 (`904cd5b`) avait effacé de `UraniumModItems.java`, `UraniumModTabs.java` et `en_us.json` les armes envoyées à 16h42 (`06da014`) : AK-47, fusil à pompe, 3 munitions, viseur, silencieux, grand chargeur, onglet **Weapons** et 15 textes. Le projet ne compilait plus (2 erreurs dans `Glock17ItemRenderer`).
+- Réparé en reprenant ces trois fichiers de `06da014`. Le registre était intact : 940 éléments, 801 textes, 120 dossiers.
+- Build réussi, synchronisé (0/0, `cb2a743`). Chargé en jeu dans une copie d'un ancien monde : les 9 objets d'armes et l'auréole de Trinity se donnent, Ash Bear, Vesper, Donar et Uriel apparaissent, 1 646 recettes chargées, aucun modèle de l'équipe signalé manquant. **Pas testé** : tir, rechargement, accessoires, multijoueur.
+- Voir [[Erreurs et pièges]] § Uriel (fusion MCreator).
+
 ## 2026-12-24 — boss optionnel : Uriel, the First Light (commencé le 23)
 - Demande de Frivolus : « faire pareil mais avec un boss optionnel (…) un archange, 4 phases, très dur mais surtout vraiment stylé (…) une attaque qui one shot, un grab ». Ses choix : il **se transforme** à chaque phase, **le lieu change** à chaque phase, musique **orgue et chœur latin**.
   - **Uriel, the First Light** : 4 phases, une vie entière par phase, 28 attaques, 9 cinématiques à caméra libre. Tout en cubes, aux codes du vault. Il n'est **pas** dans MCreator : 9 042 faces et 329 os, cheveux et étoffes simulés, dessinés par notre propre code.
